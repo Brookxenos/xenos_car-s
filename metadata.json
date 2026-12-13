@@ -1,0 +1,6 @@
+{
+  "name": "XENOS",
+  "description": "XENOS — Bespoke Electric Hypercars, Luxury Fleet Rentals, and Precision Automotive Services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
