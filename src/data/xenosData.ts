@@ -6,16 +6,20 @@ export interface ExteriorFinish {
 export interface Vehicle {
   id: string;
   name: string;
-  category: 'Hyper EV' | 'Performance SUV' | 'Grand Tourer';
+  year: number;
+  category: 'Luxury SUV' | 'Electric SUV' | 'Full-Size SUV' | 'Hybrid Truck' | 'Performance Truck';
+  filterGroup: 'SUV & EV' | 'Trucks & Utility';
   dailyRate: number;
-  horsepower: number;
-  zeroToSixty: string;
-  rangeMiles: number;
-  topSpeedMph: number;
+  purchaseHeadline: string;
+  purchaseTerms: string;
+  powertrain: string;
+  output: string;
   drivetrain: string;
-  availabilityNote: string;
+  seating: string;
   image: string;
-  description: string;
+  isStudioWhite?: boolean;
+  shortDescription: string;
+  fullDescription: string;
   finishes: ExteriorFinish[];
   highlights: string[];
 }
@@ -31,7 +35,9 @@ export interface ServiceItem {
   deliverables: string[];
 }
 
-export const HERO_IMAGE = '/src/assets/images/xenos_hero_hypercar_1797188431661.jpg';
+export type InquiryMode = 'rent' | 'buy' | 'repair';
+
+export const HERO_FEATURED_IMAGE = '/images/bmw-x3.png';
 
 export const CONTACT_INFO = {
   brandName: 'XENOS',
@@ -44,135 +50,212 @@ export const CONTACT_INFO = {
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'maintenance',
+    id: 'repair',
     index: '01.',
-    title: 'Expert Maintenance and Repairs',
+    title: 'Car Repair & Diagnostics',
     shortDescription:
-      'Comprehensive care for your vehicle from high-voltage diagnostics to precision chassis calibration, handled by master technicians.',
+      'Complete mechanical, electrical, and hybrid powertrain repair performed by factory-certified technicians.',
     fullDescription:
-      'Every XENOS vehicle is backed by telemetry-driven diagnostics, thermal battery conditioning, and track-calibrated suspension geometry. Our climate-controlled bays deliver factory-spec precision with transparent digital inspection logs.',
-    turnaround: '24-Hour Priority Bay',
-    guarantee: '36-Month OEM Workmanship',
+      'From check-engine diagnostics and brake overhauls to turbocharger and high-voltage battery servicing, our workshop restores factory tolerances with transparent upfront estimates.',
+    turnaround: 'Same-Day Diagnostics',
+    guarantee: '24-Month Parts & Labor',
     deliverables: [
-      'High-voltage battery & inverter thermal health analysis',
-      'Carbon-ceramic brake resurfacing & fluid telemetry',
-      'Laser-aligned active aerodynamics & adaptive damper setup',
-      'Enclosed climate-controlled pickup and return transport',
+      'Full OBD-II & high-voltage hybrid/EV fault scanning',
+      'Brake rotor, caliper, and suspension alignment repair',
+      'Engine cooling, transmission, and drivetrain servicing',
+      'Digital inspection report with photo verification',
     ],
   },
   {
-    id: 'concierge',
+    id: 'maintenance',
     index: '02.',
-    title: 'Customer-Centric Approach',
+    title: 'Scheduled Maintenance & Care',
     shortDescription:
-      'Transparent pricing, real-time concierge updates, and tailored handover services designed around your schedule.',
+      'Routine oil, fluid, tire, and multi-point safety maintenance scheduled around your calendar.',
     fullDescription:
-      'Whether acquiring a bespoke build or booking a multi-day grand tourer, you work directly with a dedicated XENOS specialist. Expect flat-rate agreements, private runway or residence delivery, and round-the-clock roadside concierge.',
-    turnaround: 'Direct Specialist Access',
-    guarantee: 'Zero Hidden Fees',
+      'Protect long-term reliability and resale value with manufacturer-interval maintenance. Book your drop-off or metro pickup slot in seconds and track service progress directly.',
+    turnaround: '2-Hour Express Bay',
+    guarantee: 'OEM Interval Certified',
     deliverables: [
-      'Door-to-door enclosed delivery within 4 hours in metro zones',
-      'Flexible daily, weekend, and monthly fleet allocations',
-      'Direct X and email concierge channel with instant response',
-      'Custom driver orientation and telemetry cockpit setup',
+      'Synthetic oil, filter, and powertrain fluid exchange',
+      'Tire rotation, balancing, and tread-depth calibration',
+      'Battery load testing and climate system sanitization',
+      'Complimentary exterior wash and cabin detail',
     ],
   },
   {
     id: 'parts',
     index: '03.',
-    title: 'Quality Parts and Top Products',
+    title: 'Genuine OEM Parts & Protection',
     shortDescription:
-      'We install exclusively certified forged carbon components and OEM-grade assemblies so your machine performs at its peak.',
+      'Authorized factory replacement parts, glass protection, and detailing backed by manufacturer warranty.',
     fullDescription:
-      'Compromise is never an option at speed. Our atelier stocks serialized forged-carbon aero elements, forged magnesium wheels, and ultra-low-resistance EV powertrain components sourced directly from Tier-1 motorsport suppliers.',
-    turnaround: 'Serialized OEM Stock',
-    guarantee: 'Track-Certified Integrity',
+      'We install exclusively serialized OEM assemblies, factory-grade filters, and self-healing paint protection film so every luxury SUV, EV, and truck performs as engineered.',
+    turnaround: 'OEM In-Stock Dispatch',
+    guarantee: 'Factory Warranty Preserved',
     deliverables: [
-      'Autoclave-cured pre-preg forged carbon fiber bodywork',
-      'Bespoke forged monoblock alloy and magnesium wheel sets',
-      'Self-healing satin obsidian paint protection film (PPF)',
-      'Factory-matched ceramic interior & Alcantara preservation',
+      'Genuine BMW, Toyota, and Ford OEM replacement parts',
+      'Ceramic coating and self-healing paint protection film',
+      'OEM windshield calibration and ADAS sensor alignment',
+      'Seasonal tire storage and wheel refurbishment',
     ],
   },
 ];
 
 export const VEHICLES: Vehicle[] = [
   {
-    id: 'apex-gt',
-    name: '2026 Xenos Apex GT',
-    category: 'Hyper EV',
-    dailyRate: 489,
-    horsepower: 1020,
-    zeroToSixty: '1.9 s',
-    rangeMiles: 410,
-    topSpeedMph: 212,
-    drivetrain: 'Tri-Motor Torque Vectoring AWD',
-    availabilityNote: '15% Weekly Rate',
-    image: '/src/assets/images/xenos_car_apex_gt_1797188432003.jpg',
-    description:
-      'Built around a monocoque carbon tub, the Apex GT pairs razor-sharp active aerodynamics with instant tri-motor acceleration and silent long-distance composure.',
+    id: 'bmw-x3',
+    name: '2026 BMW X3 30 xDrive',
+    year: 2026,
+    category: 'Luxury SUV',
+    filterGroup: 'SUV & EV',
+    dailyRate: 229,
+    purchaseHeadline: 'Lease $549/mo · 39 mos',
+    purchaseTerms: '$5,299 due at signing · Up to $1,000 loyalty credit available',
+    powertrain: '2.0L TwinPower Turbo',
+    output: '255 hp',
+    drivetrain: 'xDrive AWD',
+    seating: '5 Seats',
+    image: '/images/bmw-x3.png',
+    isStudioWhite: false,
+    shortDescription:
+      'Sculpted luxury crossover blending twin-scroll turbo agility, illuminated grille presence, and standard xDrive all-wheel confidence.',
+    fullDescription:
+      'The 2026 BMW X3 30 xDrive delivers balanced executive poise for city boulevards and alpine passes alike. Equipped with intelligent xDrive AWD, curved panoramic cockpit displays, and adaptive suspension.',
     finishes: [
-      {name: 'Matte Obsidian', swatch: '#141619'},
-      {name: 'Forged Carbon', swatch: '#2D3138'},
-      {name: 'Titanium Frost', swatch: '#8F96A3'},
+      {name: 'Arctic Race Blue', swatch: '#284C66'},
+      {name: 'Black Sapphire', swatch: '#14161A'},
+      {name: 'Mineral White', swatch: '#E5E7EB'},
     ],
     highlights: [
-      'Full carbon-ceramic braking system',
-      'Active rear diffuser & adaptive ride height',
-      '400 kW ultra-rapid DC charging architecture',
-      'Comprehensive track-day & concierge coverage',
+      'Standard xDrive all-wheel drive traction control',
+      'Illuminated geometric kidney grille & LED headlamps',
+      'Curved dual-screen iDrive cockpit with wireless CarPlay',
+      'Available for daily rental or 39-month lease inquiry',
     ],
   },
   {
-    id: 'aether-suv',
-    name: '2026 Xenos Aether Coupe',
-    category: 'Performance SUV',
-    dailyRate: 369,
-    horsepower: 760,
-    zeroToSixty: '2.8 s',
-    rangeMiles: 380,
-    topSpeedMph: 174,
-    drivetrain: 'Dual-Motor All-Wheel Drive',
-    availabilityNote: '20% Weekend Offer',
-    image: '/src/assets/images/xenos_car_aether_suv_1797188432229.jpg',
-    description:
-      'Commanding executive proportions meet hypercar response. The Aether Coupe seats four adults in acoustic-glass serenity while delivering relentless all-weather grip.',
+    id: 'toyota-urban-cruiser',
+    name: '2026 Toyota Urban Cruiser',
+    year: 2026,
+    category: 'Electric SUV',
+    filterGroup: 'SUV & EV',
+    dailyRate: 189,
+    purchaseHeadline: 'OTR Price B$70,577',
+    purchaseTerms: '128 kW Lithium-Ion Battery · 7 SRS Airbags · Toyota Safety Sense',
+    powertrain: '128 kW Lithium-Ion EV',
+    output: '174 hp',
+    drivetrain: 'Electric Drive',
+    seating: '5 Seats',
+    image: '/images/toyota-urban-cruiser.png',
+    isStudioWhite: false,
+    shortDescription:
+      'All-electric compact SUV engineered with a 128 kW lithium-ion battery, 7 SRS airbags, and Toyota Safety Sense for effortless journeys.',
+    fullDescription:
+      'Designed for smarter modern mobility, the 2026 Toyota Urban Cruiser pairs crisp LED lighting and clean architectural styling with silent electric torque and seven-airbag safety protection.',
     finishes: [
-      {name: 'Gunmetal Slate', swatch: '#59606B'},
-      {name: 'Satin Obsidian', swatch: '#181A1F'},
-      {name: 'Brushed Silver', swatch: '#A6ACB5'},
+      {name: 'Platinum Pearl White', swatch: '#F1F5F9'},
+      {name: 'Obsidian Roof Contrast', swatch: '#1F2937'},
+      {name: 'Steel Silver', swatch: '#9CA3AF'},
     ],
     highlights: [
-      'Dual-chamber air suspension with rear-axle steering',
-      'Electrochromic panoramic glass roof',
-      '22-speaker spatial acoustic cabin system',
-      'Complimentary airport tarmac pickup available',
+      '128 kW high-efficiency lithium-ion battery architecture',
+      '7 SRS airbags and full Toyota Safety Sense suite',
+      'Zero-emission silent cabin with fast DC charging',
+      'Available for daily rental or direct purchase inquiry',
     ],
   },
   {
-    id: 'vortex-rs',
-    name: '2026 Xenos Vortex RS',
-    category: 'Grand Tourer',
-    dailyRate: 549,
-    horsepower: 940,
-    zeroToSixty: '2.1 s',
-    rangeMiles: 395,
-    topSpeedMph: 205,
-    drivetrain: 'Dual-Motor Rear-Biased AWD',
-    availabilityNote: '10% Concierge Rate',
-    image: '/src/assets/images/xenos_car_vortex_rs_1797188433581.jpg',
-    description:
-      'Engineered for sweeping coastal highways and effortless grand touring, the Vortex RS sculpts airflow across satin carbon haunches with unmistakable nocturnal presence.',
+    id: 'ford-explorer',
+    name: '2026 Ford Explorer',
+    year: 2026,
+    category: 'Full-Size SUV',
+    filterGroup: 'SUV & EV',
+    dailyRate: 209,
+    purchaseHeadline: '1.9% APR for 60 mos',
+    purchaseTerms: 'Ford Credit Financing + $1,500 Final Days Bonus Cash',
+    powertrain: '2.3L EcoBoost I-4',
+    output: '300 hp',
+    drivetrain: 'Intelligent 4WD',
+    seating: '7 Seats',
+    image: '/images/ford-explorer.png',
+    isStudioWhite: true,
+    shortDescription:
+      'Three-row executive SUV offering 300 hp EcoBoost performance, commanding highway stability, and generous seven-passenger touring comfort.',
+    fullDescription:
+      'Built for family expeditions and executive group travel, the 2026 Ford Explorer combines bold blacked-out presence with three spacious seating rows and refined 10-speed automatic composure.',
     finishes: [
-      {name: 'Satin Carbon', swatch: '#1C1E22'},
-      {name: 'Midnight Onyx', swatch: '#0B0C0E'},
-      {name: 'Tungsten Grey', swatch: '#6E747E'},
+      {name: 'Agate Black', swatch: '#111317'},
+      {name: 'Carbonized Gray', swatch: '#4B5563'},
+      {name: 'Star White', swatch: '#E5E7EB'},
     ],
     highlights: [
-      'Sculpted side-intake cooling channels',
-      'Forged 21-inch directional alloy wheels',
-      'Hand-stitched obsidian Nappa & Alcantara cockpit',
-      '24/7 XENOS dedicated route concierge',
+      '300 hp turbocharged EcoBoost powertrain with 10-speed auto',
+      'Spacious 3-row cabin with power-folding cargo flexibility',
+      'Co-Pilot360 Assist+ adaptive highway driver support',
+      'Available for weekend rental or 1.9% APR purchase inquiry',
+    ],
+  },
+  {
+    id: 'ford-maverick',
+    name: '2026 Ford Maverick XLT HEV',
+    year: 2026,
+    category: 'Hybrid Truck',
+    filterGroup: 'Trucks & Utility',
+    dailyRate: 149,
+    purchaseHeadline: 'Lease $399/mo · 36 mos',
+    purchaseTerms: '$1,398 cash due at signing · Security deposit waived',
+    powertrain: '2.5L Full Hybrid',
+    output: '191 hp',
+    drivetrain: 'HEV FWD / AWD',
+    seating: '5 Seats',
+    image: '/images/ford-maverick.png',
+    isStudioWhite: true,
+    shortDescription:
+      'Compact full-hybrid pickup blending effortless urban maneuverability, 191 hp electrified efficiency, and a versatile cargo bed.',
+    fullDescription:
+      'The 2026 Ford Maverick XLT HEV redefines everyday utility with hybrid fuel economy, agile city parking proportions, and a multi-position FLEXBED built for gear or city errands.',
+    finishes: [
+      {name: 'Azure Gray Metallic', swatch: '#4F6C86'},
+      {name: 'Shadow Black', swatch: '#181A1F'},
+      {name: 'Oxford White', swatch: '#E2E8F0'},
+    ],
+    highlights: [
+      '2.5L full hybrid powertrain for standout city efficiency',
+      'Multi-position FLEXBED tailgate with tie-down slots',
+      'XLT black alloy wheels and durable five-seat cabin',
+      'Available for daily rental or $399/mo lease inquiry',
+    ],
+  },
+  {
+    id: 'ford-f150',
+    name: '2026 Ford F-150 XLT',
+    year: 2026,
+    category: 'Performance Truck',
+    filterGroup: 'Trucks & Utility',
+    dailyRate: 219,
+    purchaseHeadline: '1.9% APR for 60 mos',
+    purchaseTerms: 'Ford Credit Financing + $1,500 Bonus + $1,500 Final Days Cash',
+    powertrain: '3.5L EcoBoost V6',
+    output: '400 hp',
+    drivetrain: '4x4 Shift-on-Fly',
+    seating: '5 Seats',
+    image: '/images/ford-f150.png',
+    isStudioWhite: true,
+    shortDescription:
+      'Full-size flagship pickup delivering 400 hp twin-turbo V6 capability, dark appearance styling, and Pro Power utility for work or travel.',
+    fullDescription:
+      'With military-grade aluminum-alloy bodywork and 400 hp of twin-turbocharged V6 authority, the 2026 Ford F-150 XLT handles demanding hauls and cross-country luxury cruising alike.',
+    finishes: [
+      {name: 'Agate Black Metallic', swatch: '#0F1115'},
+      {name: 'Antimatter Blue', swatch: '#1E293B'},
+      {name: 'Iconic Silver', swatch: '#94A3B8'},
+    ],
+    highlights: [
+      '400 hp 3.5L EcoBoost V6 with heavy-duty towing capability',
+      'Black Appearance Package grille and dark alloy wheels',
+      '12-inch SYNC digital cockpit & onboard bed power',
+      'Available for daily rental or 1.9% APR purchase inquiry',
     ],
   },
 ];

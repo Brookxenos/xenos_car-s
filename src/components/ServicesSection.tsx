@@ -3,17 +3,17 @@ import {ArrowLeft, ArrowRight, Award, Check, ShieldCheck, Wrench, X} from 'lucid
 import {SERVICES, type ServiceItem} from '../data/xenosData';
 
 interface ServicesSectionProps {
-  onBookService: (serviceTitle: string) => void;
+  onBookRepairService: (serviceTitle: string) => void;
 }
 
 const SERVICE_ICONS: Record<string, React.ReactNode> = {
-  maintenance: <Wrench className="h-5 w-5 text-white" strokeWidth={1.75} />,
-  concierge: <ShieldCheck className="h-5 w-5 text-white" strokeWidth={1.75} />,
+  repair: <Wrench className="h-5 w-5 text-white" strokeWidth={1.75} />,
+  maintenance: <ShieldCheck className="h-5 w-5 text-white" strokeWidth={1.75} />,
   parts: <Award className="h-5 w-5 text-white" strokeWidth={1.75} />,
 };
 
-export const ServicesSection: React.FC<ServicesSectionProps> = ({onBookService}) => {
-  const [activeIndex, setActiveIndex] = useState(1);
+export const ServicesSection: React.FC<ServicesSectionProps> = ({onBookRepairService}) => {
+  const [activeIndex, setActiveIndex] = useState(0);
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
 
   const handlePrev = () => {
@@ -25,20 +25,20 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({onBookService})
   };
 
   return (
-    <section id="services" className="relative border-t border-white/[0.06] bg-[#050507] py-20 sm:py-28">
+    <section id="services" className="relative border-t border-white/[0.06] bg-[#050507] py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
-            Our Service
+            Car Repair &amp; Maintenance
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Our services are tailored around high-voltage precision and concierge transparency,
-            delivering reliability from first inquiry to every mile ahead.
+            Book certified diagnostics, scheduled maintenance, or genuine OEM component care for
+            your luxury SUV, electric crossover, or truck.
           </p>
         </div>
 
-        {/* 3-Column Architectural Service Pillars */}
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+        {/* 3-Column Service Pillars */}
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
           {SERVICES.map((service, idx) => {
             const isActive = idx === activeIndex;
             return (
@@ -76,18 +76,24 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({onBookService})
                   </p>
                 </div>
 
-                <div className="mt-7 flex items-center justify-between border-t border-white/[0.07] pt-5">
-                  <span className="text-xs text-zinc-500">{service.turnaround}</span>
+                <div className="mt-7 flex items-center justify-between gap-3 border-t border-white/[0.07] pt-5">
                   <button
                     type="button"
                     onClick={() => setSelectedService(service)}
+                    className="text-xs font-medium text-zinc-300 hover:text-white hover:underline whitespace-nowrap shrink-0"
+                  >
+                    View Scope
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onBookRepairService(service.title)}
                     className={`rounded-lg border px-4 py-2 text-xs font-semibold transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                       isActive
                         ? 'border-white bg-white text-[#050507] hover:bg-zinc-200'
                         : 'border-white/15 bg-white/[0.05] text-zinc-200 hover:border-white/30 hover:bg-white/10'
                     }`}
                   >
-                    Read More
+                    Book Repair
                   </button>
                 </div>
               </article>
@@ -202,11 +208,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({onBookService})
                 onClick={() => {
                   const title = selectedService.title;
                   setSelectedService(null);
-                  onBookService(title);
+                  onBookRepairService(title);
                 }}
                 className="rounded-lg bg-white px-5 py-2.5 text-xs font-semibold text-[#050507] transition-colors hover:bg-zinc-200"
               >
-                Request This Service
+                Book Repair &amp; Maintenance
               </button>
             </div>
           </div>

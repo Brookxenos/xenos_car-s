@@ -3,40 +3,36 @@ import {Menu, X} from 'lucide-react';
 import {XenosLockup} from './XenosLogo';
 
 interface HeaderProps {
-  onReserveClick: () => void;
+  onBookRepairClick: () => void;
 }
 
 const NAV_LINKS = [
-  {label: 'Home', href: '#home'},
-  {label: 'Services', href: '#services'},
-  {label: 'Fleet', href: '#fleet'},
+  {label: 'Luxury Cars', href: '#fleet'},
+  {label: 'Rent & Buy', href: '#fleet'},
+  {label: 'Repair & Service', href: '#services'},
   {label: 'Contact', href: '#contact'},
 ];
 
-export const Header: React.FC<HeaderProps> = ({onReserveClick}) => {
+export const Header: React.FC<HeaderProps> = ({onBookRepairClick}) => {
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  const handleNavClick = () => {
-    setMobileOpen(false);
-  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#050507]/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-6 py-3.5">
-        {/* Zone 1: Single-line XENOS logo lockup */}
+        {/* Zone 1: XENOS X-Emblem Lockup */}
         <a
           href="#home"
-          className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-md whitespace-nowrap shrink-0"
+          className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 whitespace-nowrap shrink-0"
           aria-label="XENOS Home"
         >
           <XenosLockup size="md" />
         </a>
 
-        {/* Zone 2: Clean single-line navigation links */}
+        {/* Zone 2: Clean Single-Line Navigation Links */}
         <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-8">
           {NAV_LINKS.map((link) => (
             <a
-              key={link.href}
+              key={link.label}
               href={link.href}
               className="group relative py-1 text-sm font-medium text-zinc-400 transition-colors duration-150 hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded"
             >
@@ -49,14 +45,14 @@ export const Header: React.FC<HeaderProps> = ({onReserveClick}) => {
           ))}
         </nav>
 
-        {/* Zone 3: Single primary CTA (No Sign Up, No Why Choose Us) */}
+        {/* Zone 3: Single Primary Action */}
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
-            onClick={onReserveClick}
+            onClick={onBookRepairClick}
             className="hidden sm:inline-flex items-center justify-center rounded-lg border border-white/20 bg-white px-4 py-2 text-xs font-semibold text-[#050507] transition-all duration-150 hover:bg-zinc-200 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            Reserve Drive
+            Book Service
           </button>
 
           <button
@@ -71,15 +67,14 @@ export const Header: React.FC<HeaderProps> = ({onReserveClick}) => {
         </div>
       </div>
 
-      {/* Compact mobile drawer */}
       {mobileOpen && (
         <div className="md:hidden border-t border-white/[0.08] bg-[#08090C] px-6 py-4">
           <nav className="flex flex-col gap-3" aria-label="Mobile Navigation">
             {NAV_LINKS.map((link) => (
               <a
-                key={link.href}
+                key={link.label}
                 href={link.href}
-                onClick={handleNavClick}
+                onClick={() => setMobileOpen(false)}
                 className="py-2 text-sm font-medium text-zinc-300 hover:text-white transition-colors"
               >
                 {link.label}
@@ -89,11 +84,11 @@ export const Header: React.FC<HeaderProps> = ({onReserveClick}) => {
               type="button"
               onClick={() => {
                 setMobileOpen(false);
-                onReserveClick();
+                onBookRepairClick();
               }}
               className="mt-2 w-full rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-[#050507] transition-colors hover:bg-zinc-200"
             >
-              Reserve Drive
+              Book Service
             </button>
           </nav>
         </div>

@@ -12,8 +12,9 @@ export const Footer: React.FC = () => {
           <div className="md:col-span-5">
             <XenosLockup size="md" />
             <p className="mt-4 max-w-sm text-xs leading-relaxed text-zinc-400">
-              Precision electric hypercars, curated grand tourers, and transparent concierge vehicle
-              care engineered for drivers who value performance and trust.
+              View luxury SUVs, electric crossovers, and trucks—available for flexible daily
+              rental, transparent purchase or lease inquiries, and certified repair &amp;
+              maintenance.
             </p>
           </div>
 
@@ -27,18 +28,18 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
-                  Services
+                <a href="#fleet" className="hover:text-white transition-colors">
+                  Luxury Cars &amp; Rentals
                 </a>
               </li>
               <li>
-                <a href="#fleet" className="hover:text-white transition-colors">
-                  Fleet Deals
+                <a href="#services" className="hover:text-white transition-colors">
+                  Repair &amp; Maintenance
                 </a>
               </li>
               <li>
                 <a href="#contact" className="hover:text-white transition-colors">
-                  Contact
+                  Contact &amp; Inquiries
                 </a>
               </li>
             </ul>

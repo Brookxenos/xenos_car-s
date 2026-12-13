@@ -1,13 +1,14 @@
 import React from 'react';
-import {ArrowDownRight} from 'lucide-react';
-import {HERO_IMAGE} from '../data/xenosData';
+import {ArrowDownRight, Car, ShoppingBag, Wrench} from 'lucide-react';
+import {HERO_FEATURED_IMAGE} from '../data/xenosData';
 import {XenosEmblem} from './XenosLogo';
 
 interface HeroSectionProps {
-  onExploreClick: () => void;
+  onViewFleet: () => void;
+  onQuickAction: (mode: 'rent' | 'buy' | 'repair') => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({onExploreClick}) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({onViewFleet, onQuickAction}) => {
   return (
     <section
       id="home"
@@ -17,7 +18,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({onExploreClick}) => {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute left-1/2 top-0 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.06)_0%,rgba(5,5,7,0)_70%)]" />
         <svg
-          className="absolute left-1/2 top-10 h-[540px] w-[1100px] -translate-x-1/2 opacity-[0.07]"
+          className="absolute left-1/2 top-10 h-[540px] w-[1100px] -translate-x-1/2 opacity-[0.06]"
           viewBox="0 0 1100 540"
           fill="none"
         >
@@ -27,68 +28,100 @@ export const HeroSection: React.FC<HeroSectionProps> = ({onExploreClick}) => {
       </div>
 
       <div className="relative mx-auto max-w-6xl px-6">
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <div className="mb-5 flex items-center gap-3">
-            <XenosEmblem size={28} />
-            <span className="font-display text-xs font-medium tracking-[0.28em] text-zinc-400 uppercase">
-              XENOS Automotive Atelier
-            </span>
-          </div>
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Editorial Column */}
+          <div className="lg:col-span-6">
+            <div className="mb-5 flex items-center gap-3">
+              <XenosEmblem size={28} />
+              <span className="font-display text-xs font-medium tracking-[0.26em] text-zinc-400 uppercase">
+                XENOS Automotive
+              </span>
+            </div>
 
-          <h1
-            className="font-display font-semibold tracking-tight text-white [text-wrap:balance]"
-            style={{fontSize: 'clamp(2.35rem, 4.6vw, 4.1rem)', lineHeight: 1.08}}
-          >
-            &ldquo;Selling Cars, Building Trust&rdquo;
-          </h1>
-
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-            At XENOS, every vehicle is engineered and curated around enduring reliability. Whether
-            acquiring your flagship electric hypercar or booking a precision fleet experience, our
-            process is transparent from first mile to handover.
-          </p>
-
-          <div className="mt-8">
-            <button
-              type="button"
-              onClick={onExploreClick}
-              className="group inline-flex items-center gap-2.5 rounded-lg border border-white/15 bg-white/[0.08] px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-150 hover:border-white/35 hover:bg-white hover:text-[#050507] active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            <h1
+              className="font-display font-semibold tracking-tight text-white [text-wrap:balance]"
+              style={{fontSize: 'clamp(2.35rem, 4.2vw, 3.85rem)', lineHeight: 1.08}}
             >
-              <span>Explore Fleet</span>
-              <ArrowDownRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-            </button>
-          </div>
-        </div>
+              &ldquo;Selling Cars, Building Trust&rdquo;
+            </h1>
 
-        {/* Dramatic Studio Silhouette Showcase */}
-        <div className="relative mx-auto mt-10 max-w-5xl">
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#050507]">
-            <img
-              src={HERO_IMAGE}
-              alt="XENOS matte obsidian electric hypercar front studio silhouette"
-              referrerPolicy="no-referrer"
-              className="h-full w-full object-cover object-center"
-            />
-            {/* Measured vignette scrims blending car into pure obsidian */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050507] via-transparent to-[#050507]/70"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#050507]/85 via-transparent to-[#050507]/85"
-            />
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400">
+              View our curated lineup of luxury SUVs, electric crossovers, and capable trucks. Rent
+              for the day, ask about flexible purchase and lease terms, or book certified repair
+              and maintenance—all in one place.
+            </p>
+
+            {/* Primary CTA + Quick Functional Routing */}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={onViewFleet}
+                className="group inline-flex items-center gap-2.5 rounded-lg border border-white bg-white px-5 py-3 text-xs font-semibold text-[#050507] transition-all duration-150 hover:bg-zinc-200 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <span>View Luxury Cars</span>
+                <ArrowDownRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onQuickAction('rent')}
+                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-3 text-xs font-medium text-zinc-200 transition-colors hover:border-white/30 hover:bg-white/10 whitespace-nowrap shrink-0"
+              >
+                <Car className="h-3.5 w-3.5" />
+                <span>Rent a Car</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onQuickAction('buy')}
+                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-3 text-xs font-medium text-zinc-200 transition-colors hover:border-white/30 hover:bg-white/10 whitespace-nowrap shrink-0"
+              >
+                <ShoppingBag className="h-3.5 w-3.5" />
+                <span>Ask to Buy</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onQuickAction('repair')}
+                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-3 text-xs font-medium text-zinc-200 transition-colors hover:border-white/30 hover:bg-white/10 whitespace-nowrap shrink-0"
+              >
+                <Wrench className="h-3.5 w-3.5" />
+                <span>Book Repair</span>
+              </button>
+            </div>
           </div>
 
-          {/* Clean unboxed tabular-numeral spec strip */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-zinc-400 sm:text-sm">
-            <span className="font-mono tabular-nums text-zinc-200">0–60 mph 1.9 s</span>
-            <span aria-hidden="true" className="text-zinc-600">·</span>
-            <span className="font-mono tabular-nums text-zinc-200">1,020 hp Tri-Motor</span>
-            <span aria-hidden="true" className="text-zinc-600">·</span>
-            <span className="font-mono tabular-nums text-zinc-200">410 mi Range</span>
-            <span aria-hidden="true" className="text-zinc-600">·</span>
-            <span>Private Concierge Delivery</span>
+          {/* Right Real Photo Flagship Spotlight (800x600 4:3) */}
+          <div className="lg:col-span-6">
+            <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#0B0C10]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden">
+                <img
+                  src={HERO_FEATURED_IMAGE}
+                  alt="2026 BMW X3 30 xDrive luxury SUV on city road"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover object-center"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0C10] via-transparent to-transparent"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] px-6 py-4">
+                <div>
+                  <span className="text-xs text-zinc-400">Featured Showroom Arrival</span>
+                  <p className="font-display text-base font-semibold text-white">
+                    2026 BMW X3 30 xDrive
+                  </p>
+                </div>
+                <div className="text-right">
+                  <span className="block font-mono text-sm font-semibold text-white tabular-nums">
+                    $229 / day
+                  </span>
+                  <span className="block text-xs text-zinc-400">Lease $549/mo · 39 mos</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
