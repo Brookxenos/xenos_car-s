@@ -642,16 +642,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileBtn = document.getElementById('mobile-menu-btn');
   const mobileNav = document.getElementById('mobile-nav');
   if (mobileBtn && mobileNav) {
+    const closeMobileMenu = () => {
+      mobileNav.hidden = true;
+      mobileBtn.setAttribute('aria-expanded', 'false');
+      header?.classList.remove('is-menu-open');
+    };
     mobileBtn.addEventListener('click', () => {
       const open = mobileNav.hidden;
       mobileNav.hidden = !open;
       mobileBtn.setAttribute('aria-expanded', String(open));
+      header?.classList.toggle('is-menu-open', open);
     });
     mobileNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileNav.hidden = true;
-        mobileBtn.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', closeMobileMenu);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 680 && !mobileNav.hidden) closeMobileMenu();
     });
   }
 
