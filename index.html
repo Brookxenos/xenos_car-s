@@ -3,35 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>XENOS — Selling Cars, Building Trust</title>
+    <title>XENOS — Luxury Cars, Rentals &amp; Precision Care</title>
     <meta
       name="description"
-      content="XENOS — Luxury Cars, Curated Fleet Rentals, Direct Vehicle Sales, and Certified Maintenance."
+      content="XENOS — Curated Luxury Cars, Rentals, Direct Vehicle Acquisition, and Certified Repair & Maintenance."
     />
-    <meta property="og:title" content="XENOS — Selling Cars, Building Trust" />
+    <meta property="og:title" content="XENOS — Luxury Cars, Rentals & Precision Care" />
     <meta
       property="og:description"
-      content="XENOS — Luxury Cars, Curated Fleet Rentals, Direct Vehicle Sales, and Certified Maintenance."
+      content="XENOS — Curated Luxury Cars, Rentals, Direct Vehicle Acquisition, and Certified Repair & Maintenance."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
-    <!-- Top Header -->
+    <!-- Minimalist Single-Row Top Bar -->
     <header class="site-header">
       <div class="container header-inner">
         <a href="#home" class="brand-lockup" aria-label="XENOS Home">
           <svg
             class="x-emblem"
-            width="32"
-            height="32"
+            width="28"
+            height="28"
             viewBox="0 0 64 64"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
@@ -51,9 +51,9 @@
             </defs>
             <path
               d="M32 3L57 17.5V46.5L32 61L7 46.5V17.5L32 3Z"
-              stroke="rgba(17,18,20,0.18)"
+              stroke="rgba(17,18,20,0.2)"
               stroke-width="1.3"
-              fill="rgba(17,18,20,0.03)"
+              fill="rgba(17,18,20,0.02)"
             />
             <path d="M14 14H23.5L35 29.8L29.5 34.2L14 14Z" fill="url(#x-dark-a)" />
             <path d="M29 33.8L34.5 29.5L50 50H40.5L29 33.8Z" fill="url(#x-dark-a)" />
@@ -61,7 +61,7 @@
             <path d="M26.2 35L30.8 39.6L23.2 50H14L26.2 35Z" fill="url(#x-dark-b)" />
             <path d="M32 25.5L38.5 32L32 38.5L25.5 32L32 25.5Z" fill="#111214" />
             <path d="M32 27.6L36.4 32L32 36.4L27.6 32L32 27.6Z" fill="#F4F4F2" />
-            <circle cx="32" cy="32" r="1.6" fill="#FF6B00" />
+            <circle cx="32" cy="32" r="1.7" fill="#FF6B00" />
           </svg>
           <span class="brand-name">XENOS</span>
         </a>
@@ -98,56 +98,39 @@
     </header>
 
     <main>
-      <!-- Polestar-Inspired Editorial Hero Showcase -->
+      <!-- Scandinavian Editorial Gallery Hero Showcase (Polestar-Style Spatial Layout) -->
       <section id="home" class="hero-gallery">
-        <div class="container hero-gallery-inner">
-          <div class="hero-editorial-grid">
-            <!-- Top-left Editorial Copy Block -->
-            <div class="hero-copy-col">
-              <span class="hero-kicker" id="hero-kicker">Porsche 911 GT2 RS</span>
-              <h1 class="hero-headline" id="hero-headline">
-                Selling cars, building trust for the modern era.
-              </h1>
-              <p class="hero-price-line mono" id="hero-price">
-                Rent from $1,290/day &middot; Collector Spec $389,000
-              </p>
-              <div class="hero-cta-row">
-                <button type="button" class="btn-discover" id="hero-discover-btn">
-                  <span>Discover</span>
-                  <span class="discover-arrow" aria-hidden="true">&rarr;</span>
-                </button>
-                <a href="#fleet" class="link-all-models">Explore all 26 cars</a>
-              </div>
-            </div>
-
-            <!-- Right/Center Hero Vehicle Showcase + Peeking Next Vehicle -->
-            <div class="hero-stage-col">
-              <div class="hero-main-frame" id="hero-main-frame">
-                <img
-                  src="/images/catalog/porsche-911-gt2-rs.jpg"
-                  alt="Porsche 911 GT2 RS showcase"
-                  id="hero-main-img"
-                  class="hero-main-img"
-                />
-              </div>
-
-              <button
-                type="button"
-                class="hero-peek-frame"
-                id="hero-peek-btn"
-                aria-label="Preview next featured vehicle"
-              >
-                <img
-                  src="/images/catalog/ferrari-laferrari.jpg"
-                  alt="Next featured vehicle preview"
-                  id="hero-peek-img"
-                />
-                <span class="peek-label" id="hero-peek-label">Next &rarr;</span>
+        <div class="container hero-stage-container">
+          <!-- Top-Left Architectural Editorial Copy -->
+          <div class="hero-copy-block">
+            <span class="hero-model-name" id="hero-kicker">Porsche 911 GT2 RS</span>
+            <h1 class="hero-headline" id="hero-headline">
+              Selling cars, building trust for the modern era.
+            </h1>
+            <p class="hero-price-line mono" id="hero-price">
+              Rent from $1,290/day &middot; Collector Spec $389,000
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn-discover" id="hero-discover-btn">
+                <span>Discover</span>
+                <span class="discover-arrow" aria-hidden="true">&rarr;</span>
               </button>
+              <a href="#fleet" class="link-all-models">All 26 cars</a>
             </div>
           </div>
 
-          <!-- Bottom-Left Carousel Dashes & Step Arrows (Matching Pin Layout) -->
+          <!-- Center-Right Open Studio Vehicle Stage -->
+          <div class="hero-centerpiece" id="hero-main-frame">
+            <img
+              src="/images/catalog/porsche-911-gt2-rs.jpg"
+              alt="Porsche 911 GT2 RS showcase"
+              id="hero-main-img"
+              class="hero-main-img"
+            />
+            <div class="hero-floor-shadow" aria-hidden="true"></div>
+          </div>
+
+          <!-- Bottom-Left Minimal Horizontal Dashes + Right Minimalist Arrows -->
           <div class="hero-bottom-bar">
             <div class="hero-dashes" id="hero-dashes" role="tablist" aria-label="Featured showroom vehicles"></div>
             <div class="hero-step-arrows">
@@ -160,9 +143,24 @@
             </div>
           </div>
         </div>
+
+        <!-- Viewport Right-Edge Peeking Next Vehicle (Direct Pin Match) -->
+        <button
+          type="button"
+          class="hero-peek-edge"
+          id="hero-peek-btn"
+          aria-label="Preview next featured vehicle"
+          title="Next featured car"
+        >
+          <img
+            src="/images/catalog/ferrari-laferrari.jpg"
+            alt="Next featured vehicle preview"
+            id="hero-peek-img"
+          />
+        </button>
       </section>
 
-      <!-- Curated 26-Car Showroom Section (View, Rent, Ask to Buy) -->
+      <!-- Curated 26-Car Architectural Gallery Showroom -->
       <section id="fleet" class="section-gallery">
         <div class="container">
           <div class="section-top-split">
@@ -171,8 +169,8 @@
               <h2 class="section-heading">View, Rent &amp; Buy Luxury Cars</h2>
             </div>
             <p class="section-lead">
-              Every photograph in our 26-vehicle collection is paired with verified specs, transparent
-              daily rental rates, and direct purchase or lease options.
+              Every photograph in our 26-vehicle collection pairs verified specifications with
+              transparent daily rental rates and direct acquisition or lease options.
             </p>
           </div>
 
@@ -198,7 +196,7 @@
         </div>
       </section>
 
-      <!-- Repair, Maintenance & Parts Section -->
+      <!-- Repair, Maintenance & Genuine Parts Section -->
       <section id="services" class="section-gallery section-white">
         <div class="container">
           <div class="section-top-split">
@@ -207,8 +205,8 @@
               <h2 class="section-heading">Car Repair &amp; Maintenance</h2>
             </div>
             <p class="section-lead">
-              Factory-interval servicing, exotic powertrain diagnostics, and genuine OEM protection
-              scheduled seamlessly around your calendar.
+              Factory-interval servicing, exotic powertrain diagnostics, and serialized OEM parts
+              scheduled cleanly around your calendar.
             </p>
           </div>
 
@@ -231,11 +229,11 @@
               </div>
             </article>
 
-            <article class="service-card is-active" data-service-index="1">
+            <article class="service-card" data-service-index="1">
               <span class="service-num mono">02.</span>
               <h3 class="service-title">Customer-Centric Concierge</h3>
               <p class="service-desc">
-                Transparent flat-rate agreements, metro residence or tarmac delivery, and direct
+                Transparent flat-rate agreements, residence or airport delivery, and direct
                 specialist updates.
               </p>
               <div class="service-actions">
@@ -254,7 +252,7 @@
               <h3 class="service-title">Genuine OEM Parts &amp; Protection</h3>
               <p class="service-desc">
                 Serialized factory assemblies, self-healing paint protection film, and ceramic care
-                preserving warranty integrity.
+                preserving warranty coverage.
               </p>
               <div class="service-actions">
                 <button type="button" class="btn-text-arrow service-read-btn" data-service="parts">
@@ -270,7 +268,7 @@
         </div>
       </section>
 
-      <!-- Contact & Inquiry Section -->
+      <!-- Direct Contact & Reservation Section -->
       <section id="contact" class="section-gallery">
         <div class="container">
           <div class="contact-panel">
@@ -279,7 +277,7 @@
               <h2 class="contact-heading">Contact Us</h2>
               <p class="contact-copy">
                 Rent a vehicle, ask about buying or leasing terms, or book repair and maintenance.
-                Connect with XENOS directly via X or email.
+                Reach XENOS directly via X or email.
               </p>
 
               <div class="contact-methods">
@@ -404,8 +402,8 @@
             <a href="#home" class="brand-lockup" aria-label="XENOS Home">
               <svg
                 class="x-emblem"
-                width="28"
-                height="28"
+                width="26"
+                height="26"
                 viewBox="0 0 64 64"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -413,9 +411,9 @@
               >
                 <path
                   d="M32 3L57 17.5V46.5L32 61L7 46.5V17.5L32 3Z"
-                  stroke="rgba(17,18,20,0.18)"
+                  stroke="rgba(17,18,20,0.2)"
                   stroke-width="1.3"
-                  fill="rgba(17,18,20,0.03)"
+                  fill="rgba(17,18,20,0.02)"
                 />
                 <path d="M14 14H23.5L35 29.8L29.5 34.2L14 14Z" fill="#111214" />
                 <path d="M29 33.8L34.5 29.5L50 50H40.5L29 33.8Z" fill="#111214" />

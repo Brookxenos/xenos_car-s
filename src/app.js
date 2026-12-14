@@ -496,6 +496,8 @@ let activeFilter = 'All';
 let searchQuery = '';
 let showAllVehicles = false;
 
+const STUDIO_CUTOUT_IDS = new Set(['ford-explorer', 'ford-f150-xlt', 'ford-maverick-xlt-hev']);
+
 function renderHeroSlide() {
   const car = HERO_SLIDES[heroIndex];
   const nextCar = HERO_SLIDES[(heroIndex + 1) % HERO_SLIDES.length];
@@ -513,6 +515,7 @@ function renderHeroSlide() {
   if (mainImg instanceof HTMLImageElement) {
     mainImg.src = car.image;
     mainImg.alt = `${car.name} showcase`;
+    mainImg.classList.toggle('is-studio-blend', STUDIO_CUTOUT_IDS.has(car.id));
   }
   if (peekImg instanceof HTMLImageElement) {
     peekImg.src = nextCar.image;
@@ -563,43 +566,33 @@ function renderFleetGrid() {
     grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;background:#fff;border:1px solid rgba(17,18,20,0.1);border-radius:10px;">No vehicles match "${searchQuery}".</div>`;
   } else {
     grid.innerHTML = list
-      .map(
-        (car) => `
+      .map((car) => {
+        const imgClass = STUDIO_CUTOUT_IDS.has(car.id) ? 'is-studio-blend' : '';
+        return `
       <article class="fleet-card">
-        <div>
-          <div class="fleet-media">
-            <img src="${car.image}" alt="${car.name} — ${car.color}" loading="lazy" />
-            <div class="fleet-top-overlay">
-              <button type="button" class="btn-reserve-badge" data-action="reserve" data-car="${car.name}">
-                Reserve
-              </button>
-              <span class="rate-tag">${car.tag}</span>
-            </div>
+        <div class="fleet-media">
+          <img src="${car.image}" alt="${car.name} — ${car.color}" class="${imgClass}" loading="lazy" referrerpolicy="no-referrer" />
+        </div>
+        <div class="fleet-body">
+          <span class="fleet-kicker">${car.powertrain} &middot; ${car.output} &middot; ${car.color}</span>
+          <h3 class="fleet-title">${car.name}</h3>
+          <p class="fleet-desc">${car.description}</p>
+          <div class="fleet-meta-row">
+            <span class="fleet-price">$${car.rate} / day</span>
+            <span class="fleet-buy-label">${car.buy}</span>
           </div>
-          <div class="fleet-body">
-            <span class="fleet-kicker">${car.powertrain} &middot; ${car.output} &middot; ${car.seating}</span>
-            <div class="fleet-title-row">
-              <h3 class="fleet-title">${car.name}</h3>
-              <span class="fleet-swatch" style="background-color: ${car.swatch}" title="${car.color}"></span>
-            </div>
-            <p class="fleet-desc">${car.description}</p>
-            <div class="fleet-meta-row">
-              <span class="fleet-price">$${car.rate} / day</span>
-              <span class="fleet-buy-label">${car.buy}</span>
-            </div>
-            <div class="fleet-card-actions">
-              <button type="button" class="btn-card-dark" data-action="reserve" data-car="${car.name}">
-                Rent / Buy
-              </button>
-              <button type="button" class="btn-card-light" data-action="details" data-id="${car.id}">
-                View Specs
-              </button>
-            </div>
+          <div class="fleet-card-actions">
+            <button type="button" class="btn-card-dark" data-action="reserve" data-car="${car.name}">
+              Rent / Buy
+            </button>
+            <button type="button" class="btn-card-light" data-action="details" data-id="${car.id}">
+              View Specs
+            </button>
           </div>
         </div>
       </article>
-    `
-      )
+    `;
+      })
       .join('');
   }
 
@@ -721,6 +714,9 @@ document.addEventListener('DOMContentLoaded', () => {
     renderHeroSlide();
   });
   document.getElementById('hero-discover-btn')?.addEventListener('click', () => {
+    openVehicleModal(HERO_SLIDES[heroIndex]);
+  });
+  document.getElementById('hero-main-frame')?.addEventListener('click', () => {
     openVehicleModal(HERO_SLIDES[heroIndex]);
   });
 
