@@ -18,6 +18,7 @@
   </head>
   <body data-page="services">
     <header class="site-header">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox" aria-label="Toggle Menu" />
       <div class="container header-inner">
         <a href="/index.html" class="brand-lockup" aria-label="XENOS'S CARS Home">
           <svg
@@ -53,22 +54,16 @@
         </nav>
 
         <div class="header-actions">
-          <a href="/contact.html?select=Car%20Repairs%20and%20Maintenance" class="btn-header-cta">Book a Service</a>
-          <button
-            type="button"
-            class="mobile-menu-btn"
-            id="mobile-menu-btn"
-            aria-label="Toggle Menu"
-            aria-expanded="false"
-          >
+          <a href="/contact.html" class="btn-header-cta">Book a Service</a>
+          <label for="nav-toggle" class="mobile-menu-btn" aria-label="Toggle Menu">
             <span></span>
             <span></span>
             <span></span>
-          </button>
+          </label>
         </div>
       </div>
 
-      <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile Navigation">
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
         <a href="/index.html" class="mobile-nav-link">Home</a>
         <a href="/cars.html" class="mobile-nav-link">Cars</a>
         <a href="/services.html" class="mobile-nav-link">Services</a>
@@ -100,9 +95,18 @@
               <p class="service-desc">
                 Keep your car in good condition with our repair, servicing, and maintenance services.
               </p>
-              <button type="button" class="btn-service-read service-read-btn" data-service="repair">
-                LEARN MORE
-              </button>
+              <details class="service-details">
+                <summary class="btn-service-read">LEARN MORE</summary>
+                <div class="service-details-body">
+                  <dl class="service-details-list">
+                    <div><dt>Service</dt><dd>Maintenance &amp; Repairs</dd></div>
+                    <div><dt>Checks</dt><dd>Engine, Brakes &amp; Battery</dd></div>
+                    <div><dt>Vehicles</dt><dd>Gas, Hybrid &amp; Electric</dd></div>
+                    <div><dt>Booking</dt><dd>Flexible Appointments</dd></div>
+                  </dl>
+                  <a href="/contact.html#contact" class="btn-card-inline">Book a Service</a>
+                </div>
+              </details>
             </article>
 
             <article class="service-card is-active">
@@ -116,9 +120,18 @@
               <p class="service-desc">
                 Get help choosing a car, checking prices, and finding the right option for your needs.
               </p>
-              <button type="button" class="btn-service-read service-read-btn" data-service="concierge">
-                LEARN MORE
-              </button>
+              <details class="service-details">
+                <summary class="btn-service-read">LEARN MORE</summary>
+                <div class="service-details-body">
+                  <dl class="service-details-list">
+                    <div><dt>Rentals</dt><dd>Daily &amp; Flexible Options</dd></div>
+                    <div><dt>Sales</dt><dd>Clear Car Prices</dd></div>
+                    <div><dt>Comparison</dt><dd>Side-by-Side Specs</dd></div>
+                    <div><dt>Support</dt><dd>Phone, Email &amp; X</dd></div>
+                  </dl>
+                  <a href="/contact.html#contact" class="btn-card-inline">Get Help Choosing</a>
+                </div>
+              </details>
             </article>
 
             <article class="service-card">
@@ -132,9 +145,18 @@
               <p class="service-desc">
                 Find quality car parts and products to help keep your vehicle running well.
               </p>
-              <button type="button" class="btn-service-read service-read-btn" data-service="parts">
-                LEARN MORE
-              </button>
+              <details class="service-details">
+                <summary class="btn-service-read">LEARN MORE</summary>
+                <div class="service-details-body">
+                  <dl class="service-details-list">
+                    <div><dt>Parts</dt><dd>Engine, Brake &amp; Body Parts</dd></div>
+                    <div><dt>Quality</dt><dd>Tested &amp; Reliable</dd></div>
+                    <div><dt>Fitment</dt><dd>Matched to Your Car</dd></div>
+                    <div><dt>Care</dt><dd>Long-Term Reliability</dd></div>
+                  </dl>
+                  <a href="/contact.html#contact" class="btn-card-inline">Ask About Parts</a>
+                </div>
+              </details>
             </article>
           </div>
 
@@ -148,7 +170,7 @@
                   Share your car brand, model, and what needs attention. We check brakes, engines,
                   batteries, and suspension and give you a clear plan before starting work.
                 </p>
-                <a href="/contact.html?select=Service%3A%20Car%20Repairs%20and%20Maintenance" class="btn-card-inline">Book a Service</a>
+                <a href="/contact.html#contact" class="btn-card-inline">Book a Service</a>
               </div>
 
               <div class="about-card">
@@ -158,7 +180,7 @@
                   Need new brake pads, filters, wheels, or body parts? Tell us your car details and
                   we will help you order the right part.
                 </p>
-                <a href="/contact.html?select=Service%3A%20Quality%20Car%20Parts" class="btn-card-inline">Ask About Parts</a>
+                <a href="/contact.html#contact" class="btn-card-inline">Ask About Parts</a>
               </div>
             </div>
           </div>
@@ -200,16 +222,5 @@
         </div>
       </div>
     </footer>
-
-    <div class="modal-backdrop" id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-panel">
-        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">
-          &times;
-        </button>
-        <div id="modal-body"></div>
-      </div>
-    </div>
-
-    <script type="module" src="/src/app.js"></script>
   </body>
 </html>

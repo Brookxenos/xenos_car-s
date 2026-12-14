@@ -25,6 +25,7 @@
   </head>
   <body data-page="home">
     <header class="site-header">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox" aria-label="Toggle Menu" />
       <div class="container header-inner">
         <a href="/index.html" class="brand-lockup" aria-label="XENOS'S CARS Home">
           <svg
@@ -73,22 +74,16 @@
         </nav>
 
         <div class="header-actions">
-          <a href="/contact.html?select=Car%20Repairs%20and%20Maintenance" class="btn-header-cta">Book a Service</a>
-          <button
-            type="button"
-            class="mobile-menu-btn"
-            id="mobile-menu-btn"
-            aria-label="Toggle Menu"
-            aria-expanded="false"
-          >
+          <a href="/contact.html" class="btn-header-cta">Book a Service</a>
+          <label for="nav-toggle" class="mobile-menu-btn" aria-label="Toggle Menu">
             <span></span>
             <span></span>
             <span></span>
-          </button>
+          </label>
         </div>
       </div>
 
-      <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile Navigation">
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
         <a href="/index.html" class="mobile-nav-link">Home</a>
         <a href="/cars.html" class="mobile-nav-link">Cars</a>
         <a href="/services.html" class="mobile-nav-link">Services</a>
@@ -98,7 +93,6 @@
     </header>
 
     <main>
-      <!-- Full-Screen Hero with Edge-to-Edge Video Background -->
       <section id="home" class="hero-section">
         <video
           class="hero-bg-video"
@@ -125,13 +119,12 @@
             </p>
             <div class="hero-actions">
               <a href="/cars.html" class="btn-hero-primary">EXPLORE CARS</a>
-              <a href="/contact.html?select=Car%20Repairs%20and%20Maintenance" class="btn-hero-secondary">BOOK A SERVICE</a>
+              <a href="#contact" class="btn-hero-secondary">BOOK A SERVICE</a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Our Services -->
       <section id="services" class="section-dark">
         <div class="container">
           <div class="section-centered-header">
@@ -141,8 +134,8 @@
             </p>
           </div>
 
-          <div class="services-grid" id="services-grid">
-            <article class="service-card" data-service-index="0">
+          <div class="services-grid">
+            <article class="service-card">
               <div class="service-icon-circle" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
@@ -152,12 +145,21 @@
               <p class="service-desc">
                 Keep your car in good condition with our repair, servicing, and maintenance services.
               </p>
-              <button type="button" class="btn-service-read service-read-btn" data-service="repair">
-                LEARN MORE
-              </button>
+              <details class="service-details">
+                <summary class="btn-service-read">LEARN MORE</summary>
+                <div class="service-details-body">
+                  <dl class="service-details-list">
+                    <div><dt>Service</dt><dd>Maintenance &amp; Repairs</dd></div>
+                    <div><dt>Checks</dt><dd>Engine, Brakes &amp; Battery</dd></div>
+                    <div><dt>Vehicles</dt><dd>Gas, Hybrid &amp; Electric</dd></div>
+                    <div><dt>Booking</dt><dd>Flexible Appointments</dd></div>
+                  </dl>
+                  <a href="#contact" class="btn-card-inline">Book a Service</a>
+                </div>
+              </details>
             </article>
 
-            <article class="service-card is-active" data-service-index="1">
+            <article class="service-card is-active">
               <div class="service-icon-circle" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
@@ -168,12 +170,21 @@
               <p class="service-desc">
                 Get help choosing a car, checking prices, and finding the right option for your needs.
               </p>
-              <button type="button" class="btn-service-read service-read-btn" data-service="concierge">
-                LEARN MORE
-              </button>
+              <details class="service-details">
+                <summary class="btn-service-read">LEARN MORE</summary>
+                <div class="service-details-body">
+                  <dl class="service-details-list">
+                    <div><dt>Rentals</dt><dd>Daily &amp; Flexible Options</dd></div>
+                    <div><dt>Sales</dt><dd>Clear Car Prices</dd></div>
+                    <div><dt>Comparison</dt><dd>Side-by-Side Specs</dd></div>
+                    <div><dt>Support</dt><dd>Phone, Email &amp; X</dd></div>
+                  </dl>
+                  <a href="#contact" class="btn-card-inline">Get Help Choosing</a>
+                </div>
+              </details>
             </article>
 
-            <article class="service-card" data-service-index="2">
+            <article class="service-card">
               <div class="service-icon-circle" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="8" r="6" />
@@ -184,29 +195,23 @@
               <p class="service-desc">
                 Find quality car parts and products to help keep your vehicle running well.
               </p>
-              <button type="button" class="btn-service-read service-read-btn" data-service="parts">
-                LEARN MORE
-              </button>
+              <details class="service-details">
+                <summary class="btn-service-read">LEARN MORE</summary>
+                <div class="service-details-body">
+                  <dl class="service-details-list">
+                    <div><dt>Parts</dt><dd>Engine, Brake &amp; Body Parts</dd></div>
+                    <div><dt>Quality</dt><dd>Tested &amp; Reliable</dd></div>
+                    <div><dt>Fitment</dt><dd>Matched to Your Car</dd></div>
+                    <div><dt>Care</dt><dd>Long-Term Reliability</dd></div>
+                  </dl>
+                  <a href="#contact" class="btn-card-inline">Ask About Parts</a>
+                </div>
+              </details>
             </article>
-          </div>
-
-          <div class="service-controls-bar">
-            <button type="button" class="circle-arrow-btn" id="service-prev" aria-label="Previous service">
-              &larr;
-            </button>
-            <div class="service-indicators" id="service-indicators" role="tablist" aria-label="Highlight service">
-              <button type="button" class="service-dash" data-index="0" aria-label="Service 1"></button>
-              <button type="button" class="service-dash is-active" data-index="1" aria-label="Service 2"></button>
-              <button type="button" class="service-dash" data-index="2" aria-label="Service 3"></button>
-            </div>
-            <button type="button" class="circle-arrow-btn" id="service-next" aria-label="Next service">
-              &rarr;
-            </button>
           </div>
         </div>
       </section>
 
-      <!-- Rent a Car -->
       <section id="rent-fleet" class="section-dark section-showroom">
         <div class="container">
           <div class="section-header-split">
@@ -220,23 +225,223 @@
             <a href="/cars.html#rent-fleet" class="btn-section-link">VIEW ALL RENTAL CARS &rarr;</a>
           </div>
 
+          <input type="radio" name="rent-cat" id="rent-all" class="css-filter-radio" checked />
+          <input type="radio" name="rent-cat" id="rent-sports" class="css-filter-radio" />
+          <input type="radio" name="rent-cat" id="rent-suv" class="css-filter-radio" />
+          <input type="radio" name="rent-cat" id="rent-ev" class="css-filter-radio" />
+
           <div class="fleet-toolbar">
-            <div class="filter-tabs" id="rent-filters" role="group" aria-label="Filter rental cars by category"></div>
-            <div class="search-box">
-              <input
-                type="search"
-                id="rent-search"
-                placeholder="Search by car brand or model..."
-                aria-label="Search rental cars"
-              />
+            <div class="filter-tabs" role="group" aria-label="Filter rental cars by category">
+              <label for="rent-all" class="filter-tab">All Cars (6)</label>
+              <label for="rent-sports" class="filter-tab">Sports Cars (4)</label>
+              <label for="rent-suv" class="filter-tab">SUVs and Trucks (2)</label>
+              <label for="rent-ev" class="filter-tab">Electric Cars (2)</label>
             </div>
           </div>
 
-          <div class="fleet-grid" id="rent-grid"></div>
+          <div class="fleet-grid">
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/porsche-911-gt2-rs.jpg" alt="Porsche 911 GT2 RS — Chalk Carbon" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Porsche 911 GT2 RS</h3>
+                <p class="fleet-desc">Chalk exterior with exposed carbon-fiber Weissach hood stripe, center-lock forged wheels, PCCB calipers, and rear wing.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed PDK</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">700 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$1,290 <small>/ day</small></span>
+                  </div>
+                  <a href="#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>3.8L Twin-Turbo Flat-6</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed PDK</strong></div>
+                      <div><span>Color</span><strong>Chalk Carbon</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports" data-ev="true">
+              <div class="fleet-media">
+                <img src="/images/catalog/ferrari-laferrari.jpg" alt="Ferrari LaFerrari — Rosso Corsa" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Ferrari LaFerrari</h3>
+                <p class="fleet-desc">Rosso Corsa hypercar with Nero Daytona roof, carbon-fiber front splitter, and yellow brake calipers.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed F1 DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Hybrid</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">950 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$1,850 <small>/ day</small></span>
+                  </div>
+                  <a href="#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>6.3L V12 HY-KERS</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed F1 DCT</strong></div>
+                      <div><span>Color</span><strong>Rosso Corsa</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/mercedes-amg-gtr.jpg" alt="Mercedes-AMG GT R — Selenite Grey" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Mercedes-AMG GT R</h3>
+                <p class="fleet-desc">Designo Selenite Grey Magno finish with bespoke yellow Panamericana grille slats, aero splitters, calipers, and fixed rear wing.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">577 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$740 <small>/ day</small></span>
+                  </div>
+                  <a href="#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>4.0L Biturbo V8</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed DCT</strong></div>
+                      <div><span>Color</span><strong>Selenite Grey</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="suv">
+              <div class="fleet-media">
+                <img src="/images/catalog/bmw-x3-30-xdrive.jpg" alt="2026 BMW X3 30 xDrive — Arctic Blue" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">SUV &middot; 2026</span>
+                <h3 class="fleet-title">BMW X3 30 xDrive</h3>
+                <p class="fleet-desc">Arctic Race Blue Metallic luxury SUV with illuminated diagonal kidney grille and standard xDrive AWD.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>xDrive AWD</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">255 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$229 <small>/ day</small></span>
+                  </div>
+                  <a href="#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>2.0L TwinPower Turbo</strong></div>
+                      <div><span>Drivetrain</span><strong>xDrive AWD</strong></div>
+                      <div><span>Color</span><strong>Arctic Blue</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="suv" data-ev="true">
+              <div class="fleet-media">
+                <img src="/images/catalog/toyota-urban-cruiser.jpg" alt="2026 Toyota Urban Cruiser — Pearl White" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Electric SUV &middot; 2026</span>
+                <h3 class="fleet-title">Toyota Urban Cruiser</h3>
+                <p class="fleet-desc">Platinum Pearl White electric SUV with 128 kW battery, 7 SRS airbags, and Toyota Safety Sense.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>Single-Speed EV</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Electric</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">174 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$189 <small>/ day</small></span>
+                  </div>
+                  <a href="#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>128 kW Lithium-Ion EV</strong></div>
+                      <div><span>Drivetrain</span><strong>Electric Drive</strong></div>
+                      <div><span>Color</span><strong>Pearl White</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/lamborghini-aventador-s.jpg" alt="Lamborghini Aventador S — Arancio Argos" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Lamborghini Aventador S</h3>
+                <p class="fleet-desc">Arancio Argos pearl orange V12 flagship with hexagonal front aero intakes and gloss black mirror caps.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>All-Wheel Drive</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">730 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$1,390 <small>/ day</small></span>
+                  </div>
+                  <a href="#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>6.5L NA V12</strong></div>
+                      <div><span>Drivetrain</span><strong>All-Wheel Drive</strong></div>
+                      <div><span>Color</span><strong>Arancio Argos</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <!-- Buy a Car -->
       <section id="buy-fleet" class="section-alt section-showroom">
         <div class="container">
           <div class="section-header-split">
@@ -250,23 +455,223 @@
             <a href="/cars.html#buy-fleet" class="btn-section-link">VIEW ALL CARS FOR SALE &rarr;</a>
           </div>
 
+          <input type="radio" name="buy-cat" id="buy-all" class="css-filter-radio" checked />
+          <input type="radio" name="buy-cat" id="buy-sports" class="css-filter-radio" />
+          <input type="radio" name="buy-cat" id="buy-suv" class="css-filter-radio" />
+          <input type="radio" name="buy-cat" id="buy-ev" class="css-filter-radio" />
+
           <div class="fleet-toolbar">
-            <div class="filter-tabs" id="buy-filters" role="group" aria-label="Filter cars for sale by category"></div>
-            <div class="search-box">
-              <input
-                type="search"
-                id="buy-search"
-                placeholder="Search by car brand or model..."
-                aria-label="Search cars for sale"
-              />
+            <div class="filter-tabs" role="group" aria-label="Filter cars for sale by category">
+              <label for="buy-all" class="filter-tab">All Cars (6)</label>
+              <label for="buy-sports" class="filter-tab">Sports Cars (4)</label>
+              <label for="buy-suv" class="filter-tab">SUVs and Trucks (2)</label>
+              <label for="buy-ev" class="filter-tab">Electric Cars (2)</label>
             </div>
           </div>
 
-          <div class="fleet-grid" id="buy-grid"></div>
+          <div class="fleet-grid">
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/porsche-911-gt2-rs.jpg" alt="Porsche 911 GT2 RS — Chalk Carbon" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Porsche 911 GT2 RS</h3>
+                <p class="fleet-desc">Chalk exterior with exposed carbon-fiber Weissach hood stripe, center-lock forged wheels, PCCB calipers, and rear wing.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>3.8L Twin-Turbo Flat-6</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed PDK</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">700 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">Collector Spec · $389,000</span>
+                  </div>
+                  <a href="#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed PDK</strong></div>
+                      <div><span>Color</span><strong>Chalk Carbon</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports" data-ev="true">
+              <div class="fleet-media">
+                <img src="/images/catalog/ferrari-laferrari.jpg" alt="Ferrari LaFerrari — Rosso Corsa" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">By Request</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Ferrari LaFerrari</h3>
+                <p class="fleet-desc">Rosso Corsa hypercar with Nero Daytona roof, carbon-fiber front splitter, and yellow brake calipers.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>6.3L V12 HY-KERS</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed F1 DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Hybrid</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">950 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">Collector Allocation</span>
+                  </div>
+                  <a href="#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed F1 DCT</strong></div>
+                      <div><span>Color</span><strong>Rosso Corsa</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                      <div><span>Status</span><strong>By Request</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/mercedes-amg-gtr.jpg" alt="Mercedes-AMG GT R — Selenite Grey" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Mercedes-AMG GT R</h3>
+                <p class="fleet-desc">Designo Selenite Grey Magno finish with bespoke yellow Panamericana grille slats, aero splitters, calipers, and fixed rear wing.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>4.0L Biturbo V8</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">577 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">MSRP $164,900</span>
+                  </div>
+                  <a href="#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed DCT</strong></div>
+                      <div><span>Color</span><strong>Selenite Grey</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="suv">
+              <div class="fleet-media">
+                <img src="/images/catalog/bmw-x3-30-xdrive.jpg" alt="2026 BMW X3 30 xDrive — Arctic Blue" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Lease Available</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">SUV &middot; 2026</span>
+                <h3 class="fleet-title">BMW X3 30 xDrive</h3>
+                <p class="fleet-desc">Arctic Race Blue Metallic luxury SUV with illuminated diagonal kidney grille and standard xDrive AWD.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>2.0L TwinPower Turbo</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>xDrive AWD</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">255 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">Lease $549/mo · 39 mos</span>
+                  </div>
+                  <a href="#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>xDrive AWD</strong></div>
+                      <div><span>Color</span><strong>Arctic Blue</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                      <div><span>Status</span><strong>Lease Available</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="suv" data-ev="true">
+              <div class="fleet-media">
+                <img src="/images/catalog/toyota-urban-cruiser.jpg" alt="2026 Toyota Urban Cruiser — Pearl White" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Electric SUV &middot; 2026</span>
+                <h3 class="fleet-title">Toyota Urban Cruiser</h3>
+                <p class="fleet-desc">Platinum Pearl White electric SUV with 128 kW battery, 7 SRS airbags, and Toyota Safety Sense.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>128 kW Lithium-Ion EV</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>Single-Speed EV</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Electric</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">174 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">OTR Price B$70,577</span>
+                  </div>
+                  <a href="#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>Electric Drive</strong></div>
+                      <div><span>Color</span><strong>Pearl White</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/lamborghini-aventador-s.jpg" alt="Lamborghini Aventador S — Arancio Argos" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Lamborghini Aventador S</h3>
+                <p class="fleet-desc">Arancio Argos pearl orange V12 flagship with hexagonal front aero intakes and gloss black mirror caps.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>6.5L NA V12</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>All-Wheel Drive</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">730 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">MSRP $421,321</span>
+                  </div>
+                  <a href="#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>All-Wheel Drive</strong></div>
+                      <div><span>Color</span><strong>Arancio Argos</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <!-- Contact Us -->
       <section id="contact" class="section-dark">
         <div class="container">
           <div class="contact-panel">
@@ -333,7 +738,7 @@
 
             <div class="contact-form-wrap">
               <h3 class="form-heading">Send Us a Message</h3>
-              <form id="contact-form" class="contact-form" novalidate>
+              <form id="contact-form" class="contact-form" action="#contact-sent" method="get">
                 <div class="form-row-2">
                   <div class="form-field">
                     <label for="first-name">First Name <span class="req">*</span></label>
@@ -352,13 +757,75 @@
 
                 <div class="form-field">
                   <label for="service-select">Choose a Service <span class="req">*</span></label>
-                  <select id="service-select" name="service"></select>
+                  <select id="service-select" name="service" required>
+                  <optgroup label="Rent a Car">
+                    <option value="Rent: Porsche 911 GT2 RS">Rent Porsche 911 GT2 RS ($1290/day)</option>
+                    <option value="Rent: Ferrari LaFerrari">Rent Ferrari LaFerrari ($1850/day)</option>
+                    <option value="Rent: Mercedes-AMG GT R">Rent Mercedes-AMG GT R ($740/day)</option>
+                    <option value="Rent: 2026 BMW X3 30 xDrive">Rent 2026 BMW X3 30 xDrive ($229/day)</option>
+                    <option value="Rent: 2026 Toyota Urban Cruiser">Rent 2026 Toyota Urban Cruiser ($189/day)</option>
+                    <option value="Rent: Lamborghini Aventador S">Rent Lamborghini Aventador S ($1390/day)</option>
+                    <option value="Rent: McLaren 720S">Rent McLaren 720S ($1150/day)</option>
+                    <option value="Rent: Chevrolet Corvette Z06 (Z07)">Rent Chevrolet Corvette Z06 (Z07) ($690/day)</option>
+                    <option value="Rent: Mercedes-AMG GT">Rent Mercedes-AMG GT ($590/day)</option>
+                    <option value="Rent: Porsche 718 Cayman GT4">Rent Porsche 718 Cayman GT4 ($480/day)</option>
+                    <option value="Rent: Porsche 718 Cayman">Rent Porsche 718 Cayman ($349/day)</option>
+                    <option value="Rent: Nissan GT-R Premium (R35)">Rent Nissan GT-R Premium (R35) ($449/day)</option>
+                    <option value="Rent: Nissan GT-R Aero Spec (R35)">Rent Nissan GT-R Aero Spec (R35) ($489/day)</option>
+                    <option value="Rent: BMW M4 Coupe (F82)">Rent BMW M4 Coupe (F82) ($289/day)</option>
+                    <option value="Rent: BMW M3 Sedan (F80)">Rent BMW M3 Sedan (F80) ($279/day)</option>
+                    <option value="Rent: BMW M3 Competition (F80)">Rent BMW M3 Competition (F80) ($289/day)</option>
+                    <option value="Rent: BMW M2 Coupe (F87)">Rent BMW M2 Coupe (F87) ($249/day)</option>
+                    <option value="Rent: Ford Mustang GT 5.0 (Steeda)">Rent Ford Mustang GT 5.0 (Steeda) ($219/day)</option>
+                    <option value="Rent: Ford Mustang GT Track Pack">Rent Ford Mustang GT Track Pack ($199/day)</option>
+                    <option value="Rent: Dodge Challenger SRT">Rent Dodge Challenger SRT ($239/day)</option>
+                    <option value="Rent: Subaru BRZ Coupe">Rent Subaru BRZ Coupe ($149/day)</option>
+                    <option value="Rent: 2026 Ford Explorer">Rent 2026 Ford Explorer ($209/day)</option>
+                    <option value="Rent: Ford Expedition Limited">Rent Ford Expedition Limited ($239/day)</option>
+                    <option value="Rent: 2026 Ford F-150 XLT">Rent 2026 Ford F-150 XLT ($219/day)</option>
+                    <option value="Rent: 2026 Ford Maverick XLT HEV">Rent 2026 Ford Maverick XLT HEV ($149/day)</option>
+                    <option value="Rent: Volkswagen Polo TSI">Rent Volkswagen Polo TSI ($95/day)</option>
+                  </optgroup>
+                  <optgroup label="Buy a Car">
+                    <option value="Buy: Porsche 911 GT2 RS">Buy Porsche 911 GT2 RS (Collector Spec · $389,000)</option>
+                    <option value="Buy: Ferrari LaFerrari">Buy Ferrari LaFerrari (Collector Allocation)</option>
+                    <option value="Buy: Mercedes-AMG GT R">Buy Mercedes-AMG GT R (MSRP $164,900)</option>
+                    <option value="Buy: 2026 BMW X3 30 xDrive">Buy 2026 BMW X3 30 xDrive (Lease $549/mo · 39 mos)</option>
+                    <option value="Buy: 2026 Toyota Urban Cruiser">Buy 2026 Toyota Urban Cruiser (OTR Price B$70,577)</option>
+                    <option value="Buy: Lamborghini Aventador S">Buy Lamborghini Aventador S (MSRP $421,321)</option>
+                    <option value="Buy: McLaren 720S">Buy McLaren 720S (MSRP $305,000)</option>
+                    <option value="Buy: Chevrolet Corvette Z06 (Z07)">Buy Chevrolet Corvette Z06 (Z07) (MSRP $138,500)</option>
+                    <option value="Buy: Mercedes-AMG GT">Buy Mercedes-AMG GT (MSRP $124,000)</option>
+                    <option value="Buy: Porsche 718 Cayman GT4">Buy Porsche 718 Cayman GT4 (MSRP $106,500)</option>
+                    <option value="Buy: Porsche 718 Cayman">Buy Porsche 718 Cayman (MSRP $68,300)</option>
+                    <option value="Buy: Nissan GT-R Premium (R35)">Buy Nissan GT-R Premium (R35) (MSRP $113,540)</option>
+                    <option value="Buy: Nissan GT-R Aero Spec (R35)">Buy Nissan GT-R Aero Spec (R35) (Custom Spec · $126,900)</option>
+                    <option value="Buy: BMW M4 Coupe (F82)">Buy BMW M4 Coupe (F82) (Est. $54,900 · 3.9% APR)</option>
+                    <option value="Buy: BMW M3 Sedan (F80)">Buy BMW M3 Sedan (F80) (Est. $56,500)</option>
+                    <option value="Buy: BMW M3 Competition (F80)">Buy BMW M3 Competition (F80) (Est. $58,900)</option>
+                    <option value="Buy: BMW M2 Coupe (F87)">Buy BMW M2 Coupe (F87) (Est. $49,500)</option>
+                    <option value="Buy: Ford Mustang GT 5.0 (Steeda)">Buy Ford Mustang GT 5.0 (Steeda) (Est. $38,900)</option>
+                    <option value="Buy: Ford Mustang GT Track Pack">Buy Ford Mustang GT Track Pack (Est. $32,500)</option>
+                    <option value="Buy: Dodge Challenger SRT">Buy Dodge Challenger SRT (Est. $48,500)</option>
+                    <option value="Buy: Subaru BRZ Coupe">Buy Subaru BRZ Coupe (Est. $26,800)</option>
+                    <option value="Buy: 2026 Ford Explorer">Buy 2026 Ford Explorer (1.9% APR for 60 mos)</option>
+                    <option value="Buy: Ford Expedition Limited">Buy Ford Expedition Limited (Est. $54,900)</option>
+                    <option value="Buy: 2026 Ford F-150 XLT">Buy 2026 Ford F-150 XLT (1.9% APR for 60 mos)</option>
+                    <option value="Buy: 2026 Ford Maverick XLT HEV">Buy 2026 Ford Maverick XLT HEV (Lease $399/mo · 36 mos)</option>
+                    <option value="Buy: Volkswagen Polo TSI">Buy Volkswagen Polo TSI (Est. $17,900)</option>
+                  </optgroup>
+                  <optgroup label="Car Services">
+                    <option value="Service: Car Repairs and Maintenance">Car Repairs and Maintenance</option>
+                    <option value="Service: Help With Renting and Buying">Help With Renting and Buying</option>
+                    <option value="Service: Quality Car Parts">Quality Car Parts</option>
+                  </optgroup>
+                  </select>
                 </div>
 
                 <div class="form-field">
                   <label for="phone">Phone Number <span class="req">*</span></label>
                   <div class="phone-group">
-                    <select id="country-code" aria-label="Country code">
+                    <select id="country-code" name="countryCode" aria-label="Country code">
                       <option value="+251">+251</option>
                       <option value="+1">+1</option>
                       <option value="+44">+44</option>
@@ -369,6 +836,7 @@
                       id="phone"
                       name="phone"
                       type="tel"
+                      minlength="7"
                       placeholder="Enter your phone number"
                       required
                     />
@@ -385,7 +853,9 @@
                   ></textarea>
                 </div>
 
-                <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+                <p id="contact-sent" class="form-confirmation" role="status">
+                  Thank you! Your message has been received. We will reply shortly.
+                </p>
 
                 <button type="submit" class="btn-submit">SEND MESSAGE</button>
               </form>
@@ -452,17 +922,5 @@
         </div>
       </div>
     </footer>
-
-    <!-- Shared Detail Modal -->
-    <div class="modal-backdrop" id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-panel">
-        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">
-          &times;
-        </button>
-        <div id="modal-body"></div>
-      </div>
-    </div>
-
-    <script type="module" src="/src/app.js"></script>
   </body>
 </html>

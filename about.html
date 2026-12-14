@@ -18,6 +18,7 @@
   </head>
   <body data-page="about">
     <header class="site-header">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox" aria-label="Toggle Menu" />
       <div class="container header-inner">
         <a href="/index.html" class="brand-lockup" aria-label="XENOS'S CARS Home">
           <svg
@@ -53,22 +54,16 @@
         </nav>
 
         <div class="header-actions">
-          <a href="/contact.html?select=Car%20Repairs%20and%20Maintenance" class="btn-header-cta">Book a Service</a>
-          <button
-            type="button"
-            class="mobile-menu-btn"
-            id="mobile-menu-btn"
-            aria-label="Toggle Menu"
-            aria-expanded="false"
-          >
+          <a href="/contact.html" class="btn-header-cta">Book a Service</a>
+          <label for="nav-toggle" class="mobile-menu-btn" aria-label="Toggle Menu">
             <span></span>
             <span></span>
             <span></span>
-          </button>
+          </label>
         </div>
       </div>
 
-      <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile Navigation">
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
         <a href="/index.html" class="mobile-nav-link">Home</a>
         <a href="/cars.html" class="mobile-nav-link">Cars</a>
         <a href="/services.html" class="mobile-nav-link">Services</a>
@@ -169,7 +164,5 @@
         </div>
       </div>
     </footer>
-
-    <script type="module" src="/src/app.js"></script>
   </body>
 </html>

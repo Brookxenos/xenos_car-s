@@ -18,6 +18,7 @@
   </head>
   <body data-page="cars">
     <header class="site-header">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox" aria-label="Toggle Menu" />
       <div class="container header-inner">
         <a href="/index.html" class="brand-lockup" aria-label="XENOS'S CARS Home">
           <svg
@@ -53,22 +54,16 @@
         </nav>
 
         <div class="header-actions">
-          <a href="/contact.html?select=Car%20Repairs%20and%20Maintenance" class="btn-header-cta">Book a Service</a>
-          <button
-            type="button"
-            class="mobile-menu-btn"
-            id="mobile-menu-btn"
-            aria-label="Toggle Menu"
-            aria-expanded="false"
-          >
+          <a href="/contact.html" class="btn-header-cta">Book a Service</a>
+          <label for="nav-toggle" class="mobile-menu-btn" aria-label="Toggle Menu">
             <span></span>
             <span></span>
             <span></span>
-          </button>
+          </label>
         </div>
       </div>
 
-      <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile Navigation">
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
         <a href="/index.html" class="mobile-nav-link">Home</a>
         <a href="/cars.html" class="mobile-nav-link">Cars</a>
         <a href="/services.html" class="mobile-nav-link">Services</a>
@@ -93,7 +88,6 @@
         </div>
       </section>
 
-      <!-- Section A: Rent a Car -->
       <section id="rent-fleet" class="section-dark section-showroom">
         <div class="container">
           <div class="section-header-split">
@@ -106,23 +100,883 @@
             </div>
           </div>
 
+          <input type="radio" name="rent-cat" id="rent-all" class="css-filter-radio" checked />
+          <input type="radio" name="rent-cat" id="rent-sports" class="css-filter-radio" />
+          <input type="radio" name="rent-cat" id="rent-suv" class="css-filter-radio" />
+          <input type="radio" name="rent-cat" id="rent-ev" class="css-filter-radio" />
+
           <div class="fleet-toolbar">
-            <div class="filter-tabs" id="rent-filters" role="group" aria-label="Filter rental cars by category"></div>
-            <div class="search-box">
-              <input
-                type="search"
-                id="rent-search"
-                placeholder="Search by car brand or model..."
-                aria-label="Search rental cars"
-              />
+            <div class="filter-tabs" role="group" aria-label="Filter rental cars by category">
+              <label for="rent-all" class="filter-tab">All Cars (26)</label>
+              <label for="rent-sports" class="filter-tab">Sports Cars (19)</label>
+              <label for="rent-suv" class="filter-tab">SUVs and Trucks (7)</label>
+              <label for="rent-ev" class="filter-tab">Electric Cars (3)</label>
             </div>
           </div>
 
-          <div class="fleet-grid" id="rent-grid"></div>
+          <div class="fleet-grid">
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/porsche-911-gt2-rs.jpg" alt="Porsche 911 GT2 RS — Chalk Carbon" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Porsche 911 GT2 RS</h3>
+                <p class="fleet-desc">Chalk exterior with exposed carbon-fiber Weissach hood stripe, center-lock forged wheels, PCCB calipers, and rear wing.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed PDK</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">700 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$1,290 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>3.8L Twin-Turbo Flat-6</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed PDK</strong></div>
+                      <div><span>Color</span><strong>Chalk Carbon</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports" data-ev="true">
+              <div class="fleet-media">
+                <img src="/images/catalog/ferrari-laferrari.jpg" alt="Ferrari LaFerrari — Rosso Corsa" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Ferrari LaFerrari</h3>
+                <p class="fleet-desc">Rosso Corsa hypercar with Nero Daytona roof, carbon-fiber front splitter, and yellow brake calipers.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed F1 DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Hybrid</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">950 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$1,850 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>6.3L V12 HY-KERS</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed F1 DCT</strong></div>
+                      <div><span>Color</span><strong>Rosso Corsa</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/mercedes-amg-gtr.jpg" alt="Mercedes-AMG GT R — Selenite Grey" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Mercedes-AMG GT R</h3>
+                <p class="fleet-desc">Designo Selenite Grey Magno finish with bespoke yellow Panamericana grille slats, aero splitters, calipers, and fixed rear wing.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">577 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$740 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>4.0L Biturbo V8</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed DCT</strong></div>
+                      <div><span>Color</span><strong>Selenite Grey</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="suv">
+              <div class="fleet-media">
+                <img src="/images/catalog/bmw-x3-30-xdrive.jpg" alt="2026 BMW X3 30 xDrive — Arctic Blue" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">SUV &middot; 2026</span>
+                <h3 class="fleet-title">BMW X3 30 xDrive</h3>
+                <p class="fleet-desc">Arctic Race Blue Metallic luxury SUV with illuminated diagonal kidney grille and standard xDrive AWD.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>xDrive AWD</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">255 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$229 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>2.0L TwinPower Turbo</strong></div>
+                      <div><span>Drivetrain</span><strong>xDrive AWD</strong></div>
+                      <div><span>Color</span><strong>Arctic Blue</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="suv" data-ev="true">
+              <div class="fleet-media">
+                <img src="/images/catalog/toyota-urban-cruiser.jpg" alt="2026 Toyota Urban Cruiser — Pearl White" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Electric SUV &middot; 2026</span>
+                <h3 class="fleet-title">Toyota Urban Cruiser</h3>
+                <p class="fleet-desc">Platinum Pearl White electric SUV with 128 kW battery, 7 SRS airbags, and Toyota Safety Sense.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>Single-Speed EV</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Electric</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">174 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$189 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>128 kW Lithium-Ion EV</strong></div>
+                      <div><span>Drivetrain</span><strong>Electric Drive</strong></div>
+                      <div><span>Color</span><strong>Pearl White</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/lamborghini-aventador-s.jpg" alt="Lamborghini Aventador S — Arancio Argos" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Lamborghini Aventador S</h3>
+                <p class="fleet-desc">Arancio Argos pearl orange V12 flagship with hexagonal front aero intakes and gloss black mirror caps.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>All-Wheel Drive</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">730 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$1,390 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>6.5L NA V12</strong></div>
+                      <div><span>Drivetrain</span><strong>All-Wheel Drive</strong></div>
+                      <div><span>Color</span><strong>Arancio Argos</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/mclaren-720s.jpg" alt="McLaren 720S — Glacier Silver" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">McLaren 720S</h3>
+                <p class="fleet-desc">Glacier Silver supercar with black roof canopy, sculpted eye-socket intakes, and yellow brake calipers.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed SSG</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">710 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$1,150 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>4.0L Twin-Turbo V8</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed SSG</strong></div>
+                      <div><span>Color</span><strong>Glacier Silver</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/corvette-z06-c8.jpg" alt="Chevrolet Corvette Z06 (Z07) — Satin Black" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Chevrolet Corvette Z06 (Z07)</h3>
+                <p class="fleet-desc">Satin Black mid-engine Z06 with carbon front dive planes, Z07 rear wing, and crimson bucket seats.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>8-Speed DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">670 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$690 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>5.5L Flat-Plane V8</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 8-Speed DCT</strong></div>
+                      <div><span>Color</span><strong>Satin Black</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/mercedes-amg-gt-yellow.jpg" alt="Mercedes-AMG GT — Solarbeam Yellow" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Mercedes-AMG GT</h3>
+                <p class="fleet-desc">AMG Solarbeam Yellow Metallic coupe with contrasting black panoramic roof and long sculpted hood.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">469 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$590 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>4.0L Biturbo V8</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed DCT</strong></div>
+                      <div><span>Color</span><strong>Solarbeam Yellow</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/porsche-718-cayman-gt4.jpg" alt="Porsche 718 Cayman GT4 — Guards Red" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Porsche 718 Cayman GT4</h3>
+                <p class="fleet-desc">Guards Red studio-spec coupe with Satin Platinum forged wheels, red calipers, and fixed rear wing.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed PDK</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">414 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$480 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>4.0L Flat-6</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 6-Speed / PDK</strong></div>
+                      <div><span>Color</span><strong>Guards Red</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/porsche-718-cayman.jpg" alt="Porsche 718 Cayman — Agate Grey" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Porsche 718 Cayman</h3>
+                <p class="fleet-desc">Agate Grey Metallic mid-engine sports coupe with gloss black 20-inch Carrera S alloy wheels.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed PDK</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">300 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$349 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>2.0L Turbo Flat-4</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed PDK</strong></div>
+                      <div><span>Color</span><strong>Agate Grey</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/nissan-gtr-r35-white.jpg" alt="Nissan GT-R Premium (R35) — Pearl White" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Nissan GT-R Premium (R35)</h3>
+                <p class="fleet-desc">Pearl White R35 with gloss black front fascia, dual NACA hood ducts, and iconic red-accented GT-R badge.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>ATTESA E-TS AWD</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">565 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$449 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>3.8L Twin-Turbo V6</strong></div>
+                      <div><span>Drivetrain</span><strong>ATTESA E-TS AWD</strong></div>
+                      <div><span>Color</span><strong>Pearl White</strong></div>
+                      <div><span>Seats</span><strong>4 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/nissan-gtr-r35-red.jpg" alt="Nissan GT-R Aero Spec (R35) — Vibrant Crimson" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Nissan GT-R Aero Spec (R35)</h3>
+                <p class="fleet-desc">Vibrant red R35 featuring a triple-vented heat-extraction hood and full carbon-fiber front splitter.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>ATTESA E-TS AWD</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">600 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$489 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>3.8L Twin-Turbo V6</strong></div>
+                      <div><span>Drivetrain</span><strong>ATTESA E-TS AWD</strong></div>
+                      <div><span>Color</span><strong>Vibrant Crimson</strong></div>
+                      <div><span>Seats</span><strong>4 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/bmw-m4-f82.jpg" alt="BMW M4 Coupe (F82) — Silverstone" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">BMW M4 Coupe (F82)</h3>
+                <p class="fleet-desc">Silverstone Metallic coupe with satin black BBS forged wheels, yellow calipers, and signature BMW LED corona-ring headlamps.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed M-DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">425 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$289 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>3.0L TwinPower I-6</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed M-DCT</strong></div>
+                      <div><span>Color</span><strong>Silverstone</strong></div>
+                      <div><span>Seats</span><strong>4 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/bmw-m3-f80-orange.jpg" alt="BMW M3 Sedan (F80) — Sakhir Orange" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">BMW M3 Sedan (F80)</h3>
+                <p class="fleet-desc">Sakhir Orange Metallic four-door sport sedan with exposed carbon roof and blacked-out M kidney grilles.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed M-DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">425 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$279 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>3.0L TwinPower I-6</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed M-DCT</strong></div>
+                      <div><span>Color</span><strong>Sakhir Orange</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/bmw-m3-f80-grey.jpg" alt="BMW M3 Competition (F80) — Mineral Grey" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">BMW M3 Competition (F80)</h3>
+                <p class="fleet-desc">Mineral Grey Metallic sedan with sculpted power-dome hood, M3 grille badge, and wide cooling intakes.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed M-DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">444 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$289 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>3.0L TwinPower I-6</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed M-DCT</strong></div>
+                      <div><span>Color</span><strong>Mineral Grey</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/bmw-m2-competition.jpg" alt="BMW M2 Coupe (F87) — Long Beach Blue" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">BMW M2 Coupe (F87)</h3>
+                <p class="fleet-desc">Long Beach Blue Metallic compact rear-drive performance coupe with flared arches and black M grille slats.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed M-DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">365 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$249 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>3.0L TwinPower I-6</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed M-DCT</strong></div>
+                      <div><span>Color</span><strong>Long Beach Blue</strong></div>
+                      <div><span>Seats</span><strong>4 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/ford-mustang-gt-steeda.jpg" alt="Ford Mustang GT 5.0 (Steeda) — Magnetic Gray" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Ford Mustang GT 5.0 (Steeda)</h3>
+                <p class="fleet-desc">Magnetic Metallic muscle coupe with Coyote GT 5.0 emblem, hood extractor vents, and LED tri-bar DRLs.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>6-Speed</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">460 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$219 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>5.0L Coyote V8</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 6-Speed</strong></div>
+                      <div><span>Color</span><strong>Magnetic Gray</strong></div>
+                      <div><span>Seats</span><strong>4 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/ford-mustang-gt-black.jpg" alt="Ford Mustang GT Track Pack — Gloss Black" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Ford Mustang GT Track Pack</h3>
+                <p class="fleet-desc">Gloss Black S197 coupe with functional ram-air hood scoop, billet-rod front splitter, and turbine alloys.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>6-Speed Manual</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">420 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$199 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>5.0L Coyote V8</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 6-Speed Manual</strong></div>
+                      <div><span>Color</span><strong>Gloss Black</strong></div>
+                      <div><span>Seats</span><strong>4 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/dodge-challenger-srt.jpg" alt="Dodge Challenger SRT — Pitch Black" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Dodge Challenger SRT</h3>
+                <p class="fleet-desc">Pitch Black coupe with dual matte charcoal racing stripes, dual hood scoops, and quad halo headlamps.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>8-Speed Auto</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">485 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$239 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>6.4L HEMI V8</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 8-Speed</strong></div>
+                      <div><span>Color</span><strong>Pitch Black</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/subaru-brz.jpg" alt="Subaru BRZ Coupe — Crystal Black" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Subaru BRZ Coupe</h3>
+                <p class="fleet-desc">Crystal Black Silica lightweight rear-drive coupe with front chin spoiler and matte black multi-spoke wheels.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>6-Speed</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">205 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$149 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>2.0L Boxer Flat-4</strong></div>
+                      <div><span>Drivetrain</span><strong>RWD 6-Speed</strong></div>
+                      <div><span>Color</span><strong>Crystal Black</strong></div>
+                      <div><span>Seats</span><strong>4 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="suv">
+              <div class="fleet-media is-light-studio">
+                <img src="/images/catalog/ford-explorer.jpg" alt="2026 Ford Explorer — Agate Black" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">SUV &middot; 2026</span>
+                <h3 class="fleet-title">Ford Explorer</h3>
+                <p class="fleet-desc">Agate Black three-row SUV with satin chrome horizontal grille, roof rails, and 7-passenger comfort.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>Intelligent 4WD</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">300 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$209 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>2.3L EcoBoost I-4</strong></div>
+                      <div><span>Drivetrain</span><strong>Intelligent 4WD</strong></div>
+                      <div><span>Color</span><strong>Agate Black</strong></div>
+                      <div><span>Seats</span><strong>7 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="suv">
+              <div class="fleet-media">
+                <img src="/images/catalog/ford-expedition.jpg" alt="Ford Expedition Limited — Oxford White" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">SUV</span>
+                <h3 class="fleet-title">Ford Expedition Limited</h3>
+                <p class="fleet-desc">Oxford White full-size three-row SUV with chrome multi-bar grille and trail-ready 4WD capability.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>Control Trac 4WD</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">375 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$239 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>3.5L EcoBoost V6</strong></div>
+                      <div><span>Drivetrain</span><strong>Control Trac 4WD</strong></div>
+                      <div><span>Color</span><strong>Oxford White</strong></div>
+                      <div><span>Seats</span><strong>8 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="suv">
+              <div class="fleet-media is-light-studio">
+                <img src="/images/catalog/ford-f150-xlt.jpg" alt="2026 Ford F-150 XLT — Agate Black" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Pickup Truck &middot; 2026</span>
+                <h3 class="fleet-title">Ford F-150 XLT</h3>
+                <p class="fleet-desc">Agate Black pickup with Black Appearance mesh grille, amber LED markers, and gloss black alloy wheels.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>4x4 Shift-on-Fly</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">400 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$219 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>3.5L EcoBoost V6</strong></div>
+                      <div><span>Drivetrain</span><strong>4x4 Shift-on-Fly</strong></div>
+                      <div><span>Color</span><strong>Agate Black</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="suv" data-ev="true">
+              <div class="fleet-media is-light-studio">
+                <img src="/images/catalog/ford-maverick-xlt-hev.jpg" alt="2026 Ford Maverick XLT HEV — Azure Gray" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Hybrid Truck &middot; 2026</span>
+                <h3 class="fleet-title">Ford Maverick XLT HEV</h3>
+                <p class="fleet-desc">Azure Gray Metallic compact hybrid pickup with honeycomb grille, dark XLT alloys, and FLEXBED utility.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>HEV FWD / AWD</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Hybrid</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">191 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$149 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>2.5L Full Hybrid</strong></div>
+                      <div><span>Drivetrain</span><strong>HEV FWD / AWD</strong></div>
+                      <div><span>Color</span><strong>Azure Gray</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="suv">
+              <div class="fleet-media">
+                <img src="/images/catalog/volkswagen-polo.jpg" alt="Volkswagen Polo TSI — Petrol Blue" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Rent</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Hatchback</span>
+                <h3 class="fleet-title">Volkswagen Polo TSI</h3>
+                <p class="fleet-desc">Petrol Blue Metallic 5-door hatchback with 10-spoke silver alloys and smooth DSG urban efficiency.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed DSG</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">110 hp</dd></div>
+                  <div class="fleet-spec-item"><dt>Rental Term</dt><dd>Daily &middot; Flexible</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Daily Rate</span>
+                    <span class="fleet-price mono">$95 <small>/ day</small></span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">RENT NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Engine</span><strong>1.2L TSI Turbo I-4</strong></div>
+                      <div><span>Drivetrain</span><strong>FWD 7-Speed DSG</strong></div>
+                      <div><span>Color</span><strong>Petrol Blue</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <!-- Section B: Buy a Car -->
       <section id="buy-fleet" class="section-alt section-showroom">
         <div class="container">
           <div class="section-header-split">
@@ -135,19 +989,880 @@
             </div>
           </div>
 
+          <input type="radio" name="buy-cat" id="buy-all" class="css-filter-radio" checked />
+          <input type="radio" name="buy-cat" id="buy-sports" class="css-filter-radio" />
+          <input type="radio" name="buy-cat" id="buy-suv" class="css-filter-radio" />
+          <input type="radio" name="buy-cat" id="buy-ev" class="css-filter-radio" />
+
           <div class="fleet-toolbar">
-            <div class="filter-tabs" id="buy-filters" role="group" aria-label="Filter cars for sale by category"></div>
-            <div class="search-box">
-              <input
-                type="search"
-                id="buy-search"
-                placeholder="Search by car brand or model..."
-                aria-label="Search cars for sale"
-              />
+            <div class="filter-tabs" role="group" aria-label="Filter cars for sale by category">
+              <label for="buy-all" class="filter-tab">All Cars (26)</label>
+              <label for="buy-sports" class="filter-tab">Sports Cars (19)</label>
+              <label for="buy-suv" class="filter-tab">SUVs and Trucks (7)</label>
+              <label for="buy-ev" class="filter-tab">Electric Cars (3)</label>
             </div>
           </div>
 
-          <div class="fleet-grid" id="buy-grid"></div>
+          <div class="fleet-grid">
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/porsche-911-gt2-rs.jpg" alt="Porsche 911 GT2 RS — Chalk Carbon" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Porsche 911 GT2 RS</h3>
+                <p class="fleet-desc">Chalk exterior with exposed carbon-fiber Weissach hood stripe, center-lock forged wheels, PCCB calipers, and rear wing.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>3.8L Twin-Turbo Flat-6</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed PDK</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">700 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">Collector Spec · $389,000</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed PDK</strong></div>
+                      <div><span>Color</span><strong>Chalk Carbon</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports" data-ev="true">
+              <div class="fleet-media">
+                <img src="/images/catalog/ferrari-laferrari.jpg" alt="Ferrari LaFerrari — Rosso Corsa" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">By Request</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Ferrari LaFerrari</h3>
+                <p class="fleet-desc">Rosso Corsa hypercar with Nero Daytona roof, carbon-fiber front splitter, and yellow brake calipers.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>6.3L V12 HY-KERS</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed F1 DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Hybrid</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">950 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">Collector Allocation</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed F1 DCT</strong></div>
+                      <div><span>Color</span><strong>Rosso Corsa</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                      <div><span>Status</span><strong>By Request</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/mercedes-amg-gtr.jpg" alt="Mercedes-AMG GT R — Selenite Grey" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Mercedes-AMG GT R</h3>
+                <p class="fleet-desc">Designo Selenite Grey Magno finish with bespoke yellow Panamericana grille slats, aero splitters, calipers, and fixed rear wing.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>4.0L Biturbo V8</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">577 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">MSRP $164,900</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed DCT</strong></div>
+                      <div><span>Color</span><strong>Selenite Grey</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="suv">
+              <div class="fleet-media">
+                <img src="/images/catalog/bmw-x3-30-xdrive.jpg" alt="2026 BMW X3 30 xDrive — Arctic Blue" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Lease Available</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">SUV &middot; 2026</span>
+                <h3 class="fleet-title">BMW X3 30 xDrive</h3>
+                <p class="fleet-desc">Arctic Race Blue Metallic luxury SUV with illuminated diagonal kidney grille and standard xDrive AWD.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>2.0L TwinPower Turbo</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>xDrive AWD</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">255 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">Lease $549/mo · 39 mos</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>xDrive AWD</strong></div>
+                      <div><span>Color</span><strong>Arctic Blue</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                      <div><span>Status</span><strong>Lease Available</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="suv" data-ev="true">
+              <div class="fleet-media">
+                <img src="/images/catalog/toyota-urban-cruiser.jpg" alt="2026 Toyota Urban Cruiser — Pearl White" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Electric SUV &middot; 2026</span>
+                <h3 class="fleet-title">Toyota Urban Cruiser</h3>
+                <p class="fleet-desc">Platinum Pearl White electric SUV with 128 kW battery, 7 SRS airbags, and Toyota Safety Sense.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>128 kW Lithium-Ion EV</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>Single-Speed EV</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Electric</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">174 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">OTR Price B$70,577</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>Electric Drive</strong></div>
+                      <div><span>Color</span><strong>Pearl White</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/lamborghini-aventador-s.jpg" alt="Lamborghini Aventador S — Arancio Argos" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Lamborghini Aventador S</h3>
+                <p class="fleet-desc">Arancio Argos pearl orange V12 flagship with hexagonal front aero intakes and gloss black mirror caps.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>6.5L NA V12</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>All-Wheel Drive</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">730 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">MSRP $421,321</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>All-Wheel Drive</strong></div>
+                      <div><span>Color</span><strong>Arancio Argos</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/mclaren-720s.jpg" alt="McLaren 720S — Glacier Silver" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">McLaren 720S</h3>
+                <p class="fleet-desc">Glacier Silver supercar with black roof canopy, sculpted eye-socket intakes, and yellow brake calipers.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>4.0L Twin-Turbo V8</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed SSG</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">710 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">MSRP $305,000</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed SSG</strong></div>
+                      <div><span>Color</span><strong>Glacier Silver</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/corvette-z06-c8.jpg" alt="Chevrolet Corvette Z06 (Z07) — Satin Black" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Chevrolet Corvette Z06 (Z07)</h3>
+                <p class="fleet-desc">Satin Black mid-engine Z06 with carbon front dive planes, Z07 rear wing, and crimson bucket seats.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>5.5L Flat-Plane V8</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>8-Speed DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">670 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">MSRP $138,500</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 8-Speed DCT</strong></div>
+                      <div><span>Color</span><strong>Satin Black</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/mercedes-amg-gt-yellow.jpg" alt="Mercedes-AMG GT — Solarbeam Yellow" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Mercedes-AMG GT</h3>
+                <p class="fleet-desc">AMG Solarbeam Yellow Metallic coupe with contrasting black panoramic roof and long sculpted hood.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>4.0L Biturbo V8</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">469 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">MSRP $124,000</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed DCT</strong></div>
+                      <div><span>Color</span><strong>Solarbeam Yellow</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/porsche-718-cayman-gt4.jpg" alt="Porsche 718 Cayman GT4 — Guards Red" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Porsche 718 Cayman GT4</h3>
+                <p class="fleet-desc">Guards Red studio-spec coupe with Satin Platinum forged wheels, red calipers, and fixed rear wing.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>4.0L Flat-6</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed PDK</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">414 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">MSRP $106,500</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 6-Speed / PDK</strong></div>
+                      <div><span>Color</span><strong>Guards Red</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/porsche-718-cayman.jpg" alt="Porsche 718 Cayman — Agate Grey" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Porsche 718 Cayman</h3>
+                <p class="fleet-desc">Agate Grey Metallic mid-engine sports coupe with gloss black 20-inch Carrera S alloy wheels.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>2.0L Turbo Flat-4</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed PDK</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">300 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">MSRP $68,300</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed PDK</strong></div>
+                      <div><span>Color</span><strong>Agate Grey</strong></div>
+                      <div><span>Seats</span><strong>2 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/nissan-gtr-r35-white.jpg" alt="Nissan GT-R Premium (R35) — Pearl White" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Nissan GT-R Premium (R35)</h3>
+                <p class="fleet-desc">Pearl White R35 with gloss black front fascia, dual NACA hood ducts, and iconic red-accented GT-R badge.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>3.8L Twin-Turbo V6</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>ATTESA E-TS AWD</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">565 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">MSRP $113,540</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>ATTESA E-TS AWD</strong></div>
+                      <div><span>Color</span><strong>Pearl White</strong></div>
+                      <div><span>Seats</span><strong>4 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/nissan-gtr-r35-red.jpg" alt="Nissan GT-R Aero Spec (R35) — Vibrant Crimson" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Nissan GT-R Aero Spec (R35)</h3>
+                <p class="fleet-desc">Vibrant red R35 featuring a triple-vented heat-extraction hood and full carbon-fiber front splitter.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>3.8L Twin-Turbo V6</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>ATTESA E-TS AWD</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">600 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">Custom Spec · $126,900</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>ATTESA E-TS AWD</strong></div>
+                      <div><span>Color</span><strong>Vibrant Crimson</strong></div>
+                      <div><span>Seats</span><strong>4 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/bmw-m4-f82.jpg" alt="BMW M4 Coupe (F82) — Silverstone" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Finance or Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">BMW M4 Coupe (F82)</h3>
+                <p class="fleet-desc">Silverstone Metallic coupe with satin black BBS forged wheels, yellow calipers, and signature BMW LED corona-ring headlamps.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>3.0L TwinPower I-6</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed M-DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">425 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">Est. $54,900 · 3.9% APR</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed M-DCT</strong></div>
+                      <div><span>Color</span><strong>Silverstone</strong></div>
+                      <div><span>Seats</span><strong>4 Seats</strong></div>
+                      <div><span>Status</span><strong>Finance or Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/bmw-m3-f80-orange.jpg" alt="BMW M3 Sedan (F80) — Sakhir Orange" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">BMW M3 Sedan (F80)</h3>
+                <p class="fleet-desc">Sakhir Orange Metallic four-door sport sedan with exposed carbon roof and blacked-out M kidney grilles.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>3.0L TwinPower I-6</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed M-DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">425 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">Est. $56,500</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed M-DCT</strong></div>
+                      <div><span>Color</span><strong>Sakhir Orange</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/bmw-m3-f80-grey.jpg" alt="BMW M3 Competition (F80) — Mineral Grey" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">BMW M3 Competition (F80)</h3>
+                <p class="fleet-desc">Mineral Grey Metallic sedan with sculpted power-dome hood, M3 grille badge, and wide cooling intakes.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>3.0L TwinPower I-6</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed M-DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">444 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">Est. $58,900</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed M-DCT</strong></div>
+                      <div><span>Color</span><strong>Mineral Grey</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/bmw-m2-competition.jpg" alt="BMW M2 Coupe (F87) — Long Beach Blue" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">BMW M2 Coupe (F87)</h3>
+                <p class="fleet-desc">Long Beach Blue Metallic compact rear-drive performance coupe with flared arches and black M grille slats.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>3.0L TwinPower I-6</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed M-DCT</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">365 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">Est. $49,500</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 7-Speed M-DCT</strong></div>
+                      <div><span>Color</span><strong>Long Beach Blue</strong></div>
+                      <div><span>Seats</span><strong>4 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/ford-mustang-gt-steeda.jpg" alt="Ford Mustang GT 5.0 (Steeda) — Magnetic Gray" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Ford Mustang GT 5.0 (Steeda)</h3>
+                <p class="fleet-desc">Magnetic Metallic muscle coupe with Coyote GT 5.0 emblem, hood extractor vents, and LED tri-bar DRLs.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>5.0L Coyote V8</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>6-Speed</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">460 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">Est. $38,900</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 6-Speed</strong></div>
+                      <div><span>Color</span><strong>Magnetic Gray</strong></div>
+                      <div><span>Seats</span><strong>4 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/ford-mustang-gt-black.jpg" alt="Ford Mustang GT Track Pack — Gloss Black" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Ford Mustang GT Track Pack</h3>
+                <p class="fleet-desc">Gloss Black S197 coupe with functional ram-air hood scoop, billet-rod front splitter, and turbine alloys.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>5.0L Coyote V8</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>6-Speed Manual</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">420 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">Est. $32,500</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 6-Speed Manual</strong></div>
+                      <div><span>Color</span><strong>Gloss Black</strong></div>
+                      <div><span>Seats</span><strong>4 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/dodge-challenger-srt.jpg" alt="Dodge Challenger SRT — Pitch Black" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Dodge Challenger SRT</h3>
+                <p class="fleet-desc">Pitch Black coupe with dual matte charcoal racing stripes, dual hood scoops, and quad halo headlamps.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>6.4L HEMI V8</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>8-Speed Auto</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">485 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">Est. $48,500</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 8-Speed</strong></div>
+                      <div><span>Color</span><strong>Pitch Black</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="sports">
+              <div class="fleet-media">
+                <img src="/images/catalog/subaru-brz.jpg" alt="Subaru BRZ Coupe — Crystal Black" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Sports Car</span>
+                <h3 class="fleet-title">Subaru BRZ Coupe</h3>
+                <p class="fleet-desc">Crystal Black Silica lightweight rear-drive coupe with front chin spoiler and matte black multi-spoke wheels.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>2.0L Boxer Flat-4</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>6-Speed</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">205 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">Est. $26,800</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>RWD 6-Speed</strong></div>
+                      <div><span>Color</span><strong>Crystal Black</strong></div>
+                      <div><span>Seats</span><strong>4 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="suv">
+              <div class="fleet-media is-light-studio">
+                <img src="/images/catalog/ford-explorer.jpg" alt="2026 Ford Explorer — Agate Black" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Finance or Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">SUV &middot; 2026</span>
+                <h3 class="fleet-title">Ford Explorer</h3>
+                <p class="fleet-desc">Agate Black three-row SUV with satin chrome horizontal grille, roof rails, and 7-passenger comfort.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>2.3L EcoBoost I-4</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>Intelligent 4WD</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">300 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">1.9% APR for 60 mos</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>Intelligent 4WD</strong></div>
+                      <div><span>Color</span><strong>Agate Black</strong></div>
+                      <div><span>Seats</span><strong>7 Seats</strong></div>
+                      <div><span>Status</span><strong>Finance or Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="suv">
+              <div class="fleet-media">
+                <img src="/images/catalog/ford-expedition.jpg" alt="Ford Expedition Limited — Oxford White" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">SUV</span>
+                <h3 class="fleet-title">Ford Expedition Limited</h3>
+                <p class="fleet-desc">Oxford White full-size three-row SUV with chrome multi-bar grille and trail-ready 4WD capability.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>3.5L EcoBoost V6</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>Control Trac 4WD</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">375 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">Est. $54,900</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>Control Trac 4WD</strong></div>
+                      <div><span>Color</span><strong>Oxford White</strong></div>
+                      <div><span>Seats</span><strong>8 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="suv">
+              <div class="fleet-media is-light-studio">
+                <img src="/images/catalog/ford-f150-xlt.jpg" alt="2026 Ford F-150 XLT — Agate Black" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Finance or Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Pickup Truck &middot; 2026</span>
+                <h3 class="fleet-title">Ford F-150 XLT</h3>
+                <p class="fleet-desc">Agate Black pickup with Black Appearance mesh grille, amber LED markers, and gloss black alloy wheels.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>3.5L EcoBoost V6</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>4x4 Shift-on-Fly</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">400 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">1.9% APR for 60 mos</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>4x4 Shift-on-Fly</strong></div>
+                      <div><span>Color</span><strong>Agate Black</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                      <div><span>Status</span><strong>Finance or Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="suv" data-ev="true">
+              <div class="fleet-media is-light-studio">
+                <img src="/images/catalog/ford-maverick-xlt-hev.jpg" alt="2026 Ford Maverick XLT HEV — Azure Gray" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Lease Available</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Hybrid Truck &middot; 2026</span>
+                <h3 class="fleet-title">Ford Maverick XLT HEV</h3>
+                <p class="fleet-desc">Azure Gray Metallic compact hybrid pickup with honeycomb grille, dark XLT alloys, and FLEXBED utility.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>2.5L Full Hybrid</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>HEV FWD / AWD</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Hybrid</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">191 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">Lease $399/mo · 36 mos</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>HEV FWD / AWD</strong></div>
+                      <div><span>Color</span><strong>Azure Gray</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                      <div><span>Status</span><strong>Lease Available</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+            <article class="fleet-card" data-cat="suv">
+              <div class="fleet-media">
+                <img src="/images/catalog/volkswagen-polo.jpg" alt="Volkswagen Polo TSI — Petrol Blue" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="fleet-status-badge">Available to Buy</span>
+              </div>
+              <div class="fleet-body">
+                <span class="fleet-category-line">Hatchback</span>
+                <h3 class="fleet-title">Volkswagen Polo TSI</h3>
+                <p class="fleet-desc">Petrol Blue Metallic 5-door hatchback with 10-spoke silver alloys and smooth DSG urban efficiency.</p>
+                <dl class="fleet-spec-grid">
+                  <div class="fleet-spec-item"><dt>Engine</dt><dd>1.2L TSI Turbo I-4</dd></div>
+                  <div class="fleet-spec-item"><dt>Transmission</dt><dd>7-Speed DSG</dd></div>
+                  <div class="fleet-spec-item"><dt>Fuel Type</dt><dd>Gasoline</dd></div>
+                  <div class="fleet-spec-item"><dt>Power</dt><dd class="mono">110 hp</dd></div>
+                </dl>
+                <div class="fleet-card-footer">
+                  <div class="fleet-price-block">
+                    <span class="fleet-price-label">Price</span>
+                    <span class="fleet-price mono">Est. $17,900</span>
+                  </div>
+                  <a href="/contact.html#contact" class="btn-card-primary">BUY NOW</a>
+                  <details class="card-details">
+                    <summary class="btn-card-secondary">VIEW DETAILS</summary>
+                    <div class="card-details-panel">
+                      <div><span>Drivetrain</span><strong>FWD 7-Speed DSG</strong></div>
+                      <div><span>Color</span><strong>Petrol Blue</strong></div>
+                      <div><span>Seats</span><strong>5 Seats</strong></div>
+                      <div><span>Status</span><strong>Available to Buy</strong></div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
     </main>
@@ -186,16 +1901,5 @@
         </div>
       </div>
     </footer>
-
-    <div class="modal-backdrop" id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-panel">
-        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">
-          &times;
-        </button>
-        <div id="modal-body"></div>
-      </div>
-    </div>
-
-    <script type="module" src="/src/app.js"></script>
   </body>
 </html>
