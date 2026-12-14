@@ -32,7 +32,11 @@ html {
   background-color: var(--bg-obsidian);
   color: var(--ink-primary);
   font-family: var(--font-sans);
+  width: 100%;
+  max-width: 100%;
   overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -44,6 +48,16 @@ body {
   font-family: var(--font-sans);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+main,
+section,
+.site-header,
+.site-footer {
+  max-width: 100%;
   overflow-x: clip;
 }
 
@@ -133,6 +147,21 @@ body[data-page="home"] .site-header:has(.nav-toggle-checkbox:checked) {
   gap: 10px;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.brand-logo {
+  display: block;
+  width: 28px;
+  height: auto;
+  flex-shrink: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.site-footer .brand-logo {
+  width: 24px;
 }
 
 .brand-name {
@@ -1164,6 +1193,9 @@ body[data-page="home"] .nav-link {
   border-radius: 6px;
   border: 1px solid var(--border-subtle);
   background: #0b0c10;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .contact-info,
@@ -1274,6 +1306,11 @@ a.contact-value:hover {
   gap: 14px;
 }
 
+.form-field {
+  min-width: 0;
+  width: 100%;
+}
+
 .form-field label {
   display: block;
   margin-bottom: 6px;
@@ -1290,6 +1327,8 @@ a.contact-value:hover {
 .form-field select,
 .form-field textarea {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 42px;
   padding: 10px 12px;
   border-radius: 6px;
@@ -1299,6 +1338,7 @@ a.contact-value:hover {
   font-family: inherit;
   font-size: 0.85rem;
   outline: none;
+  text-overflow: ellipsis;
 }
 
 .form-field input::placeholder,
@@ -1521,17 +1561,26 @@ a.contact-value:hover {
 @media (max-width: 680px) {
   .container {
     width: 100%;
-    padding: 0 18px;
+    padding: 0 16px;
   }
 
   .header-inner {
-    height: 60px;
-    gap: 12px;
+    height: 58px;
+    gap: 10px;
+  }
+
+  .brand-logo {
+    width: 24px;
   }
 
   .brand-name {
-    font-size: 0.9rem;
-    letter-spacing: 0.09em;
+    font-size: 0.86rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-section,
+  .hero-overlay {
+    min-height: clamp(480px, 78svh, 600px);
   }
 
   .hero-bg-video {
@@ -1544,16 +1593,16 @@ a.contact-value:hover {
         180deg,
         rgba(3, 3, 4, 0.56) 0%,
         rgba(3, 3, 4, 0.08) 24%,
-        rgba(3, 3, 4, 0.48) 54%,
-        rgba(3, 3, 4, 0.92) 82%,
+        rgba(3, 3, 4, 0.5) 54%,
+        rgba(3, 3, 4, 0.94) 82%,
         #030304 100%
       );
   }
 
   .hero-overlay {
     align-items: flex-end;
-    padding-top: 84px;
-    padding-bottom: 36px;
+    padding-top: 78px;
+    padding-bottom: 28px;
   }
 
   .hero-content {
@@ -1561,24 +1610,24 @@ a.contact-value:hover {
   }
 
   .hero-eyebrow {
-    font-size: 0.72rem;
-    letter-spacing: 0.2em;
-    margin-bottom: 10px;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    margin-bottom: 8px;
   }
 
   .hero-title {
-    font-size: clamp(1.85rem, 7.6vw, 2.55rem);
-    line-height: 1.12;
+    font-size: clamp(1.62rem, 6.8vw, 2.2rem);
+    line-height: 1.15;
   }
 
   .hero-subtitle {
-    margin-top: 12px;
-    font-size: 0.92rem;
-    line-height: 1.58;
+    margin-top: 10px;
+    font-size: 0.88rem;
+    line-height: 1.55;
   }
 
   .hero-actions {
-    margin-top: 20px;
+    margin-top: 18px;
     flex-direction: column;
     align-items: stretch;
     gap: 10px;
@@ -1587,15 +1636,27 @@ a.contact-value:hover {
   .btn-hero-primary,
   .btn-hero-secondary {
     width: 100%;
-    min-height: 46px;
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 0.74rem;
   }
 
   .page-banner {
-    padding: 36px 0 28px;
+    padding: 28px 0 22px;
+  }
+
+  .page-banner-title {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
+
+  .page-banner-sub,
+  .section-subtitle {
+    font-size: 0.88rem;
+    line-height: 1.55;
   }
 
   .page-banner-inner {
-    gap: 18px;
+    gap: 16px;
   }
 
   .banner-jump-links {
@@ -1610,36 +1671,49 @@ a.contact-value:hover {
     justify-content: center;
     text-align: center;
     padding: 10px 12px;
+    white-space: normal;
   }
 
   .section-dark,
   .section-alt {
-    padding: 48px 0;
+    padding: 40px 0;
+  }
+
+  .section-centered-header {
+    margin-bottom: 26px;
+  }
+
+  .section-title {
+    font-size: clamp(1.45rem, 5.6vw, 1.85rem);
   }
 
   .section-header-split {
-    margin-bottom: 22px;
-    gap: 16px;
+    margin-bottom: 18px;
+    gap: 14px;
   }
 
   .btn-section-link {
     width: 100%;
     justify-content: center;
+    text-align: center;
+    white-space: normal;
+    padding: 10px 14px;
+    font-size: 0.76rem;
   }
 
   .service-card {
-    padding: 36px 20px 24px;
+    padding: 34px 18px 22px;
   }
 
   .service-icon-circle {
-    left: 20px;
+    left: 18px;
   }
 
   .fleet-toolbar {
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
 
   .filter-tabs {
@@ -1652,8 +1726,12 @@ a.contact-value:hover {
 
   .filter-tab {
     width: 100%;
-    padding: 9px 10px;
-    font-size: 0.76rem;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 8px;
+    font-size: 0.74rem;
+    line-height: 1.25;
+    white-space: normal;
     text-align: center;
   }
 
@@ -1667,11 +1745,19 @@ a.contact-value:hover {
   .about-grid,
   .form-row-2 {
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+    gap: 16px;
   }
 
   .fleet-body {
-    padding: 18px;
+    padding: 16px;
+  }
+
+  .fleet-title {
+    font-size: 1.1rem;
+  }
+
+  .fleet-price {
+    font-size: 1.08rem;
   }
 
   .fleet-spec-item dd {
@@ -1682,21 +1768,24 @@ a.contact-value:hover {
   .btn-card-primary,
   .btn-card-secondary {
     width: 100%;
-    padding: 10px 12px;
+    padding: 10px 8px;
+    font-size: 0.74rem;
+    white-space: normal;
+    text-align: center;
   }
 
   .about-card {
-    padding: 22px 18px;
+    padding: 20px 16px;
   }
 
   .contact-panel {
-    padding: 22px 16px;
+    padding: 20px 16px;
     gap: 22px;
     border-radius: 6px;
   }
 
   .contact-heading {
-    font-size: 1.55rem;
+    font-size: 1.45rem;
   }
 
   .contact-item {
@@ -1713,11 +1802,11 @@ a.contact-value:hover {
   }
 
   .site-footer {
-    padding: 36px 0 24px;
+    padding: 32px 0 22px;
   }
 
   .footer-inline-nav {
-    gap: 10px 18px;
+    gap: 10px 16px;
   }
 
   .footer-inline-nav a {
@@ -1731,13 +1820,20 @@ a.contact-value:hover {
   }
 }
 
+@media (max-width: 480px) {
+  .service-details-list,
+  .card-details-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 390px) {
   .container {
     padding: 0 14px;
   }
 
   .hero-title {
-    font-size: 1.75rem;
+    font-size: 1.55rem;
   }
 
   .filter-tab {

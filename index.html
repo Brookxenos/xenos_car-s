@@ -21,6 +21,7 @@
       href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" type="image/png" href="/assets/aistudio/xenos-logo-transparent.png" />
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body data-page="home">
@@ -28,40 +29,14 @@
       <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox" aria-label="Toggle Menu" />
       <div class="container header-inner">
         <a href="/index.html" class="brand-lockup" aria-label="XENOS'S CARS Home">
-          <svg
-            class="x-emblem"
-            width="30"
-            height="30"
-            viewBox="0 0 64 64"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
+          <img
+            src="/assets/aistudio/xenos-logo-transparent.png"
+            alt=""
+            class="brand-logo"
+            width="28"
+            height="33"
             aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="x-silver-a" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFFFFF" />
-                <stop offset="50%" stop-color="#CBD5E1" />
-                <stop offset="100%" stop-color="#64748B" />
-              </linearGradient>
-              <linearGradient id="x-silver-b" x1="56" y1="6" x2="8" y2="58" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#F8FAFC" />
-                <stop offset="55%" stop-color="#94A3B8" />
-                <stop offset="100%" stop-color="#334155" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M32 3L57 17.5V46.5L32 61L7 46.5V17.5L32 3Z"
-              stroke="rgba(255,255,255,0.25)"
-              stroke-width="1.3"
-              fill="rgba(255,255,255,0.04)"
-            />
-            <path d="M14 14H23.5L35 29.8L29.5 34.2L14 14Z" fill="url(#x-silver-a)" />
-            <path d="M29 33.8L34.5 29.5L50 50H40.5L29 33.8Z" fill="url(#x-silver-a)" />
-            <path d="M50 14H40.8L33.2 24.4L37.8 29L50 14Z" fill="url(#x-silver-b)" />
-            <path d="M26.2 35L30.8 39.6L23.2 50H14L26.2 35Z" fill="url(#x-silver-b)" />
-            <path d="M32 25.5L38.5 32L32 38.5L25.5 32L32 25.5Z" fill="#050608" />
-            <path d="M32 27.6L36.4 32L32 36.4L27.6 32L32 27.6Z" fill="#FFFFFF" />
-          </svg>
+          />
           <span class="brand-name">XENOS'S CARS</span>
         </a>
 
@@ -119,7 +94,7 @@
             </p>
             <div class="hero-actions">
               <a href="/cars.html" class="btn-hero-primary">EXPLORE CARS</a>
-              <a href="#contact" class="btn-hero-secondary">BOOK A SERVICE</a>
+              <a href="#contact" class="btn-hero-secondary" data-select="Service: Car Repairs and Maintenance">BOOK A SERVICE</a>
             </div>
           </div>
         </div>
@@ -154,7 +129,7 @@
                     <div><dt>Vehicles</dt><dd>Gas, Hybrid &amp; Electric</dd></div>
                     <div><dt>Booking</dt><dd>Flexible Appointments</dd></div>
                   </dl>
-                  <a href="#contact" class="btn-card-inline">Book a Service</a>
+                  <a href="#contact" class="btn-card-inline" data-select="Service: Car Repairs and Maintenance">Book a Service</a>
                 </div>
               </details>
             </article>
@@ -179,7 +154,7 @@
                     <div><dt>Comparison</dt><dd>Side-by-Side Specs</dd></div>
                     <div><dt>Support</dt><dd>Phone, Email &amp; X</dd></div>
                   </dl>
-                  <a href="#contact" class="btn-card-inline">Get Help Choosing</a>
+                  <a href="#contact" class="btn-card-inline" data-select="Service: Help With Renting and Buying">Get Help Choosing</a>
                 </div>
               </details>
             </article>
@@ -204,7 +179,7 @@
                     <div><dt>Fitment</dt><dd>Matched to Your Car</dd></div>
                     <div><dt>Care</dt><dd>Long-Term Reliability</dd></div>
                   </dl>
-                  <a href="#contact" class="btn-card-inline">Ask About Parts</a>
+                  <a href="#contact" class="btn-card-inline" data-select="Service: Quality Car Parts">Ask About Parts</a>
                 </div>
               </details>
             </article>
@@ -260,7 +235,7 @@
                     <span class="fleet-price-label">Daily Rate</span>
                     <span class="fleet-price mono">$1,290 <small>/ day</small></span>
                   </div>
-                  <a href="#contact" class="btn-card-primary">RENT NOW</a>
+                  <a href="#contact" class="btn-card-primary" data-select="Rent: Porsche 911 GT2 RS">RENT NOW</a>
                   <details class="card-details">
                     <summary class="btn-card-secondary">VIEW DETAILS</summary>
                     <div class="card-details-panel">
@@ -293,7 +268,7 @@
                     <span class="fleet-price-label">Daily Rate</span>
                     <span class="fleet-price mono">$1,850 <small>/ day</small></span>
                   </div>
-                  <a href="#contact" class="btn-card-primary">RENT NOW</a>
+                  <a href="#contact" class="btn-card-primary" data-select="Rent: Ferrari LaFerrari">RENT NOW</a>
                   <details class="card-details">
                     <summary class="btn-card-secondary">VIEW DETAILS</summary>
                     <div class="card-details-panel">
@@ -326,7 +301,7 @@
                     <span class="fleet-price-label">Daily Rate</span>
                     <span class="fleet-price mono">$740 <small>/ day</small></span>
                   </div>
-                  <a href="#contact" class="btn-card-primary">RENT NOW</a>
+                  <a href="#contact" class="btn-card-primary" data-select="Rent: Mercedes-AMG GT R">RENT NOW</a>
                   <details class="card-details">
                     <summary class="btn-card-secondary">VIEW DETAILS</summary>
                     <div class="card-details-panel">
@@ -359,7 +334,7 @@
                     <span class="fleet-price-label">Daily Rate</span>
                     <span class="fleet-price mono">$229 <small>/ day</small></span>
                   </div>
-                  <a href="#contact" class="btn-card-primary">RENT NOW</a>
+                  <a href="#contact" class="btn-card-primary" data-select="Rent: 2026 BMW X3 30 xDrive">RENT NOW</a>
                   <details class="card-details">
                     <summary class="btn-card-secondary">VIEW DETAILS</summary>
                     <div class="card-details-panel">
@@ -392,7 +367,7 @@
                     <span class="fleet-price-label">Daily Rate</span>
                     <span class="fleet-price mono">$189 <small>/ day</small></span>
                   </div>
-                  <a href="#contact" class="btn-card-primary">RENT NOW</a>
+                  <a href="#contact" class="btn-card-primary" data-select="Rent: 2026 Toyota Urban Cruiser">RENT NOW</a>
                   <details class="card-details">
                     <summary class="btn-card-secondary">VIEW DETAILS</summary>
                     <div class="card-details-panel">
@@ -425,7 +400,7 @@
                     <span class="fleet-price-label">Daily Rate</span>
                     <span class="fleet-price mono">$1,390 <small>/ day</small></span>
                   </div>
-                  <a href="#contact" class="btn-card-primary">RENT NOW</a>
+                  <a href="#contact" class="btn-card-primary" data-select="Rent: Lamborghini Aventador S">RENT NOW</a>
                   <details class="card-details">
                     <summary class="btn-card-secondary">VIEW DETAILS</summary>
                     <div class="card-details-panel">
@@ -490,7 +465,7 @@
                     <span class="fleet-price-label">Price</span>
                     <span class="fleet-price mono">Collector Spec · $389,000</span>
                   </div>
-                  <a href="#contact" class="btn-card-primary">BUY NOW</a>
+                  <a href="#contact" class="btn-card-primary" data-select="Buy: Porsche 911 GT2 RS">BUY NOW</a>
                   <details class="card-details">
                     <summary class="btn-card-secondary">VIEW DETAILS</summary>
                     <div class="card-details-panel">
@@ -523,7 +498,7 @@
                     <span class="fleet-price-label">Price</span>
                     <span class="fleet-price mono">Collector Allocation</span>
                   </div>
-                  <a href="#contact" class="btn-card-primary">BUY NOW</a>
+                  <a href="#contact" class="btn-card-primary" data-select="Buy: Ferrari LaFerrari">BUY NOW</a>
                   <details class="card-details">
                     <summary class="btn-card-secondary">VIEW DETAILS</summary>
                     <div class="card-details-panel">
@@ -556,7 +531,7 @@
                     <span class="fleet-price-label">Price</span>
                     <span class="fleet-price mono">MSRP $164,900</span>
                   </div>
-                  <a href="#contact" class="btn-card-primary">BUY NOW</a>
+                  <a href="#contact" class="btn-card-primary" data-select="Buy: Mercedes-AMG GT R">BUY NOW</a>
                   <details class="card-details">
                     <summary class="btn-card-secondary">VIEW DETAILS</summary>
                     <div class="card-details-panel">
@@ -589,7 +564,7 @@
                     <span class="fleet-price-label">Price</span>
                     <span class="fleet-price mono">Lease $549/mo · 39 mos</span>
                   </div>
-                  <a href="#contact" class="btn-card-primary">BUY NOW</a>
+                  <a href="#contact" class="btn-card-primary" data-select="Buy: 2026 BMW X3 30 xDrive">BUY NOW</a>
                   <details class="card-details">
                     <summary class="btn-card-secondary">VIEW DETAILS</summary>
                     <div class="card-details-panel">
@@ -622,7 +597,7 @@
                     <span class="fleet-price-label">Price</span>
                     <span class="fleet-price mono">OTR Price B$70,577</span>
                   </div>
-                  <a href="#contact" class="btn-card-primary">BUY NOW</a>
+                  <a href="#contact" class="btn-card-primary" data-select="Buy: 2026 Toyota Urban Cruiser">BUY NOW</a>
                   <details class="card-details">
                     <summary class="btn-card-secondary">VIEW DETAILS</summary>
                     <div class="card-details-panel">
@@ -655,7 +630,7 @@
                     <span class="fleet-price-label">Price</span>
                     <span class="fleet-price mono">MSRP $421,321</span>
                   </div>
-                  <a href="#contact" class="btn-card-primary">BUY NOW</a>
+                  <a href="#contact" class="btn-card-primary" data-select="Buy: Lamborghini Aventador S">BUY NOW</a>
                   <details class="card-details">
                     <summary class="btn-card-secondary">VIEW DETAILS</summary>
                     <div class="card-details-panel">
@@ -870,26 +845,14 @@
         <div class="footer-grid">
           <div class="footer-brand">
             <a href="/index.html" class="brand-lockup" aria-label="XENOS'S CARS Home">
-              <svg
-                class="x-emblem"
-                width="26"
-                height="26"
-                viewBox="0 0 64 64"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
+              <img
+                src="/assets/aistudio/xenos-logo-transparent.png"
+                alt=""
+                class="brand-logo"
+                width="24"
+                height="29"
                 aria-hidden="true"
-              >
-                <path
-                  d="M32 3L57 17.5V46.5L32 61L7 46.5V17.5L32 3Z"
-                  stroke="rgba(255,255,255,0.25)"
-                  stroke-width="1.3"
-                  fill="rgba(255,255,255,0.04)"
-                />
-                <path d="M14 14H23.5L35 29.8L29.5 34.2L14 14Z" fill="#FFFFFF" />
-                <path d="M29 33.8L34.5 29.5L50 50H40.5L29 33.8Z" fill="#FFFFFF" />
-                <path d="M50 14H40.8L33.2 24.4L37.8 29L50 14Z" fill="#94A3B8" />
-                <path d="M26.2 35L30.8 39.6L23.2 50H14L26.2 35Z" fill="#94A3B8" />
-              </svg>
+              />
               <span class="brand-name">XENOS'S CARS</span>
             </a>
             <p class="footer-desc">
@@ -922,5 +885,29 @@
         </div>
       </div>
     </footer>
+    <script>
+      (() => {
+        const select = document.getElementById("service-select");
+        if (!select) return;
+        const applySelection = (val) => {
+          if (!val) return;
+          const exact = Array.from(select.options).find((o) => o.value === val);
+          if (exact) {
+            select.value = exact.value;
+            return;
+          }
+          const lower = val.toLowerCase();
+          const match = Array.from(select.options).find((o) => o.value.toLowerCase().includes(lower));
+          if (match) select.value = match.value;
+        };
+        const q = new URLSearchParams(window.location.search).get("select");
+        if (q) applySelection(q);
+        document.addEventListener("click", (e) => {
+          const link = e.target instanceof Element ? e.target.closest("a[data-select]") : null;
+          if (!link) return;
+          applySelection(link.getAttribute("data-select"));
+        });
+      })();
+    </script>
   </body>
 </html>
