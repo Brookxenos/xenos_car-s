@@ -24,57 +24,57 @@
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
-    <!-- Header -->
+    <!-- Top Header -->
     <header class="site-header">
       <div class="container header-inner">
         <a href="#home" class="brand-lockup" aria-label="XENOS Home">
           <svg
             class="x-emblem"
-            width="34"
-            height="34"
+            width="32"
+            height="32"
             viewBox="0 0 64 64"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
           >
             <defs>
-              <linearGradient id="x-blade-a" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFFFFF" />
-                <stop offset="45%" stop-color="#D4D8E0" />
-                <stop offset="100%" stop-color="#6B7280" />
+              <linearGradient id="x-dark-a" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#111214" />
+                <stop offset="55%" stop-color="#374151" />
+                <stop offset="100%" stop-color="#111214" />
               </linearGradient>
-              <linearGradient id="x-blade-b" x1="56" y1="6" x2="8" y2="58" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#F8FAFC" />
-                <stop offset="50%" stop-color="#94A3B8" />
-                <stop offset="100%" stop-color="#334155" />
+              <linearGradient id="x-dark-b" x1="56" y1="6" x2="8" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1F2937" />
+                <stop offset="50%" stop-color="#6B7280" />
+                <stop offset="100%" stop-color="#111214" />
               </linearGradient>
             </defs>
             <path
               d="M32 3L57 17.5V46.5L32 61L7 46.5V17.5L32 3Z"
-              stroke="rgba(255,255,255,0.18)"
-              stroke-width="1.2"
-              fill="rgba(255,255,255,0.02)"
+              stroke="rgba(17,18,20,0.18)"
+              stroke-width="1.3"
+              fill="rgba(17,18,20,0.03)"
             />
-            <path d="M14 14H23.5L35 29.8L29.5 34.2L14 14Z" fill="url(#x-blade-a)" />
-            <path d="M29 33.8L34.5 29.5L50 50H40.5L29 33.8Z" fill="url(#x-blade-a)" />
-            <path d="M50 14H40.8L33.2 24.4L37.8 29L50 14Z" fill="url(#x-blade-b)" />
-            <path d="M26.2 35L30.8 39.6L23.2 50H14L26.2 35Z" fill="url(#x-blade-b)" />
-            <path d="M32 25.5L38.5 32L32 38.5L25.5 32L32 25.5Z" fill="#FFFFFF" />
-            <path d="M32 27.6L36.4 32L32 36.4L27.6 32L32 27.6Z" fill="#050507" />
-            <circle cx="32" cy="32" r="1.4" fill="#FFFFFF" />
+            <path d="M14 14H23.5L35 29.8L29.5 34.2L14 14Z" fill="url(#x-dark-a)" />
+            <path d="M29 33.8L34.5 29.5L50 50H40.5L29 33.8Z" fill="url(#x-dark-a)" />
+            <path d="M50 14H40.8L33.2 24.4L37.8 29L50 14Z" fill="url(#x-dark-b)" />
+            <path d="M26.2 35L30.8 39.6L23.2 50H14L26.2 35Z" fill="url(#x-dark-b)" />
+            <path d="M32 25.5L38.5 32L32 38.5L25.5 32L32 25.5Z" fill="#111214" />
+            <path d="M32 27.6L36.4 32L32 36.4L27.6 32L32 27.6Z" fill="#F4F4F2" />
+            <circle cx="32" cy="32" r="1.6" fill="#FF6B00" />
           </svg>
           <span class="brand-name">XENOS</span>
         </a>
 
         <nav class="main-nav" aria-label="Primary Navigation">
           <a href="#home" class="nav-link">Home</a>
-          <a href="#services" class="nav-link">Services</a>
-          <a href="#fleet" class="nav-link">Fleet</a>
+          <a href="#fleet" class="nav-link">Luxury Cars</a>
+          <a href="#services" class="nav-link">Repair &amp; Service</a>
           <a href="#contact" class="nav-link">Contact</a>
         </nav>
 
         <div class="header-actions">
-          <a href="#contact" class="btn-header-cta">Reserve</a>
+          <a href="#contact" class="btn-header-cta">Reserve Drive</a>
           <button
             type="button"
             class="mobile-menu-btn"
@@ -91,151 +91,200 @@
 
       <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile Navigation">
         <a href="#home" class="mobile-nav-link">Home</a>
-        <a href="#services" class="mobile-nav-link">Services</a>
-        <a href="#fleet" class="mobile-nav-link">Fleet</a>
+        <a href="#fleet" class="mobile-nav-link">Luxury Cars</a>
+        <a href="#services" class="mobile-nav-link">Repair &amp; Service</a>
         <a href="#contact" class="mobile-nav-link">Contact</a>
       </nav>
     </header>
 
     <main>
-      <!-- Hero Section (Faithful Centered Silhouette Stage) -->
-      <section id="home" class="hero-section">
-        <div class="hero-glow" aria-hidden="true"></div>
-        <div class="container hero-content">
-          <h1 class="hero-title">&ldquo;Selling Cars, Building Trust&rdquo;</h1>
-          <p class="hero-subtitle">
-            At the heart of XENOS lies a commitment to more than selling vehicles&mdash;we are
-            dedicated to building lasting relationships through curated luxury cars, transparent
-            rentals, and trusted care.
-          </p>
-          <a href="#fleet" class="btn-see-more">See More</a>
-
-          <div class="hero-car-stage">
-            <img
-              src="/images/hero-silhouette.png"
-              alt="XENOS sleek dark car front silhouette with illuminated LED headlights"
-              class="hero-car-img"
-            />
-            <div class="hero-car-scrim" aria-hidden="true"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Our Service Section -->
-      <section id="services" class="section-block">
-        <div class="container">
-          <div class="section-header">
-            <h2 class="section-title">Our Service</h2>
-            <p class="section-subtitle">
-              Our services are designed with your automotive needs in mind, offering a seamless blend
-              of quality, reliability, and expertise whether you are renting, buying, or servicing.
-            </p>
-          </div>
-
-          <div class="services-grid" id="services-grid">
-            <article class="service-card" data-service-index="0">
-              <div class="service-icon-badge" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-                </svg>
-              </div>
-              <h3 class="service-title">Expert Maintenance and Repairs</h3>
-              <p class="service-desc">
-                Comprehensive care for your car from routine servicing to complex diagnostics,
-                handled by certified technicians.
+      <!-- Polestar-Inspired Editorial Hero Showcase -->
+      <section id="home" class="hero-gallery">
+        <div class="container hero-gallery-inner">
+          <div class="hero-editorial-grid">
+            <!-- Top-left Editorial Copy Block -->
+            <div class="hero-copy-col">
+              <span class="hero-kicker" id="hero-kicker">Porsche 911 GT2 RS</span>
+              <h1 class="hero-headline" id="hero-headline">
+                Selling cars, building trust for the modern era.
+              </h1>
+              <p class="hero-price-line mono" id="hero-price">
+                Rent from $1,290/day &middot; Collector Spec $389,000
               </p>
-              <button type="button" class="btn-card-outline service-read-btn" data-service="repair">
-                Read More
-              </button>
-            </article>
-
-            <article class="service-card is-active" data-service-index="1">
-              <div class="service-icon-badge" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
+              <div class="hero-cta-row">
+                <button type="button" class="btn-discover" id="hero-discover-btn">
+                  <span>Discover</span>
+                  <span class="discover-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+                <a href="#fleet" class="link-all-models">Explore all 26 cars</a>
               </div>
-              <h3 class="service-title">Customer-Centric Approach</h3>
-              <p class="service-desc">
-                Transparent pricing, timely updates, and white-glove delivery tailored to meet your
-                driving and ownership needs.
-              </p>
-              <button type="button" class="btn-card-outline service-read-btn" data-service="concierge">
-                Read More
-              </button>
-            </article>
-
-            <article class="service-card" data-service-index="2">
-              <div class="service-icon-badge" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="8" r="6" />
-                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
-                </svg>
-              </div>
-              <h3 class="service-title">Quality Parts and Top Products</h3>
-              <p class="service-desc">
-                We use exclusively certified OEM components and factory assemblies so your vehicle
-                performs reliably on every road.
-              </p>
-              <button type="button" class="btn-card-outline service-read-btn" data-service="parts">
-                Read More
-              </button>
-            </article>
-          </div>
-
-          <!-- Carousel Arrows & Dots -->
-          <div class="carousel-controls">
-            <button type="button" class="carousel-arrow" id="service-prev" aria-label="Previous service">
-              &larr;
-            </button>
-            <div class="carousel-dots" role="tablist" aria-label="Service highlights">
-              <button type="button" class="carousel-dot" data-dot="0" aria-label="Service 1"></button>
-              <button type="button" class="carousel-dot is-active" data-dot="1" aria-label="Service 2"></button>
-              <button type="button" class="carousel-dot" data-dot="2" aria-label="Service 3"></button>
             </div>
-            <button type="button" class="carousel-arrow" id="service-next" aria-label="Next service">
-              &rarr;
-            </button>
+
+            <!-- Right/Center Hero Vehicle Showcase + Peeking Next Vehicle -->
+            <div class="hero-stage-col">
+              <div class="hero-main-frame" id="hero-main-frame">
+                <img
+                  src="/images/catalog/porsche-911-gt2-rs.jpg"
+                  alt="Porsche 911 GT2 RS showcase"
+                  id="hero-main-img"
+                  class="hero-main-img"
+                />
+              </div>
+
+              <button
+                type="button"
+                class="hero-peek-frame"
+                id="hero-peek-btn"
+                aria-label="Preview next featured vehicle"
+              >
+                <img
+                  src="/images/catalog/ferrari-laferrari.jpg"
+                  alt="Next featured vehicle preview"
+                  id="hero-peek-img"
+                />
+                <span class="peek-label" id="hero-peek-label">Next &rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom-Left Carousel Dashes & Step Arrows (Matching Pin Layout) -->
+          <div class="hero-bottom-bar">
+            <div class="hero-dashes" id="hero-dashes" role="tablist" aria-label="Featured showroom vehicles"></div>
+            <div class="hero-step-arrows">
+              <button type="button" class="hero-step-btn" id="hero-prev" aria-label="Previous vehicle">
+                &larr;
+              </button>
+              <button type="button" class="hero-step-btn" id="hero-next" aria-label="Next vehicle">
+                &rarr;
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Most Popular Car Rental Deals Section -->
-      <section id="fleet" class="section-block">
+      <!-- Curated 26-Car Showroom Section (View, Rent, Ask to Buy) -->
+      <section id="fleet" class="section-gallery">
         <div class="container">
-          <div class="section-header">
-            <h2 class="section-title">Most Popular Car Rental Deals</h2>
-            <p class="section-subtitle">
-              Discover curated vehicle deals combining real photography, verified specs, and
-              exceptional value&mdash;ready to rent, buy, or inspect.
+          <div class="section-top-split">
+            <div>
+              <span class="section-eyebrow">Curated Inventory</span>
+              <h2 class="section-heading">View, Rent &amp; Buy Luxury Cars</h2>
+            </div>
+            <p class="section-lead">
+              Every photograph in our 26-vehicle collection is paired with verified specs, transparent
+              daily rental rates, and direct purchase or lease options.
             </p>
+          </div>
+
+          <div class="fleet-toolbar">
+            <div class="filter-tabs" id="fleet-filters" role="group" aria-label="Filter vehicles by category"></div>
+            <div class="search-box">
+              <input
+                type="search"
+                id="fleet-search"
+                placeholder="Search marque, model, or engine..."
+                aria-label="Search showroom vehicles"
+              />
+            </div>
           </div>
 
           <div class="fleet-grid" id="fleet-grid"></div>
 
           <div class="fleet-toggle-wrap">
-            <button type="button" class="btn-view-all" id="toggle-all-cars">
+            <button type="button" class="btn-outline-dark" id="toggle-all-cars">
               View All 26 Cars
             </button>
           </div>
         </div>
       </section>
 
-      <!-- Contact Us Section -->
-      <section id="contact" class="section-block contact-section">
+      <!-- Repair, Maintenance & Parts Section -->
+      <section id="services" class="section-gallery section-white">
         <div class="container">
-          <div class="contact-card">
+          <div class="section-top-split">
+            <div>
+              <span class="section-eyebrow">Precision Workshop</span>
+              <h2 class="section-heading">Car Repair &amp; Maintenance</h2>
+            </div>
+            <p class="section-lead">
+              Factory-interval servicing, exotic powertrain diagnostics, and genuine OEM protection
+              scheduled seamlessly around your calendar.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card" data-service-index="0">
+              <span class="service-num mono">01.</span>
+              <h3 class="service-title">Expert Maintenance &amp; Repairs</h3>
+              <p class="service-desc">
+                Complete mechanical, electrical, and hybrid powertrain diagnostics performed by
+                certified specialists.
+              </p>
+              <div class="service-actions">
+                <button type="button" class="btn-text-arrow service-read-btn" data-service="repair">
+                  <span>View Scope</span>
+                  <span class="orange-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+                <button type="button" class="btn-solid-dark service-book-btn" data-book="Expert Maintenance and Repairs">
+                  Book Repair
+                </button>
+              </div>
+            </article>
+
+            <article class="service-card is-active" data-service-index="1">
+              <span class="service-num mono">02.</span>
+              <h3 class="service-title">Customer-Centric Concierge</h3>
+              <p class="service-desc">
+                Transparent flat-rate agreements, metro residence or tarmac delivery, and direct
+                specialist updates.
+              </p>
+              <div class="service-actions">
+                <button type="button" class="btn-text-arrow service-read-btn" data-service="concierge">
+                  <span>View Scope</span>
+                  <span class="orange-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+                <button type="button" class="btn-solid-dark service-book-btn" data-book="Customer-Centric Approach">
+                  Book Service
+                </button>
+              </div>
+            </article>
+
+            <article class="service-card" data-service-index="2">
+              <span class="service-num mono">03.</span>
+              <h3 class="service-title">Genuine OEM Parts &amp; Protection</h3>
+              <p class="service-desc">
+                Serialized factory assemblies, self-healing paint protection film, and ceramic care
+                preserving warranty integrity.
+              </p>
+              <div class="service-actions">
+                <button type="button" class="btn-text-arrow service-read-btn" data-service="parts">
+                  <span>View Scope</span>
+                  <span class="orange-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+                <button type="button" class="btn-solid-dark service-book-btn" data-book="Quality Parts and Top Products">
+                  Book Parts Care
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact & Inquiry Section -->
+      <section id="contact" class="section-gallery">
+        <div class="container">
+          <div class="contact-panel">
             <div class="contact-info">
+              <span class="section-eyebrow">Direct Concierge</span>
               <h2 class="contact-heading">Contact Us</h2>
               <p class="contact-copy">
-                We are here to help with luxury rentals, purchase inquiries, or repair and
-                maintenance bookings. Reach out directly via X or email.
+                Rent a vehicle, ask about buying or leasing terms, or book repair and maintenance.
+                Connect with XENOS directly via X or email.
               </p>
 
               <div class="contact-methods">
                 <div class="contact-item">
-                  <span class="contact-icon-circle" aria-hidden="true">
+                  <span class="contact-icon-box" aria-hidden="true">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                     </svg>
@@ -254,7 +303,7 @@
                 </div>
 
                 <div class="contact-item">
-                  <span class="contact-icon-circle" aria-hidden="true">
+                  <span class="contact-icon-box" aria-hidden="true">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <rect width="20" height="16" x="2" y="4" rx="2" />
                       <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
@@ -269,7 +318,7 @@
                 </div>
 
                 <div class="contact-item">
-                  <span class="contact-icon-circle" aria-hidden="true">
+                  <span class="contact-icon-box" aria-hidden="true">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                     </svg>
@@ -280,37 +329,12 @@
                   </div>
                 </div>
               </div>
-
-              <div class="social-row">
-                <span class="social-title">Social Media</span>
-                <div class="social-links">
-                  <a
-                    href="https://x.com/Brookxenos"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="social-link-btn"
-                    aria-label="X Twitter @Brookxenos"
-                  >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                    </svg>
-                    <span>@Brookxenos</span>
-                  </a>
-                  <a
-                    href="mailto:birukasmerom191919@gmail.com"
-                    class="social-link-btn"
-                    aria-label="Email birukasmerom191919@gmail.com"
-                  >
-                    <span>Email Us</span>
-                  </a>
-                </div>
-              </div>
             </div>
 
             <div class="contact-divider" aria-hidden="true"></div>
 
             <div class="contact-form-wrap">
-              <h3 class="form-heading">Add Your Details</h3>
+              <h3 class="form-heading">Rent, Buy, or Book Repair</h3>
               <form id="contact-form" class="contact-form" novalidate>
                 <div class="form-row-2">
                   <div class="form-field">
@@ -329,7 +353,7 @@
                 </div>
 
                 <div class="form-field">
-                  <label for="service-select">Choose Service or Car <span class="req">*</span></label>
+                  <label for="service-select">Select Vehicle or Service <span class="req">*</span></label>
                   <select id="service-select" name="service"></select>
                 </div>
 
@@ -353,18 +377,18 @@
                 </div>
 
                 <div class="form-field">
-                  <label for="comment">Comment</label>
+                  <label for="comment">Notes</label>
                   <textarea
                     id="comment"
                     name="comment"
                     rows="3"
-                    placeholder="Ask about buying, rental dates, or repair booking..."
+                    placeholder="Rental dates, purchase inquiry, or repair service details..."
                   ></textarea>
                 </div>
 
                 <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
 
-                <button type="submit" class="btn-submit">Submit</button>
+                <button type="submit" class="btn-submit">Submit Inquiry</button>
               </form>
             </div>
           </div>
@@ -372,7 +396,7 @@
       </section>
     </main>
 
-    <!-- Footer -->
+    <!-- Quiet Gallery Footer -->
     <footer class="site-footer">
       <div class="container">
         <div class="footer-grid">
@@ -380,8 +404,8 @@
             <a href="#home" class="brand-lockup" aria-label="XENOS Home">
               <svg
                 class="x-emblem"
-                width="30"
-                height="30"
+                width="28"
+                height="28"
                 viewBox="0 0 64 64"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -389,59 +413,36 @@
               >
                 <path
                   d="M32 3L57 17.5V46.5L32 61L7 46.5V17.5L32 3Z"
-                  stroke="rgba(255,255,255,0.18)"
-                  stroke-width="1.2"
-                  fill="rgba(255,255,255,0.02)"
+                  stroke="rgba(17,18,20,0.18)"
+                  stroke-width="1.3"
+                  fill="rgba(17,18,20,0.03)"
                 />
-                <path d="M14 14H23.5L35 29.8L29.5 34.2L14 14Z" fill="#E5E7EB" />
-                <path d="M29 33.8L34.5 29.5L50 50H40.5L29 33.8Z" fill="#E5E7EB" />
-                <path d="M50 14H40.8L33.2 24.4L37.8 29L50 14Z" fill="#94A3B8" />
-                <path d="M26.2 35L30.8 39.6L23.2 50H14L26.2 35Z" fill="#94A3B8" />
-                <path d="M32 25.5L38.5 32L32 38.5L25.5 32L32 25.5Z" fill="#FFFFFF" />
-                <path d="M32 27.6L36.4 32L32 36.4L27.6 32L32 27.6Z" fill="#050507" />
+                <path d="M14 14H23.5L35 29.8L29.5 34.2L14 14Z" fill="#111214" />
+                <path d="M29 33.8L34.5 29.5L50 50H40.5L29 33.8Z" fill="#111214" />
+                <path d="M50 14H40.8L33.2 24.4L37.8 29L50 14Z" fill="#4B5563" />
+                <path d="M26.2 35L30.8 39.6L23.2 50H14L26.2 35Z" fill="#4B5563" />
+                <circle cx="32" cy="32" r="2.2" fill="#FF6B00" />
               </svg>
               <span class="brand-name">XENOS</span>
             </a>
             <p class="footer-desc">
-              Curated luxury sports cars, electric crossovers, trucks, transparent rentals, and
-              certified maintenance services.
+              Curated luxury sports cars, electric SUVs, trucks, transparent rentals, and certified
+              maintenance services.
             </p>
           </div>
 
-          <div class="footer-center">
-            <div class="footer-social-icons">
-              <a
-                href="https://x.com/Brookxenos"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="footer-social-pill"
-                aria-label="X Twitter @Brookxenos"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-              </a>
-              <a
-                href="mailto:birukasmerom191919@gmail.com"
-                class="footer-social-pill"
-                aria-label="Email birukasmerom191919@gmail.com"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect width="20" height="16" x="2" y="4" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-              </a>
-            </div>
+          <div class="footer-nav-col">
+            <h4 class="footer-heading">Navigation</h4>
             <nav class="footer-links" aria-label="Footer Navigation">
               <a href="#home">Home</a>
-              <a href="#services">Services</a>
-              <a href="#fleet">Fleet</a>
+              <a href="#fleet">Luxury Cars</a>
+              <a href="#services">Repair &amp; Service</a>
               <a href="#contact">Contact</a>
             </nav>
           </div>
 
           <div class="footer-contact">
-            <h4 class="footer-heading">Contact</h4>
+            <h4 class="footer-heading">Direct Contact</h4>
             <p><a href="https://x.com/Brookxenos" target="_blank" rel="noopener noreferrer">@Brookxenos</a></p>
             <p><a href="mailto:birukasmerom191919@gmail.com">birukasmerom191919@gmail.com</a></p>
             <p class="mono">+1 (310) 890-4420</p>
@@ -455,7 +456,7 @@
       </div>
     </footer>
 
-    <!-- Shared Detail Modal for Vehicle & Service -->
+    <!-- Shared Detail Modal -->
     <div class="modal-backdrop" id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-panel">
         <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">

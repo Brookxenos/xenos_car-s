@@ -39,29 +39,15 @@ const SERVICES = {
 
 const VEHICLES = [
   {
-    id: 'mercedes-amg-gtr',
-    name: 'Mercedes-AMG GT R',
-    rate: 740,
-    buy: 'MSRP $164,900 · Lease Available',
-    color: 'Selenite Grey',
-    swatch: '#525860',
-    tag: '-15%',
-    powertrain: '4.0L Biturbo V8',
-    output: '577 hp',
-    drivetrain: 'RWD 7-Speed DCT',
-    seating: '2 Seats',
-    image: '/images/catalog/mercedes-amg-gtr.jpg',
-    description:
-      'Designo Selenite Grey Magno finish with bespoke yellow Panamericana grille slats, aero splitters, calipers, and fixed rear wing.',
-  },
-  {
     id: 'porsche-911-gt2-rs',
     name: 'Porsche 911 GT2 RS',
+    group: 'Supercars & Exotics',
+    heroHeadline: 'Selling cars, building trust for the modern era.',
     rate: 1290,
     buy: 'Collector Spec · $389,000',
     color: 'Chalk Carbon',
     swatch: '#d1d5db',
-    tag: '-20%',
+    tag: 'Track Hyper-Coupe',
     powertrain: '3.8L Twin-Turbo Flat-6',
     output: '700 hp',
     drivetrain: 'RWD 7-Speed PDK',
@@ -71,29 +57,15 @@ const VEHICLES = [
       'Chalk exterior with exposed carbon-fiber Weissach hood stripe, center-lock forged wheels, PCCB calipers, and rear wing.',
   },
   {
-    id: 'bmw-m4-f82',
-    name: 'BMW M4 Coupe (F82)',
-    rate: 289,
-    buy: 'Est. $54,900 · 3.9% APR',
-    color: 'Silverstone',
-    swatch: '#94a3b8',
-    tag: '-10%',
-    powertrain: '3.0L TwinPower I-6',
-    output: '425 hp',
-    drivetrain: 'RWD 7-Speed M-DCT',
-    seating: '4 Seats',
-    image: '/images/catalog/bmw-m4-f82.jpg',
-    description:
-      'Silverstone Metallic coupe with satin black BBS forged wheels, yellow calipers, and signature BMW LED corona-ring headlamps.',
-  },
-  {
     id: 'ferrari-laferrari',
     name: 'Ferrari LaFerrari',
+    group: 'Supercars & Exotics',
+    heroHeadline: 'V12 hybrid performance, curated with precision.',
     rate: 1850,
     buy: 'Collector Allocation',
     color: 'Rosso Corsa',
     swatch: '#c81d11',
-    tag: 'Flagship',
+    tag: 'Hybrid Hypercar',
     powertrain: '6.3L V12 HY-KERS',
     output: '950 hp',
     drivetrain: 'RWD 7-Speed F1 DCT',
@@ -103,8 +75,64 @@ const VEHICLES = [
       'Rosso Corsa hypercar with Nero Daytona roof, carbon-fiber front splitter, and yellow brake calipers.',
   },
   {
+    id: 'mercedes-amg-gtr',
+    name: 'Mercedes-AMG GT R',
+    group: 'Supercars & Exotics',
+    heroHeadline: 'Handcrafted biturbo engineering on demand.',
+    rate: 740,
+    buy: 'MSRP $164,900',
+    color: 'Selenite Grey',
+    swatch: '#525860',
+    tag: 'Track GT',
+    powertrain: '4.0L Biturbo V8',
+    output: '577 hp',
+    drivetrain: 'RWD 7-Speed DCT',
+    seating: '2 Seats',
+    image: '/images/catalog/mercedes-amg-gtr.jpg',
+    description:
+      'Designo Selenite Grey Magno finish with bespoke yellow Panamericana grille slats, aero splitters, calipers, and fixed rear wing.',
+  },
+  {
+    id: 'bmw-x3-30-xdrive',
+    name: '2026 BMW X3 30 xDrive',
+    group: 'SUVs, EVs & Trucks',
+    heroHeadline: 'All-weather luxury designed for daily drive.',
+    rate: 229,
+    buy: 'Lease $549/mo · 39 mos',
+    color: 'Arctic Blue',
+    swatch: '#284c66',
+    tag: 'Luxury SUV',
+    powertrain: '2.0L TwinPower Turbo',
+    output: '255 hp',
+    drivetrain: 'xDrive AWD',
+    seating: '5 Seats',
+    image: '/images/catalog/bmw-x3-30-xdrive.jpg',
+    description:
+      'Arctic Race Blue Metallic luxury SUV with illuminated diagonal kidney grille and standard xDrive AWD.',
+  },
+  {
+    id: 'toyota-urban-cruiser',
+    name: '2026 Toyota Urban Cruiser',
+    group: 'SUVs, EVs & Trucks',
+    heroHeadline: 'Zero-emission clarity for the electric era.',
+    rate: 189,
+    buy: 'OTR Price B$70,577',
+    color: 'Pearl White',
+    swatch: '#f1f5f9',
+    tag: '128 kW EV',
+    powertrain: '128 kW Lithium-Ion EV',
+    output: '174 hp',
+    drivetrain: 'Electric Drive',
+    seating: '5 Seats',
+    image: '/images/catalog/toyota-urban-cruiser.jpg',
+    description:
+      'Platinum Pearl White electric SUV with 128 kW battery, 7 SRS airbags, and Toyota Safety Sense.',
+  },
+  {
     id: 'lamborghini-aventador-s',
     name: 'Lamborghini Aventador S',
+    group: 'Supercars & Exotics',
+    heroHeadline: 'Naturally aspirated V12 presence.',
     rate: 1390,
     buy: 'MSRP $421,321',
     color: 'Arancio Argos',
@@ -121,6 +149,7 @@ const VEHICLES = [
   {
     id: 'mclaren-720s',
     name: 'McLaren 720S',
+    group: 'Supercars & Exotics',
     rate: 1150,
     buy: 'MSRP $305,000',
     color: 'Glacier Silver',
@@ -137,6 +166,7 @@ const VEHICLES = [
   {
     id: 'corvette-z06-c8',
     name: 'Chevrolet Corvette Z06 (Z07)',
+    group: 'Supercars & Exotics',
     rate: 690,
     buy: 'MSRP $138,500',
     color: 'Satin Black',
@@ -153,6 +183,7 @@ const VEHICLES = [
   {
     id: 'mercedes-amg-gt-yellow',
     name: 'Mercedes-AMG GT',
+    group: 'Supercars & Exotics',
     rate: 590,
     buy: 'MSRP $124,000',
     color: 'Solarbeam Yellow',
@@ -169,6 +200,7 @@ const VEHICLES = [
   {
     id: 'porsche-718-cayman-gt4',
     name: 'Porsche 718 Cayman GT4',
+    group: 'Sports & Performance',
     rate: 480,
     buy: 'MSRP $106,500',
     color: 'Guards Red',
@@ -185,6 +217,7 @@ const VEHICLES = [
   {
     id: 'porsche-718-cayman',
     name: 'Porsche 718 Cayman',
+    group: 'Sports & Performance',
     rate: 349,
     buy: 'MSRP $68,300',
     color: 'Agate Grey',
@@ -201,11 +234,12 @@ const VEHICLES = [
   {
     id: 'nissan-gtr-r35-white',
     name: 'Nissan GT-R Premium (R35)',
+    group: 'Sports & Performance',
     rate: 449,
     buy: 'MSRP $113,540',
     color: 'Pearl White',
     swatch: '#f8fafc',
-    tag: 'AWD',
+    tag: 'AWD Coupe',
     powertrain: '3.8L Twin-Turbo V6',
     output: '565 hp',
     drivetrain: 'ATTESA E-TS AWD',
@@ -217,6 +251,7 @@ const VEHICLES = [
   {
     id: 'nissan-gtr-r35-red',
     name: 'Nissan GT-R Aero Spec (R35)',
+    group: 'Sports & Performance',
     rate: 489,
     buy: 'Custom Spec · $126,900',
     color: 'Vibrant Crimson',
@@ -231,8 +266,26 @@ const VEHICLES = [
       'Vibrant red R35 featuring a triple-vented heat-extraction hood and full carbon-fiber front splitter.',
   },
   {
+    id: 'bmw-m4-f82',
+    name: 'BMW M4 Coupe (F82)',
+    group: 'Sports & Performance',
+    rate: 289,
+    buy: 'Est. $54,900 · 3.9% APR',
+    color: 'Silverstone',
+    swatch: '#94a3b8',
+    tag: 'M Coupe',
+    powertrain: '3.0L TwinPower I-6',
+    output: '425 hp',
+    drivetrain: 'RWD 7-Speed M-DCT',
+    seating: '4 Seats',
+    image: '/images/catalog/bmw-m4-f82.jpg',
+    description:
+      'Silverstone Metallic coupe with satin black BBS forged wheels, yellow calipers, and signature BMW LED corona-ring headlamps.',
+  },
+  {
     id: 'bmw-m3-f80-orange',
     name: 'BMW M3 Sedan (F80)',
+    group: 'Sports & Performance',
     rate: 279,
     buy: 'Est. $56,500',
     color: 'Sakhir Orange',
@@ -249,6 +302,7 @@ const VEHICLES = [
   {
     id: 'bmw-m3-f80-grey',
     name: 'BMW M3 Competition (F80)',
+    group: 'Sports & Performance',
     rate: 289,
     buy: 'Est. $58,900',
     color: 'Mineral Grey',
@@ -265,6 +319,7 @@ const VEHICLES = [
   {
     id: 'bmw-m2-competition',
     name: 'BMW M2 Coupe (F87)',
+    group: 'Sports & Performance',
     rate: 249,
     buy: 'Est. $49,500',
     color: 'Long Beach Blue',
@@ -281,6 +336,7 @@ const VEHICLES = [
   {
     id: 'ford-mustang-gt-steeda',
     name: 'Ford Mustang GT 5.0 (Steeda)',
+    group: 'Sports & Performance',
     rate: 219,
     buy: 'Est. $38,900',
     color: 'Magnetic Gray',
@@ -297,6 +353,7 @@ const VEHICLES = [
   {
     id: 'ford-mustang-gt-black',
     name: 'Ford Mustang GT Track Pack',
+    group: 'Sports & Performance',
     rate: 199,
     buy: 'Est. $32,500',
     color: 'Gloss Black',
@@ -313,6 +370,7 @@ const VEHICLES = [
   {
     id: 'dodge-challenger-srt',
     name: 'Dodge Challenger SRT',
+    group: 'Sports & Performance',
     rate: 239,
     buy: 'Est. $48,500',
     color: 'Pitch Black',
@@ -329,6 +387,7 @@ const VEHICLES = [
   {
     id: 'subaru-brz',
     name: 'Subaru BRZ Coupe',
+    group: 'Sports & Performance',
     rate: 149,
     buy: 'Est. $26,800',
     color: 'Crystal Black',
@@ -343,40 +402,9 @@ const VEHICLES = [
       'Crystal Black Silica lightweight rear-drive coupe with front chin spoiler and matte black multi-spoke wheels.',
   },
   {
-    id: 'bmw-x3-30-xdrive',
-    name: '2026 BMW X3 30 xDrive',
-    rate: 229,
-    buy: 'Lease $549/mo · 39 mos',
-    color: 'Arctic Blue',
-    swatch: '#284c66',
-    tag: 'Lease Offer',
-    powertrain: '2.0L TwinPower Turbo',
-    output: '255 hp',
-    drivetrain: 'xDrive AWD',
-    seating: '5 Seats',
-    image: '/images/catalog/bmw-x3-30-xdrive.jpg',
-    description:
-      'Arctic Race Blue Metallic luxury SUV with illuminated diagonal kidney grille and standard xDrive AWD.',
-  },
-  {
-    id: 'toyota-urban-cruiser',
-    name: '2026 Toyota Urban Cruiser',
-    rate: 189,
-    buy: 'OTR Price B$70,577',
-    color: 'Pearl White',
-    swatch: '#f1f5f9',
-    tag: '128 kW EV',
-    powertrain: '128 kW Lithium-Ion EV',
-    output: '174 hp',
-    drivetrain: 'Electric Drive',
-    seating: '5 Seats',
-    image: '/images/catalog/toyota-urban-cruiser.jpg',
-    description:
-      'Platinum Pearl White electric SUV with 128 kW battery, 7 SRS airbags, and Toyota Safety Sense.',
-  },
-  {
     id: 'ford-explorer',
     name: '2026 Ford Explorer',
+    group: 'SUVs, EVs & Trucks',
     rate: 209,
     buy: '1.9% APR for 60 mos',
     color: 'Agate Black',
@@ -387,13 +415,13 @@ const VEHICLES = [
     drivetrain: 'Intelligent 4WD',
     seating: '7 Seats',
     image: '/images/catalog/ford-explorer.jpg',
-    isStudioWhite: true,
     description:
       'Agate Black three-row SUV with satin chrome horizontal grille, roof rails, and 7-passenger comfort.',
   },
   {
     id: 'ford-expedition',
     name: 'Ford Expedition Limited',
+    group: 'SUVs, EVs & Trucks',
     rate: 239,
     buy: 'Est. $54,900',
     color: 'Oxford White',
@@ -410,6 +438,7 @@ const VEHICLES = [
   {
     id: 'ford-f150-xlt',
     name: '2026 Ford F-150 XLT',
+    group: 'SUVs, EVs & Trucks',
     rate: 219,
     buy: '1.9% APR for 60 mos',
     color: 'Agate Black',
@@ -420,13 +449,13 @@ const VEHICLES = [
     drivetrain: '4x4 Shift-on-Fly',
     seating: '5 Seats',
     image: '/images/catalog/ford-f150-xlt.jpg',
-    isStudioWhite: true,
     description:
       'Agate Black pickup with Black Appearance mesh grille, amber LED markers, and gloss black alloy wheels.',
   },
   {
     id: 'ford-maverick-xlt-hev',
     name: '2026 Ford Maverick XLT HEV',
+    group: 'SUVs, EVs & Trucks',
     rate: 149,
     buy: 'Lease $399/mo · 36 mos',
     color: 'Azure Gray',
@@ -437,13 +466,13 @@ const VEHICLES = [
     drivetrain: 'HEV FWD / AWD',
     seating: '5 Seats',
     image: '/images/catalog/ford-maverick-xlt-hev.jpg',
-    isStudioWhite: true,
     description:
       'Azure Gray Metallic compact hybrid pickup with honeycomb grille, dark XLT alloys, and FLEXBED utility.',
   },
   {
     id: 'volkswagen-polo',
     name: 'Volkswagen Polo TSI',
+    group: 'SUVs, EVs & Trucks',
     rate: 95,
     buy: 'Est. $17,900',
     color: 'Petrol Blue',
@@ -459,21 +488,86 @@ const VEHICLES = [
   },
 ];
 
+const HERO_SLIDES = VEHICLES.slice(0, 5);
+const FILTER_GROUPS = ['All', 'Supercars & Exotics', 'Sports & Performance', 'SUVs, EVs & Trucks'];
+
+let heroIndex = 0;
+let activeFilter = 'All';
+let searchQuery = '';
 let showAllVehicles = false;
-let activeServiceIndex = 1;
+
+function renderHeroSlide() {
+  const car = HERO_SLIDES[heroIndex];
+  const nextCar = HERO_SLIDES[(heroIndex + 1) % HERO_SLIDES.length];
+
+  const kicker = document.getElementById('hero-kicker');
+  const headline = document.getElementById('hero-headline');
+  const price = document.getElementById('hero-price');
+  const mainImg = document.getElementById('hero-main-img');
+  const peekImg = document.getElementById('hero-peek-img');
+  const dashesEl = document.getElementById('hero-dashes');
+
+  if (kicker) kicker.textContent = car.name;
+  if (headline) headline.textContent = car.heroHeadline || 'Selling cars, building trust.';
+  if (price) price.textContent = `Rent from $${car.rate}/day · ${car.buy}`;
+  if (mainImg instanceof HTMLImageElement) {
+    mainImg.src = car.image;
+    mainImg.alt = `${car.name} showcase`;
+  }
+  if (peekImg instanceof HTMLImageElement) {
+    peekImg.src = nextCar.image;
+    peekImg.alt = `Preview ${nextCar.name}`;
+  }
+
+  if (dashesEl) {
+    dashesEl.innerHTML = HERO_SLIDES.map(
+      (slide, i) =>
+        `<button type="button" class="hero-dash ${i === heroIndex ? 'is-active' : ''}" data-slide="${i}" aria-label="Show ${slide.name}"></button>`
+    ).join('');
+  }
+}
+
+function renderFilterTabs() {
+  const container = document.getElementById('fleet-filters');
+  if (!container) return;
+
+  container.innerHTML = FILTER_GROUPS.map((group) => {
+    const count =
+      group === 'All' ? VEHICLES.length : VEHICLES.filter((v) => v.group === group).length;
+    const label = group === 'All' ? `All Vehicles (${count})` : `${group} (${count})`;
+    return `<button type="button" class="filter-tab ${activeFilter === group ? 'is-active' : ''}" data-filter="${group}">${label}</button>`;
+  }).join('');
+}
 
 function renderFleetGrid() {
   const grid = document.getElementById('fleet-grid');
   const toggleBtn = document.getElementById('toggle-all-cars');
   if (!grid || !toggleBtn) return;
 
-  const list = showAllVehicles ? VEHICLES : VEHICLES.slice(0, 3);
-  grid.innerHTML = list
-    .map(
-      (car, idx) => `
-      <article class="fleet-card ${!showAllVehicles && idx === 1 ? 'is-featured' : ''}">
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = VEHICLES.filter((v) => {
+    if (activeFilter !== 'All' && v.group !== activeFilter) return false;
+    if (!q) return true;
+    return (
+      v.name.toLowerCase().includes(q) ||
+      v.group.toLowerCase().includes(q) ||
+      v.powertrain.toLowerCase().includes(q) ||
+      v.description.toLowerCase().includes(q)
+    );
+  });
+
+  const isExpanded = showAllVehicles || activeFilter !== 'All' || q.length > 0;
+  const list = isExpanded ? filtered : filtered.slice(0, 6);
+
+  if (list.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;background:#fff;border:1px solid rgba(17,18,20,0.1);border-radius:10px;">No vehicles match "${searchQuery}".</div>`;
+  } else {
+    grid.innerHTML = list
+      .map(
+        (car) => `
+      <article class="fleet-card">
         <div>
-          <div class="fleet-media ${car.isStudioWhite ? 'is-studio-white' : ''}">
+          <div class="fleet-media">
             <img src="${car.image}" alt="${car.name} — ${car.color}" loading="lazy" />
             <div class="fleet-top-overlay">
               <button type="button" class="btn-reserve-badge" data-action="reserve" data-car="${car.name}">
@@ -483,6 +577,7 @@ function renderFleetGrid() {
             </div>
           </div>
           <div class="fleet-body">
+            <span class="fleet-kicker">${car.powertrain} &middot; ${car.output} &middot; ${car.seating}</span>
             <div class="fleet-title-row">
               <h3 class="fleet-title">${car.name}</h3>
               <span class="fleet-swatch" style="background-color: ${car.swatch}" title="${car.color}"></span>
@@ -490,21 +585,32 @@ function renderFleetGrid() {
             <p class="fleet-desc">${car.description}</p>
             <div class="fleet-meta-row">
               <span class="fleet-price">$${car.rate} / day</span>
-              <span class="fleet-color-label">Color: ${car.color}</span>
+              <span class="fleet-buy-label">${car.buy}</span>
             </div>
-            <button type="button" class="btn-details" data-action="details" data-id="${car.id}">
-              See More Details
-            </button>
+            <div class="fleet-card-actions">
+              <button type="button" class="btn-card-dark" data-action="reserve" data-car="${car.name}">
+                Rent / Buy
+              </button>
+              <button type="button" class="btn-card-light" data-action="details" data-id="${car.id}">
+                View Specs
+              </button>
+            </div>
           </div>
         </div>
       </article>
     `
-    )
-    .join('');
+      )
+      .join('');
+  }
 
-  toggleBtn.textContent = showAllVehicles
-    ? 'Show Top 3 Featured Deals'
-    : `View All ${VEHICLES.length} Cars`;
+  if (activeFilter === 'All' && !q) {
+    toggleBtn.hidden = false;
+    toggleBtn.textContent = showAllVehicles
+      ? 'Show Top 6 Featured Vehicles'
+      : `View All ${VEHICLES.length} Cars`;
+  } else {
+    toggleBtn.hidden = true;
+  }
 }
 
 function populateContactDropdown() {
@@ -551,17 +657,32 @@ function closeModal() {
   if (modal) modal.hidden = true;
 }
 
-function setActiveService(index) {
-  activeServiceIndex = (index + 3) % 3;
-  document.querySelectorAll('.service-card').forEach((card, idx) => {
-    card.classList.toggle('is-active', idx === activeServiceIndex);
-  });
-  document.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
-    dot.classList.toggle('is-active', idx === activeServiceIndex);
+function openVehicleModal(car) {
+  openModal(`
+    <img src="${car.image}" alt="${car.name}" class="modal-img" />
+    <h3 class="modal-title" id="modal-title">${car.name}</h3>
+    <p class="modal-sub">Color: ${car.color} · $${car.rate} / day · ${car.buy}</p>
+    <p class="modal-text">${car.description}</p>
+    <div class="modal-specs">
+      <div><span class="spec-label">Powertrain</span><span class="spec-val">${car.powertrain}</span></div>
+      <div><span class="spec-label">Output</span><span class="spec-val mono">${car.output}</span></div>
+      <div><span class="spec-label">Drivetrain</span><span class="spec-val">${car.drivetrain}</span></div>
+      <div><span class="spec-label">Seating</span><span class="spec-val">${car.seating}</span></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-modal-primary" id="modal-rent-btn">Rent or Ask to Buy</button>
+    </div>
+  `);
+
+  document.getElementById('modal-rent-btn')?.addEventListener('click', () => {
+    closeModal();
+    selectInterestAndScroll(car.name);
   });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  renderHeroSlide();
+  renderFilterTabs();
   renderFleetGrid();
   populateContactDropdown();
 
@@ -581,17 +702,61 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  document.getElementById('service-prev')?.addEventListener('click', () => {
-    setActiveService(activeServiceIndex - 1);
+  document.getElementById('hero-prev')?.addEventListener('click', () => {
+    heroIndex = (heroIndex - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+    renderHeroSlide();
   });
-  document.getElementById('service-next')?.addEventListener('click', () => {
-    setActiveService(activeServiceIndex + 1);
+  document.getElementById('hero-next')?.addEventListener('click', () => {
+    heroIndex = (heroIndex + 1) % HERO_SLIDES.length;
+    renderHeroSlide();
   });
-  document.querySelectorAll('.carousel-dot').forEach((dot) => {
-    dot.addEventListener('click', () => {
-      const idx = Number(dot.getAttribute('data-dot') || '0');
-      setActiveService(idx);
-    });
+  document.getElementById('hero-peek-btn')?.addEventListener('click', () => {
+    heroIndex = (heroIndex + 1) % HERO_SLIDES.length;
+    renderHeroSlide();
+  });
+  document.getElementById('hero-dashes')?.addEventListener('click', (event) => {
+    const btn = event.target instanceof Element ? event.target.closest('button') : null;
+    if (!btn) return;
+    heroIndex = Number(btn.getAttribute('data-slide') || '0');
+    renderHeroSlide();
+  });
+  document.getElementById('hero-discover-btn')?.addEventListener('click', () => {
+    openVehicleModal(HERO_SLIDES[heroIndex]);
+  });
+
+  document.getElementById('fleet-filters')?.addEventListener('click', (event) => {
+    const btn = event.target instanceof Element ? event.target.closest('button') : null;
+    if (!btn) return;
+    activeFilter = btn.getAttribute('data-filter') || 'All';
+    renderFilterTabs();
+    renderFleetGrid();
+  });
+
+  document.getElementById('fleet-search')?.addEventListener('input', (event) => {
+    if (event.target instanceof HTMLInputElement) {
+      searchQuery = event.target.value;
+      renderFleetGrid();
+    }
+  });
+
+  document.getElementById('toggle-all-cars')?.addEventListener('click', () => {
+    showAllVehicles = !showAllVehicles;
+    renderFleetGrid();
+  });
+
+  document.getElementById('fleet-grid')?.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target.closest('button') : null;
+    if (!target) return;
+
+    const action = target.getAttribute('data-action');
+    if (action === 'reserve') {
+      const carName = target.getAttribute('data-car') || '';
+      selectInterestAndScroll(carName);
+    } else if (action === 'details') {
+      const id = target.getAttribute('data-id');
+      const car = VEHICLES.find((v) => v.id === id);
+      if (car) openVehicleModal(car);
+    }
   });
 
   document.querySelectorAll('.service-read-btn').forEach((btn) => {
@@ -624,45 +789,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  document.getElementById('toggle-all-cars')?.addEventListener('click', () => {
-    showAllVehicles = !showAllVehicles;
-    renderFleetGrid();
-  });
-
-  document.getElementById('fleet-grid')?.addEventListener('click', (event) => {
-    const target = event.target instanceof Element ? event.target.closest('button') : null;
-    if (!target) return;
-
-    const action = target.getAttribute('data-action');
-    if (action === 'reserve') {
-      const carName = target.getAttribute('data-car') || '';
-      selectInterestAndScroll(carName);
-    } else if (action === 'details') {
-      const id = target.getAttribute('data-id');
-      const car = VEHICLES.find((v) => v.id === id);
-      if (!car) return;
-
-      openModal(`
-        <img src="${car.image}" alt="${car.name}" class="modal-img ${car.isStudioWhite ? 'is-studio-white' : ''}" />
-        <h3 class="modal-title" id="modal-title">${car.name}</h3>
-        <p class="modal-sub">Color: ${car.color} · $${car.rate} / day · ${car.buy}</p>
-        <p class="modal-text">${car.description}</p>
-        <div class="modal-specs">
-          <div><span class="spec-label">Powertrain</span><span class="spec-val">${car.powertrain}</span></div>
-          <div><span class="spec-label">Output</span><span class="spec-val mono">${car.output}</span></div>
-          <div><span class="spec-label">Drivetrain</span><span class="spec-val">${car.drivetrain}</span></div>
-          <div><span class="spec-label">Seating</span><span class="spec-val">${car.seating}</span></div>
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn-modal-primary" id="modal-rent-btn">Rent or Ask to Buy</button>
-        </div>
-      `);
-
-      document.getElementById('modal-rent-btn')?.addEventListener('click', () => {
-        closeModal();
-        selectInterestAndScroll(car.name);
-      });
-    }
+  document.querySelectorAll('.service-book-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const title = btn.getAttribute('data-book') || '';
+      selectInterestAndScroll(title);
+    });
   });
 
   document.getElementById('modal-close')?.addEventListener('click', closeModal);
