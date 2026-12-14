@@ -212,22 +212,63 @@
         </div>
       </section>
 
-      <!-- Section 3: Most Popular Car Rental Deals (Preview + Link to Full Showroom Page) -->
-      <section id="fleet" class="section-dark">
+      <!-- Section A: Rent a Car -->
+      <section id="rent-fleet" class="section-dark section-showroom">
         <div class="container">
-          <div class="section-centered-header">
-            <h2 class="section-title">Most Popular Car Rental Deals</h2>
-            <p class="section-subtitle">
-              Discover curated luxury vehicles with transparent daily rental rates and direct
-              purchase options—explore the full 26-car showroom anytime.
-            </p>
+          <div class="section-header-split">
+            <div class="section-header-copy">
+              <span class="section-kicker">RENT A CAR</span>
+              <h2 class="section-title">Find Your Perfect Drive</h2>
+              <p class="section-subtitle">
+                Experience exceptional vehicles with flexible rental options.
+              </p>
+            </div>
+            <a href="/cars.html#rent-fleet" class="btn-section-link">View All 26 Rental Vehicles &rarr;</a>
           </div>
 
-          <div class="fleet-grid" id="fleet-grid"></div>
-
-          <div class="fleet-toggle-wrap">
-            <a href="/cars.html" class="btn-toggle-all">View All 26 Cars</a>
+          <div class="fleet-toolbar">
+            <div class="filter-tabs" id="rent-filters" role="group" aria-label="Filter rental vehicles by category"></div>
+            <div class="search-box">
+              <input
+                type="search"
+                id="rent-search"
+                placeholder="Search rental marque, model, or powertrain..."
+                aria-label="Search rental vehicles"
+              />
+            </div>
           </div>
+
+          <div class="fleet-grid" id="rent-grid"></div>
+        </div>
+      </section>
+
+      <!-- Section B: Buy a Car -->
+      <section id="buy-fleet" class="section-alt section-showroom">
+        <div class="container">
+          <div class="section-header-split">
+            <div class="section-header-copy">
+              <span class="section-kicker">BUY A CAR</span>
+              <h2 class="section-title">Discover Your Next Investment</h2>
+              <p class="section-subtitle">
+                Explore our curated collection of exceptional vehicles available for purchase.
+              </p>
+            </div>
+            <a href="/cars.html#buy-fleet" class="btn-section-link">View All 26 Vehicles for Sale &rarr;</a>
+          </div>
+
+          <div class="fleet-toolbar">
+            <div class="filter-tabs" id="buy-filters" role="group" aria-label="Filter vehicles for purchase by category"></div>
+            <div class="search-box">
+              <input
+                type="search"
+                id="buy-search"
+                placeholder="Search marque, model, or powertrain..."
+                aria-label="Search vehicles for purchase"
+              />
+            </div>
+          </div>
+
+          <div class="fleet-grid" id="buy-grid"></div>
         </div>
       </section>
 

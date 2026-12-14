@@ -79,30 +79,76 @@
 
     <main>
       <section class="page-banner">
-        <div class="container">
-          <h1 class="page-banner-title">Luxury Cars &amp; Rental Showroom</h1>
-          <p class="page-banner-sub">
-            Explore all 26 real vehicles in the XENOS fleet—compare daily rental rates, ask about
-            purchasing or leasing terms, and inspect verified technical specifications.
-          </p>
+        <div class="container page-banner-inner">
+          <div>
+            <h1 class="page-banner-title">Luxury Cars Showroom</h1>
+            <p class="page-banner-sub">
+              Browse all 26 verified vehicles across dedicated rental and acquisition collections—with
+              transparent rates, specifications, and availability.
+            </p>
+          </div>
+          <div class="banner-jump-links">
+            <a href="#rent-fleet" class="btn-banner-jump">Rent a Car</a>
+            <a href="#buy-fleet" class="btn-banner-jump">Buy a Car</a>
+          </div>
         </div>
       </section>
 
-      <section class="section-dark">
+      <!-- Section A: Rent a Car -->
+      <section id="rent-fleet" class="section-dark section-showroom">
         <div class="container">
+          <div class="section-header-split">
+            <div class="section-header-copy">
+              <span class="section-kicker">RENT A CAR</span>
+              <h2 class="section-title">Find Your Perfect Drive</h2>
+              <p class="section-subtitle">
+                Experience exceptional vehicles with flexible rental options.
+              </p>
+            </div>
+          </div>
+
           <div class="fleet-toolbar">
-            <div class="filter-tabs" id="fleet-filters" role="group" aria-label="Filter vehicles by category"></div>
+            <div class="filter-tabs" id="rent-filters" role="group" aria-label="Filter rental vehicles by category"></div>
             <div class="search-box">
               <input
                 type="search"
-                id="fleet-search"
-                placeholder="Search marque, model, or engine..."
-                aria-label="Search showroom vehicles"
+                id="rent-search"
+                placeholder="Search rental marque, model, or engine..."
+                aria-label="Search rental vehicles"
               />
             </div>
           </div>
 
-          <div class="fleet-grid" id="fleet-grid"></div>
+          <div class="fleet-grid" id="rent-grid"></div>
+        </div>
+      </section>
+
+      <!-- Section B: Buy a Car -->
+      <section id="buy-fleet" class="section-alt section-showroom">
+        <div class="container">
+          <div class="section-header-split">
+            <div class="section-header-copy">
+              <span class="section-kicker">BUY A CAR</span>
+              <h2 class="section-title">Discover Your Next Investment</h2>
+              <p class="section-subtitle">
+                Explore our curated collection of exceptional vehicles available for purchase.
+              </p>
+            </div>
+          </div>
+
+          <div class="fleet-toolbar">
+            <div class="filter-tabs" id="buy-filters" role="group" aria-label="Filter vehicles for purchase by category"></div>
+            <div class="search-box">
+              <input
+                type="search"
+                id="buy-search"
+                placeholder="Search purchase marque, model, or engine..."
+                aria-label="Search vehicles for purchase"
+              />
+            </div>
+          </div>
+
+          <div class="fleet-grid" id="buy-grid"></div>
         </div>
       </section>
     </main>

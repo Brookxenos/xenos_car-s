@@ -459,9 +459,92 @@ const VEHICLES = [
 const FILTER_GROUPS = ['All', 'Supercars & Exotics', 'Sports & Performance', 'SUVs, EVs & Trucks'];
 const LIGHT_STUDIO_IDS = new Set(['ford-explorer', 'ford-f150-xlt', 'ford-maverick-xlt-hev']);
 
+function extractYearAndTitle(name) {
+  const match = name.match(/^(20\d{2})\s+(.+)$/);
+  if (match) {
+    return {year: match[1], title: match[2]};
+  }
+  return {year: null, title: name};
+}
+
+function getFuelType(powertrain) {
+  if (/ev\b/i.test(powertrain)) return 'Electric';
+  if (/hybrid|hy-kers/i.test(powertrain)) return 'Hybrid';
+  return 'Gasoline';
+}
+
+function getTransmission(drivetrain) {
+  if (drivetrain.includes('F1 DCT')) return '7-Speed F1 DCT';
+  if (drivetrain.includes('M-DCT')) return '7-Speed M-DCT';
+  if (drivetrain.includes('8-Speed DCT')) return '8-Speed DCT';
+  if (drivetrain.includes('7-Speed DCT')) return '7-Speed DCT';
+  if (drivetrain.includes('PDK')) return '7-Speed PDK';
+  if (drivetrain.includes('SSG')) return '7-Speed SSG';
+  if (drivetrain.includes('DSG')) return '7-Speed DSG';
+  if (drivetrain.includes('6-Speed Manual')) return '6-Speed Manual';
+  if (drivetrain.includes('6-Speed')) return '6-Speed';
+  if (drivetrain.includes('8-Speed')) return '8-Speed Auto';
+  if (drivetrain.includes('Electric Drive')) return 'Single-Speed EV';
+  return drivetrain;
+}
+
+function getPurchaseAvailability(buyText) {
+  if (buyText === 'Collector Allocation') return 'By Allocation';
+  if (buyText.includes('Lease')) return 'Lease Available';
+  if (buyText.includes('APR')) return 'Finance / Buy';
+  return 'Available to Buy';
+}
+
+const RENTAL_FLEET = VEHICLES.map((car) => {
+  const {year, title} = extractYearAndTitle(car.name);
+  return {
+    id: car.id,
+    fullName: car.name,
+    title,
+    year,
+    group: car.group,
+    dailyRate: car.rate,
+    availability: 'Available for Rent',
+    duration: 'Daily · Flexible Term',
+    transmission: getTransmission(car.drivetrain),
+    fuelType: getFuelType(car.powertrain),
+    powertrain: car.powertrain,
+    output: car.output,
+    drivetrain: car.drivetrain,
+    seating: car.seating,
+    color: car.color,
+    image: car.image,
+    description: car.description,
+  };
+});
+
+const PURCHASE_FLEET = VEHICLES.map((car) => {
+  const {year, title} = extractYearAndTitle(car.name);
+  return {
+    id: car.id,
+    fullName: car.name,
+    title,
+    year,
+    group: car.group,
+    sellingPrice: car.buy,
+    availability: getPurchaseAvailability(car.buy),
+    transmission: getTransmission(car.drivetrain),
+    fuelType: getFuelType(car.powertrain),
+    powertrain: car.powertrain,
+    output: car.output,
+    drivetrain: car.drivetrain,
+    seating: car.seating,
+    color: car.color,
+    image: car.image,
+    description: car.description,
+  };
+});
+
 let activeServiceIndex = 1;
-let activeFilter = 'All';
-let searchQuery = '';
+let rentFilter = 'All';
+let rentQuery = '';
+let buyFilter = 'All';
+let buyQuery = '';
 
 function updateActiveServiceCard(index) {
   activeServiceIndex = (index + 3) % 3;
@@ -473,67 +556,154 @@ function updateActiveServiceCard(index) {
   });
 }
 
-function renderFilterTabs() {
-  const container = document.getElementById('fleet-filters');
+function renderSectionFilters(containerId, list, currentFilter) {
+  const container = document.getElementById(containerId);
   if (!container) return;
 
   container.innerHTML = FILTER_GROUPS.map((group) => {
     const count =
-      group === 'All' ? VEHICLES.length : VEHICLES.filter((v) => v.group === group).length;
-    const label = group === 'All' ? `All Vehicles (${count})` : `${group} (${count})`;
-    return `<button type="button" class="filter-tab ${activeFilter === group ? 'is-active' : ''}" data-filter="${group}">${label}</button>`;
+      group === 'All' ? list.length : list.filter((v) => v.group === group).length;
+    const label = group === 'All' ? `All (${count})` : `${group} (${count})`;
+    return `<button type="button" class="filter-tab ${currentFilter === group ? 'is-active' : ''}" data-filter="${group}">${label}</button>`;
   }).join('');
 }
 
-function renderFleetGrid(showAllByDefault) {
-  const grid = document.getElementById('fleet-grid');
-  if (!grid) return;
-
-  const q = searchQuery.trim().toLowerCase();
-  const filtered = VEHICLES.filter((v) => {
-    if (activeFilter !== 'All' && v.group !== activeFilter) return false;
+function filterList(list, filter, query, showAll) {
+  const q = query.trim().toLowerCase();
+  const filtered = list.filter((v) => {
+    if (filter !== 'All' && v.group !== filter) return false;
     if (!q) return true;
     return (
-      v.name.toLowerCase().includes(q) ||
+      v.fullName.toLowerCase().includes(q) ||
       v.group.toLowerCase().includes(q) ||
       v.powertrain.toLowerCase().includes(q) ||
+      v.fuelType.toLowerCase().includes(q) ||
+      v.transmission.toLowerCase().includes(q) ||
       v.description.toLowerCase().includes(q)
     );
   });
+  return showAll ? filtered : filtered.slice(0, 6);
+}
 
-  const list = showAllByDefault ? filtered : filtered.slice(0, 3);
+function renderRentalGrid(showAll) {
+  const grid = document.getElementById('rent-grid');
+  if (!grid) return;
 
+  const list = filterList(RENTAL_FLEET, rentFilter, rentQuery, showAll);
   if (list.length === 0) {
-    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;background:#0c0d10;border:1px solid rgba(255,255,255,0.1);border-radius:12px;color:#a1a7b3;">No vehicles match "${searchQuery}".</div>`;
+    grid.innerHTML = `<div class="fleet-empty">No rental vehicles match "${rentQuery}".</div>`;
     return;
   }
 
   grid.innerHTML = list
     .map((car) => {
       const mediaClass = LIGHT_STUDIO_IDS.has(car.id) ? 'fleet-media is-light-studio' : 'fleet-media';
+      const metaLine = car.year ? `${car.group} · ${car.year}` : car.group;
       return `
       <article class="fleet-card">
         <div class="${mediaClass}">
-          <img src="${car.image}" alt="${car.name} — ${car.color}" loading="lazy" referrerpolicy="no-referrer" />
-          <div class="fleet-top-actions">
-            <button type="button" class="btn-shop-now" data-action="reserve" data-car="${car.name}">
-              Shop Now
-            </button>
-            <span class="fleet-tag-label">${car.tag}</span>
-          </div>
+          <img src="${car.image}" alt="${car.fullName} — ${car.color}" loading="lazy" referrerpolicy="no-referrer" />
+          <span class="fleet-status-badge">${car.availability}</span>
         </div>
         <div class="fleet-body">
-          <h3 class="fleet-title">${car.name}</h3>
-          <span class="fleet-kicker">${car.powertrain} &middot; ${car.output} &middot; ${car.seating}</span>
+          <span class="fleet-category-line">${metaLine}</span>
+          <h3 class="fleet-title">${car.title}</h3>
           <p class="fleet-desc">${car.description}</p>
-          <div class="fleet-meta-row">
-            <span class="fleet-price">$${car.rate}/day</span>
-            <span class="fleet-color-label">Color: ${car.color}</span>
+          <dl class="fleet-spec-grid">
+            <div class="fleet-spec-item">
+              <dt>Transmission</dt>
+              <dd>${car.transmission}</dd>
+            </div>
+            <div class="fleet-spec-item">
+              <dt>Fuel Type</dt>
+              <dd>${car.fuelType}</dd>
+            </div>
+            <div class="fleet-spec-item">
+              <dt>Output</dt>
+              <dd class="mono">${car.output}</dd>
+            </div>
+            <div class="fleet-spec-item">
+              <dt>Duration</dt>
+              <dd>${car.duration}</dd>
+            </div>
+          </dl>
+          <div class="fleet-card-footer">
+            <div class="fleet-price-block">
+              <span class="fleet-price-label">Daily Rate</span>
+              <span class="fleet-price mono">$${car.dailyRate.toLocaleString()} <small>/ day</small></span>
+            </div>
+            <div class="fleet-card-actions">
+              <button type="button" class="btn-card-primary" data-mode="rent" data-action="book" data-car="${car.fullName}">
+                Rent Now
+              </button>
+              <button type="button" class="btn-card-secondary" data-mode="rent" data-action="details" data-id="${car.id}">
+                Specs
+              </button>
+            </div>
           </div>
-          <div class="fleet-buy-note">${car.buy}</div>
-          <button type="button" class="btn-card-details" data-action="details" data-id="${car.id}">
-            See More Details
-          </button>
+        </div>
+      </article>
+    `;
+    })
+    .join('');
+}
+
+function renderPurchaseGrid(showAll) {
+  const grid = document.getElementById('buy-grid');
+  if (!grid) return;
+
+  const list = filterList(PURCHASE_FLEET, buyFilter, buyQuery, showAll);
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="fleet-empty">No vehicles for purchase match "${buyQuery}".</div>`;
+    return;
+  }
+
+  grid.innerHTML = list
+    .map((car) => {
+      const mediaClass = LIGHT_STUDIO_IDS.has(car.id) ? 'fleet-media is-light-studio' : 'fleet-media';
+      const metaLine = car.year ? `${car.group} · ${car.year}` : car.group;
+      return `
+      <article class="fleet-card">
+        <div class="${mediaClass}">
+          <img src="${car.image}" alt="${car.fullName} — ${car.color}" loading="lazy" referrerpolicy="no-referrer" />
+          <span class="fleet-status-badge">${car.availability}</span>
+        </div>
+        <div class="fleet-body">
+          <span class="fleet-category-line">${metaLine}</span>
+          <h3 class="fleet-title">${car.title}</h3>
+          <p class="fleet-desc">${car.description}</p>
+          <dl class="fleet-spec-grid">
+            <div class="fleet-spec-item">
+              <dt>Powertrain</dt>
+              <dd>${car.powertrain}</dd>
+            </div>
+            <div class="fleet-spec-item">
+              <dt>Transmission</dt>
+              <dd>${car.transmission}</dd>
+            </div>
+            <div class="fleet-spec-item">
+              <dt>Fuel Type</dt>
+              <dd>${car.fuelType}</dd>
+            </div>
+            <div class="fleet-spec-item">
+              <dt>Output</dt>
+              <dd class="mono">${car.output}</dd>
+            </div>
+          </dl>
+          <div class="fleet-card-footer">
+            <div class="fleet-price-block">
+              <span class="fleet-price-label">Purchase / Terms</span>
+              <span class="fleet-price mono">${car.sellingPrice}</span>
+            </div>
+            <div class="fleet-card-actions">
+              <button type="button" class="btn-card-primary" data-mode="buy" data-action="book" data-car="${car.fullName}">
+                Buy Now
+              </button>
+              <button type="button" class="btn-card-secondary" data-mode="buy" data-action="details" data-id="${car.id}">
+                View Details
+              </button>
+            </div>
+          </div>
         </div>
       </article>
     `;
@@ -549,15 +719,32 @@ function populateContactDropdown() {
     .map((s) => `<option value="Service: ${s.title}">Service: ${s.title}</option>`)
     .join('');
 
-  const vehicleOpts = VEHICLES.map(
-    (v) => `<option value="Vehicle: ${v.name}">${v.name} ($${v.rate}/day · ${v.buy})</option>`
+  const rentOpts = RENTAL_FLEET.map(
+    (v) => `<option value="Rent: ${v.fullName}">Rent ${v.fullName} ($${v.dailyRate}/day)</option>`
   ).join('');
 
-  select.innerHTML = `<optgroup label="Luxury Vehicles (Rent or Ask to Buy)">${vehicleOpts}</optgroup><optgroup label="Car Repair & Maintenance">${serviceOpts}</optgroup>`;
+  const buyOpts = PURCHASE_FLEET.map(
+    (v) => `<option value="Buy: ${v.fullName}">Buy ${v.fullName} (${v.sellingPrice})</option>`
+  ).join('');
+
+  select.innerHTML = [
+    `<optgroup label="Rent a Car — Flexible Drive">${rentOpts}</optgroup>`,
+    `<optgroup label="Buy a Car — Sales & Leasing">${buyOpts}</optgroup>`,
+    `<optgroup label="Car Repair & Maintenance">${serviceOpts}</optgroup>`,
+  ].join('');
 
   const params = new URLSearchParams(window.location.search);
   const preselect = params.get('select');
+  const mode = params.get('mode');
   if (preselect) {
+    const targetPrefix = mode === 'rent' ? 'rent: ' : mode === 'buy' ? 'buy: ' : '';
+    const needle = `${targetPrefix}${preselect}`.toLowerCase();
+    for (const opt of Array.from(select.options)) {
+      if (opt.value.toLowerCase().includes(needle)) {
+        select.value = opt.value;
+        return;
+      }
+    }
     for (const opt of Array.from(select.options)) {
       if (opt.value.toLowerCase().includes(preselect.toLowerCase())) {
         select.value = opt.value;
@@ -567,19 +754,32 @@ function populateContactDropdown() {
   }
 }
 
-function selectInterestOrNavigate(value) {
+function selectInterestOrNavigate(value, mode = '') {
   const select = document.getElementById('service-select');
   if (select instanceof HTMLSelectElement) {
+    const prefix = mode === 'rent' ? 'rent: ' : mode === 'buy' ? 'buy: ' : '';
+    const needle = `${prefix}${value}`.toLowerCase();
+    let matched = false;
     for (const opt of Array.from(select.options)) {
-      if (opt.value.toLowerCase().includes(value.toLowerCase())) {
+      if (opt.value.toLowerCase().includes(needle)) {
         select.value = opt.value;
+        matched = true;
         break;
+      }
+    }
+    if (!matched) {
+      for (const opt of Array.from(select.options)) {
+        if (opt.value.toLowerCase().includes(value.toLowerCase())) {
+          select.value = opt.value;
+          break;
+        }
       }
     }
     const contact = document.getElementById('contact');
     contact?.scrollIntoView({behavior: 'smooth', block: 'start'});
   } else {
-    window.location.href = `/contact.html?select=${encodeURIComponent(value)}`;
+    const modeParam = mode ? `&mode=${encodeURIComponent(mode)}` : '';
+    window.location.href = `/contact.html?select=${encodeURIComponent(value)}${modeParam}`;
   }
 }
 
@@ -596,35 +796,72 @@ function closeModal() {
   if (modal) modal.hidden = true;
 }
 
-function openVehicleModal(car) {
+function openRentalModal(car) {
+  const yearRow = car.year
+    ? `<div><span class="spec-label">Model Year</span><span class="spec-val mono">${car.year}</span></div>`
+    : `<div><span class="spec-label">Category</span><span class="spec-val">${car.group}</span></div>`;
+
   openModal(`
-    <img src="${car.image}" alt="${car.name}" class="modal-img" />
-    <h3 class="modal-title" id="modal-title">${car.name}</h3>
-    <p class="modal-sub">Color: ${car.color} · $${car.rate} / day · ${car.buy}</p>
+    <img src="${car.image}" alt="${car.fullName}" class="modal-img" />
+    <h3 class="modal-title" id="modal-title">${car.fullName}</h3>
+    <p class="modal-sub">${car.availability} &middot; $${car.dailyRate.toLocaleString()} / day &middot; ${car.duration}</p>
     <p class="modal-text">${car.description}</p>
     <div class="modal-specs">
+      ${yearRow}
       <div><span class="spec-label">Powertrain</span><span class="spec-val">${car.powertrain}</span></div>
+      <div><span class="spec-label">Transmission</span><span class="spec-val">${car.transmission}</span></div>
+      <div><span class="spec-label">Fuel Type</span><span class="spec-val">${car.fuelType}</span></div>
       <div><span class="spec-label">Output</span><span class="spec-val mono">${car.output}</span></div>
-      <div><span class="spec-label">Drivetrain</span><span class="spec-val">${car.drivetrain}</span></div>
       <div><span class="spec-label">Seating</span><span class="spec-val">${car.seating}</span></div>
     </div>
     <div class="modal-actions">
-      <button type="button" class="btn-modal-primary" id="modal-rent-btn">Rent or Ask to Buy</button>
+      <button type="button" class="btn-modal-primary" id="modal-rent-btn">Rent Now</button>
     </div>
   `);
 
   document.getElementById('modal-rent-btn')?.addEventListener('click', () => {
     closeModal();
-    selectInterestOrNavigate(car.name);
+    selectInterestOrNavigate(car.fullName, 'rent');
+  });
+}
+
+function openPurchaseModal(car) {
+  const yearRow = car.year
+    ? `<div><span class="spec-label">Model Year</span><span class="spec-val mono">${car.year}</span></div>`
+    : `<div><span class="spec-label">Category</span><span class="spec-val">${car.group}</span></div>`;
+
+  openModal(`
+    <img src="${car.image}" alt="${car.fullName}" class="modal-img" />
+    <h3 class="modal-title" id="modal-title">${car.fullName}</h3>
+    <p class="modal-sub">${car.availability} &middot; ${car.sellingPrice} &middot; Finish: ${car.color}</p>
+    <p class="modal-text">${car.description}</p>
+    <div class="modal-specs">
+      ${yearRow}
+      <div><span class="spec-label">Powertrain</span><span class="spec-val">${car.powertrain}</span></div>
+      <div><span class="spec-label">Transmission</span><span class="spec-val">${car.transmission}</span></div>
+      <div><span class="spec-label">Fuel Type</span><span class="spec-val">${car.fuelType}</span></div>
+      <div><span class="spec-label">Output</span><span class="spec-val mono">${car.output}</span></div>
+      <div><span class="spec-label">Drivetrain</span><span class="spec-val">${car.drivetrain}</span></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-modal-primary" id="modal-buy-btn">Buy Now / Inquire</button>
+    </div>
+  `);
+
+  document.getElementById('modal-buy-btn')?.addEventListener('click', () => {
+    closeModal();
+    selectInterestOrNavigate(car.fullName, 'buy');
   });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   const page = document.body.getAttribute('data-page') || 'home';
-  const showFullFleet = page === 'cars';
+  const showFullShowroom = page === 'cars';
 
-  renderFilterTabs();
-  renderFleetGrid(showFullFleet);
+  renderSectionFilters('rent-filters', RENTAL_FLEET, rentFilter);
+  renderSectionFilters('buy-filters', PURCHASE_FLEET, buyFilter);
+  renderRentalGrid(showFullShowroom);
+  renderPurchaseGrid(showFullShowroom);
   populateContactDropdown();
   if (page === 'home' || page === 'services') {
     updateActiveServiceCard(activeServiceIndex);
@@ -673,35 +910,59 @@ document.addEventListener('DOMContentLoaded', () => {
     updateActiveServiceCard(Number(btn.getAttribute('data-index') || '1'));
   });
 
-  document.getElementById('fleet-filters')?.addEventListener('click', (event) => {
+  document.getElementById('rent-filters')?.addEventListener('click', (event) => {
     const btn = event.target instanceof Element ? event.target.closest('button') : null;
     if (!btn) return;
-    activeFilter = btn.getAttribute('data-filter') || 'All';
-    renderFilterTabs();
-    renderFleetGrid(true);
+    rentFilter = btn.getAttribute('data-filter') || 'All';
+    renderSectionFilters('rent-filters', RENTAL_FLEET, rentFilter);
+    renderRentalGrid(showFullShowroom);
   });
 
-  document.getElementById('fleet-search')?.addEventListener('input', (event) => {
+  document.getElementById('rent-search')?.addEventListener('input', (event) => {
     if (event.target instanceof HTMLInputElement) {
-      searchQuery = event.target.value;
-      renderFleetGrid(true);
+      rentQuery = event.target.value;
+      renderRentalGrid(showFullShowroom);
     }
   });
 
-  document.getElementById('fleet-grid')?.addEventListener('click', (event) => {
+  document.getElementById('buy-filters')?.addEventListener('click', (event) => {
+    const btn = event.target instanceof Element ? event.target.closest('button') : null;
+    if (!btn) return;
+    buyFilter = btn.getAttribute('data-filter') || 'All';
+    renderSectionFilters('buy-filters', PURCHASE_FLEET, buyFilter);
+    renderPurchaseGrid(showFullShowroom);
+  });
+
+  document.getElementById('buy-search')?.addEventListener('input', (event) => {
+    if (event.target instanceof HTMLInputElement) {
+      buyQuery = event.target.value;
+      renderPurchaseGrid(showFullShowroom);
+    }
+  });
+
+  const handleGridClick = (event) => {
     const target = event.target instanceof Element ? event.target.closest('button') : null;
     if (!target) return;
 
     const action = target.getAttribute('data-action');
-    if (action === 'reserve') {
+    const mode = target.getAttribute('data-mode') || '';
+    if (action === 'book') {
       const carName = target.getAttribute('data-car') || '';
-      selectInterestOrNavigate(carName);
+      selectInterestOrNavigate(carName, mode);
     } else if (action === 'details') {
       const id = target.getAttribute('data-id');
-      const car = VEHICLES.find((v) => v.id === id);
-      if (car) openVehicleModal(car);
+      if (mode === 'rent') {
+        const car = RENTAL_FLEET.find((v) => v.id === id);
+        if (car) openRentalModal(car);
+      } else {
+        const car = PURCHASE_FLEET.find((v) => v.id === id);
+        if (car) openPurchaseModal(car);
+      }
     }
-  });
+  };
+
+  document.getElementById('rent-grid')?.addEventListener('click', handleGridClick);
+  document.getElementById('buy-grid')?.addEventListener('click', handleGridClick);
 
   document.querySelectorAll('.service-read-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
