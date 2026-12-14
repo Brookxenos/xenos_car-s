@@ -133,56 +133,6 @@ body[data-page="home"] .site-header:has(.nav-toggle-checkbox:checked) {
   pointer-events: none;
 }
 
-.header-identity-bar {
-  background: linear-gradient(
-    90deg,
-    rgba(6, 7, 10, 0.94) 0%,
-    rgba(20, 22, 28, 0.92) 50%,
-    rgba(6, 7, 10, 0.94) 100%
-  );
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.header-identity-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 6px 18px;
-  min-height: 30px;
-  padding: 5px 0;
-}
-
-.identity-item {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-.identity-label {
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: #94a3b8;
-}
-
-.identity-value {
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #f8fafc;
-}
-
-.identity-sep {
-  width: 1px;
-  height: 11px;
-  background: rgba(255, 255, 255, 0.22);
-  flex-shrink: 0;
-}
-
 .header-inner {
   display: flex;
   align-items: center;
@@ -403,7 +353,7 @@ body[data-page="home"] .nav-link {
   align-items: center;
   justify-content: flex-start;
   min-height: 100svh;
-  padding-top: 126px;
+  padding-top: 104px;
   padding-bottom: 72px;
 }
 
@@ -1458,6 +1408,53 @@ a.contact-value:hover {
   padding: 46px 0 28px;
 }
 
+.footer-identity-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 24px;
+  padding: 13px 22px;
+  margin-bottom: 32px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.025) 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+}
+
+.identity-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.identity-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.identity-value {
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  color: #ffffff;
+}
+
+.identity-sep {
+  width: 1px;
+  height: 13px;
+  background: rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+
 .footer-grid {
   display: grid;
   grid-template-columns: 1.4fr 1.2fr 1fr;
@@ -1614,27 +1611,8 @@ a.contact-value:hover {
     padding: 0 16px;
   }
 
-  .header-identity-inner {
-    gap: 3px 10px;
-    min-height: 26px;
-    padding: 5px 0;
-  }
-
-  .identity-label {
-    font-size: 0.62rem;
-    letter-spacing: 0.07em;
-  }
-
-  .identity-value {
-    font-size: 0.68rem;
-  }
-
-  .identity-sep {
-    height: 9px;
-  }
-
   .header-inner {
-    height: 54px;
+    height: 58px;
     gap: 10px;
   }
 
@@ -1670,7 +1648,7 @@ a.contact-value:hover {
 
   .hero-overlay {
     align-items: flex-end;
-    padding-top: 102px;
+    padding-top: 78px;
     padding-bottom: 28px;
   }
 
@@ -1872,6 +1850,24 @@ a.contact-value:hover {
 
   .site-footer {
     padding: 32px 0 22px;
+  }
+
+  .footer-identity-bar {
+    padding: 10px 14px;
+    margin-bottom: 24px;
+    gap: 6px 12px;
+  }
+
+  .identity-label {
+    font-size: 0.64rem;
+  }
+
+  .identity-value {
+    font-size: 0.74rem;
+  }
+
+  .identity-sep {
+    height: 10px;
   }
 
   .footer-inline-nav {
