@@ -1,38 +1,38 @@
 const SERVICES = {
   repair: {
-    title: 'Expert Maintenance and Repairs',
-    subtitle: 'Same-Day Diagnostics · 24-Month Parts & Labor',
+    title: 'Car Repairs and Maintenance',
+    subtitle: 'Routine Servicing & Mechanical Repairs',
     description:
-      'Complete mechanical, electrical, and hybrid powertrain servicing performed by certified specialists. Includes OBD-II fault scanning, carbon-ceramic brake work, alignment, and digital inspection logs.',
+      'Keep your car running safely with regular servicing, engine and brake checks, suspension work, and electrical repairs for gas, hybrid, and electric cars.',
     specs: [
-      {label: 'Turnaround', value: 'Same-Day Diagnostics'},
-      {label: 'Coverage', value: '24-Month Warranty'},
-      {label: 'Powertrains', value: 'ICE, Hybrid & EV'},
-      {label: 'Booking', value: 'Drop-Off or Enclosed Pickup'},
+      {label: 'Service', value: 'Maintenance & Repairs'},
+      {label: 'Checks', value: 'Engine, Brakes & Battery'},
+      {label: 'Vehicles', value: 'Gas, Hybrid & Electric'},
+      {label: 'Booking', value: 'Flexible Appointments'},
     ],
   },
   concierge: {
-    title: 'Customer-Centric Approach',
-    subtitle: 'Transparent Pricing · White-Glove Delivery',
+    title: 'Help With Renting and Buying',
+    subtitle: 'Clear Prices & Car Guidance',
     description:
-      'Whether renting for a weekend or inquiring about purchase and lease terms, a dedicated XENOS specialist provides flat-rate clarity, flexible scheduling, and direct X or email support.',
+      'Need help picking the right car? Our team at XENOS\'S CARS helps you compare features, check daily rental or purchase prices, and choose what fits your budget.',
     specs: [
-      {label: 'Response', value: 'Direct X & Email Concierge'},
-      {label: 'Pricing', value: 'Transparent Flat Rates'},
-      {label: 'Delivery', value: 'Residence or Airport Tarmac'},
-      {label: 'Support', value: '24/7 Roadside Assistance'},
+      {label: 'Rentals', value: 'Daily & Flexible Options'},
+      {label: 'Sales', value: 'Clear Car Prices'},
+      {label: 'Comparison', value: 'Side-by-Side Specs'},
+      {label: 'Support', value: 'Phone, Email & X'},
     ],
   },
   parts: {
-    title: 'Quality Parts and Top Products',
-    subtitle: 'OEM Serialized Parts · Factory Warranty Safe',
+    title: 'Quality Car Parts',
+    subtitle: 'Reliable Replacement Parts',
     description:
-      'We install exclusively manufacturer-certified replacement parts, forged alloy wheels, self-healing paint protection film, and ceramic coatings to preserve long-term performance and value.',
+      'We supply reliable replacement parts and everyday car products—including brakes, filters, wheels, and body parts—to keep your vehicle in good condition.',
     specs: [
-      {label: 'Components', value: '100% Genuine OEM'},
-      {label: 'Protection', value: 'PPF & Ceramic Coating'},
-      {label: 'Alignment', value: 'ADAS Sensor Calibration'},
-      {label: 'Guarantee', value: 'Factory Warranty Preserved'},
+      {label: 'Parts', value: 'Engine, Brake & Body Parts'},
+      {label: 'Quality', value: 'Tested & Reliable'},
+      {label: 'Fitment', value: 'Matched to Your Car'},
+      {label: 'Care', value: 'Long-Term Reliability'},
     ],
   },
 };
@@ -456,7 +456,7 @@ const VEHICLES = [
   },
 ];
 
-const FILTER_GROUPS = ['All', 'Supercars & Exotics', 'Sports & Performance', 'SUVs, EVs & Trucks'];
+const FILTER_GROUPS = ['All Cars', 'Sports Cars', 'SUVs and Trucks', 'Electric Cars'];
 const LIGHT_STUDIO_IDS = new Set(['ford-explorer', 'ford-f150-xlt', 'ford-maverick-xlt-hev']);
 
 function extractYearAndTitle(name) {
@@ -471,6 +471,23 @@ function getFuelType(powertrain) {
   if (/ev\b/i.test(powertrain)) return 'Electric';
   if (/hybrid|hy-kers/i.test(powertrain)) return 'Hybrid';
   return 'Gasoline';
+}
+
+function getSimpleCategory(car) {
+  if (car.id === 'toyota-urban-cruiser') return 'Electric SUV';
+  if (car.id === 'ford-maverick-xlt-hev') return 'Hybrid Truck';
+  if (car.id === 'ford-f150-xlt') return 'Pickup Truck';
+  if (car.id === 'volkswagen-polo') return 'Hatchback';
+  if (car.group === 'SUVs, EVs & Trucks') return 'SUV';
+  return 'Sports Car';
+}
+
+function matchesCategoryFilter(car, filter) {
+  if (filter === 'All Cars') return true;
+  if (filter === 'Sports Cars') return car.group !== 'SUVs, EVs & Trucks';
+  if (filter === 'SUVs and Trucks') return car.group === 'SUVs, EVs & Trucks';
+  if (filter === 'Electric Cars') return car.fuelType === 'Electric' || car.fuelType === 'Hybrid';
+  return true;
 }
 
 function getTransmission(drivetrain) {
@@ -489,25 +506,27 @@ function getTransmission(drivetrain) {
 }
 
 function getPurchaseAvailability(buyText) {
-  if (buyText === 'Collector Allocation') return 'By Allocation';
+  if (buyText === 'Collector Allocation') return 'By Request';
   if (buyText.includes('Lease')) return 'Lease Available';
-  if (buyText.includes('APR')) return 'Finance / Buy';
+  if (buyText.includes('APR')) return 'Finance or Buy';
   return 'Available to Buy';
 }
 
 const RENTAL_FLEET = VEHICLES.map((car) => {
   const {year, title} = extractYearAndTitle(car.name);
+  const fuelType = getFuelType(car.powertrain);
   return {
     id: car.id,
     fullName: car.name,
     title,
     year,
     group: car.group,
+    category: getSimpleCategory(car),
     dailyRate: car.rate,
-    availability: 'Available for Rent',
-    duration: 'Daily · Flexible Term',
+    availability: 'Available to Rent',
+    duration: 'Daily · Flexible',
     transmission: getTransmission(car.drivetrain),
-    fuelType: getFuelType(car.powertrain),
+    fuelType,
     powertrain: car.powertrain,
     output: car.output,
     drivetrain: car.drivetrain,
@@ -520,16 +539,18 @@ const RENTAL_FLEET = VEHICLES.map((car) => {
 
 const PURCHASE_FLEET = VEHICLES.map((car) => {
   const {year, title} = extractYearAndTitle(car.name);
+  const fuelType = getFuelType(car.powertrain);
   return {
     id: car.id,
     fullName: car.name,
     title,
     year,
     group: car.group,
+    category: getSimpleCategory(car),
     sellingPrice: car.buy,
     availability: getPurchaseAvailability(car.buy),
     transmission: getTransmission(car.drivetrain),
-    fuelType: getFuelType(car.powertrain),
+    fuelType,
     powertrain: car.powertrain,
     output: car.output,
     drivetrain: car.drivetrain,
@@ -541,9 +562,9 @@ const PURCHASE_FLEET = VEHICLES.map((car) => {
 });
 
 let activeServiceIndex = 1;
-let rentFilter = 'All';
+let rentFilter = 'All Cars';
 let rentQuery = '';
-let buyFilter = 'All';
+let buyFilter = 'All Cars';
 let buyQuery = '';
 
 function updateActiveServiceCard(index) {
@@ -561,9 +582,8 @@ function renderSectionFilters(containerId, list, currentFilter) {
   if (!container) return;
 
   container.innerHTML = FILTER_GROUPS.map((group) => {
-    const count =
-      group === 'All' ? list.length : list.filter((v) => v.group === group).length;
-    const label = group === 'All' ? `All (${count})` : `${group} (${count})`;
+    const count = list.filter((v) => matchesCategoryFilter(v, group)).length;
+    const label = `${group} (${count})`;
     return `<button type="button" class="filter-tab ${currentFilter === group ? 'is-active' : ''}" data-filter="${group}">${label}</button>`;
   }).join('');
 }
@@ -571,11 +591,11 @@ function renderSectionFilters(containerId, list, currentFilter) {
 function filterList(list, filter, query, showAll) {
   const q = query.trim().toLowerCase();
   const filtered = list.filter((v) => {
-    if (filter !== 'All' && v.group !== filter) return false;
+    if (!matchesCategoryFilter(v, filter)) return false;
     if (!q) return true;
     return (
       v.fullName.toLowerCase().includes(q) ||
-      v.group.toLowerCase().includes(q) ||
+      v.category.toLowerCase().includes(q) ||
       v.powertrain.toLowerCase().includes(q) ||
       v.fuelType.toLowerCase().includes(q) ||
       v.transmission.toLowerCase().includes(q) ||
@@ -591,14 +611,14 @@ function renderRentalGrid(showAll) {
 
   const list = filterList(RENTAL_FLEET, rentFilter, rentQuery, showAll);
   if (list.length === 0) {
-    grid.innerHTML = `<div class="fleet-empty">No rental vehicles match "${rentQuery}".</div>`;
+    grid.innerHTML = `<div class="fleet-empty">No rental cars match "${rentQuery}".</div>`;
     return;
   }
 
   grid.innerHTML = list
     .map((car) => {
       const mediaClass = LIGHT_STUDIO_IDS.has(car.id) ? 'fleet-media is-light-studio' : 'fleet-media';
-      const metaLine = car.year ? `${car.group} · ${car.year}` : car.group;
+      const metaLine = car.year ? `${car.category} · ${car.year}` : car.category;
       return `
       <article class="fleet-card">
         <div class="${mediaClass}">
@@ -619,11 +639,11 @@ function renderRentalGrid(showAll) {
               <dd>${car.fuelType}</dd>
             </div>
             <div class="fleet-spec-item">
-              <dt>Output</dt>
+              <dt>Power</dt>
               <dd class="mono">${car.output}</dd>
             </div>
             <div class="fleet-spec-item">
-              <dt>Duration</dt>
+              <dt>Rental Term</dt>
               <dd>${car.duration}</dd>
             </div>
           </dl>
@@ -634,10 +654,10 @@ function renderRentalGrid(showAll) {
             </div>
             <div class="fleet-card-actions">
               <button type="button" class="btn-card-primary" data-mode="rent" data-action="book" data-car="${car.fullName}">
-                Rent Now
+                RENT NOW
               </button>
               <button type="button" class="btn-card-secondary" data-mode="rent" data-action="details" data-id="${car.id}">
-                Specs
+                VIEW DETAILS
               </button>
             </div>
           </div>
@@ -654,14 +674,14 @@ function renderPurchaseGrid(showAll) {
 
   const list = filterList(PURCHASE_FLEET, buyFilter, buyQuery, showAll);
   if (list.length === 0) {
-    grid.innerHTML = `<div class="fleet-empty">No vehicles for purchase match "${buyQuery}".</div>`;
+    grid.innerHTML = `<div class="fleet-empty">No cars for sale match "${buyQuery}".</div>`;
     return;
   }
 
   grid.innerHTML = list
     .map((car) => {
       const mediaClass = LIGHT_STUDIO_IDS.has(car.id) ? 'fleet-media is-light-studio' : 'fleet-media';
-      const metaLine = car.year ? `${car.group} · ${car.year}` : car.group;
+      const metaLine = car.year ? `${car.category} · ${car.year}` : car.category;
       return `
       <article class="fleet-card">
         <div class="${mediaClass}">
@@ -674,7 +694,7 @@ function renderPurchaseGrid(showAll) {
           <p class="fleet-desc">${car.description}</p>
           <dl class="fleet-spec-grid">
             <div class="fleet-spec-item">
-              <dt>Powertrain</dt>
+              <dt>Engine</dt>
               <dd>${car.powertrain}</dd>
             </div>
             <div class="fleet-spec-item">
@@ -686,21 +706,21 @@ function renderPurchaseGrid(showAll) {
               <dd>${car.fuelType}</dd>
             </div>
             <div class="fleet-spec-item">
-              <dt>Output</dt>
+              <dt>Power</dt>
               <dd class="mono">${car.output}</dd>
             </div>
           </dl>
           <div class="fleet-card-footer">
             <div class="fleet-price-block">
-              <span class="fleet-price-label">Purchase / Terms</span>
+              <span class="fleet-price-label">Price</span>
               <span class="fleet-price mono">${car.sellingPrice}</span>
             </div>
             <div class="fleet-card-actions">
               <button type="button" class="btn-card-primary" data-mode="buy" data-action="book" data-car="${car.fullName}">
-                Buy Now
+                BUY NOW
               </button>
               <button type="button" class="btn-card-secondary" data-mode="buy" data-action="details" data-id="${car.id}">
-                View Details
+                VIEW DETAILS
               </button>
             </div>
           </div>
@@ -728,9 +748,9 @@ function populateContactDropdown() {
   ).join('');
 
   select.innerHTML = [
-    `<optgroup label="Rent a Car — Flexible Drive">${rentOpts}</optgroup>`,
-    `<optgroup label="Buy a Car — Sales & Leasing">${buyOpts}</optgroup>`,
-    `<optgroup label="Car Repair & Maintenance">${serviceOpts}</optgroup>`,
+    `<optgroup label="Rent a Car">${rentOpts}</optgroup>`,
+    `<optgroup label="Buy a Car">${buyOpts}</optgroup>`,
+    `<optgroup label="Car Services">${serviceOpts}</optgroup>`,
   ].join('');
 
   const params = new URLSearchParams(window.location.search);
@@ -798,8 +818,8 @@ function closeModal() {
 
 function openRentalModal(car) {
   const yearRow = car.year
-    ? `<div><span class="spec-label">Model Year</span><span class="spec-val mono">${car.year}</span></div>`
-    : `<div><span class="spec-label">Category</span><span class="spec-val">${car.group}</span></div>`;
+    ? `<div><span class="spec-label">Year</span><span class="spec-val mono">${car.year}</span></div>`
+    : `<div><span class="spec-label">Category</span><span class="spec-val">${car.category}</span></div>`;
 
   openModal(`
     <img src="${car.image}" alt="${car.fullName}" class="modal-img" />
@@ -808,14 +828,14 @@ function openRentalModal(car) {
     <p class="modal-text">${car.description}</p>
     <div class="modal-specs">
       ${yearRow}
-      <div><span class="spec-label">Powertrain</span><span class="spec-val">${car.powertrain}</span></div>
+      <div><span class="spec-label">Engine</span><span class="spec-val">${car.powertrain}</span></div>
       <div><span class="spec-label">Transmission</span><span class="spec-val">${car.transmission}</span></div>
       <div><span class="spec-label">Fuel Type</span><span class="spec-val">${car.fuelType}</span></div>
-      <div><span class="spec-label">Output</span><span class="spec-val mono">${car.output}</span></div>
-      <div><span class="spec-label">Seating</span><span class="spec-val">${car.seating}</span></div>
+      <div><span class="spec-label">Power</span><span class="spec-val mono">${car.output}</span></div>
+      <div><span class="spec-label">Seats</span><span class="spec-val">${car.seating}</span></div>
     </div>
     <div class="modal-actions">
-      <button type="button" class="btn-modal-primary" id="modal-rent-btn">Rent Now</button>
+      <button type="button" class="btn-modal-primary" id="modal-rent-btn">RENT NOW</button>
     </div>
   `);
 
@@ -827,24 +847,24 @@ function openRentalModal(car) {
 
 function openPurchaseModal(car) {
   const yearRow = car.year
-    ? `<div><span class="spec-label">Model Year</span><span class="spec-val mono">${car.year}</span></div>`
-    : `<div><span class="spec-label">Category</span><span class="spec-val">${car.group}</span></div>`;
+    ? `<div><span class="spec-label">Year</span><span class="spec-val mono">${car.year}</span></div>`
+    : `<div><span class="spec-label">Category</span><span class="spec-val">${car.category}</span></div>`;
 
   openModal(`
     <img src="${car.image}" alt="${car.fullName}" class="modal-img" />
     <h3 class="modal-title" id="modal-title">${car.fullName}</h3>
-    <p class="modal-sub">${car.availability} &middot; ${car.sellingPrice} &middot; Finish: ${car.color}</p>
+    <p class="modal-sub">${car.availability} &middot; ${car.sellingPrice} &middot; Color: ${car.color}</p>
     <p class="modal-text">${car.description}</p>
     <div class="modal-specs">
       ${yearRow}
-      <div><span class="spec-label">Powertrain</span><span class="spec-val">${car.powertrain}</span></div>
+      <div><span class="spec-label">Engine</span><span class="spec-val">${car.powertrain}</span></div>
       <div><span class="spec-label">Transmission</span><span class="spec-val">${car.transmission}</span></div>
       <div><span class="spec-label">Fuel Type</span><span class="spec-val">${car.fuelType}</span></div>
-      <div><span class="spec-label">Output</span><span class="spec-val mono">${car.output}</span></div>
+      <div><span class="spec-label">Power</span><span class="spec-val mono">${car.output}</span></div>
       <div><span class="spec-label">Drivetrain</span><span class="spec-val">${car.drivetrain}</span></div>
     </div>
     <div class="modal-actions">
-      <button type="button" class="btn-modal-primary" id="modal-buy-btn">Buy Now / Inquire</button>
+      <button type="button" class="btn-modal-primary" id="modal-buy-btn">BUY NOW</button>
     </div>
   `);
 
@@ -894,7 +914,7 @@ document.addEventListener('DOMContentLoaded', () => {
       link.addEventListener('click', closeMobileMenu);
     });
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 680 && !mobileNav.hidden) closeMobileMenu();
+      if (window.innerWidth > 860 && !mobileNav.hidden) closeMobileMenu();
     });
   }
 
@@ -913,7 +933,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('rent-filters')?.addEventListener('click', (event) => {
     const btn = event.target instanceof Element ? event.target.closest('button') : null;
     if (!btn) return;
-    rentFilter = btn.getAttribute('data-filter') || 'All';
+    rentFilter = btn.getAttribute('data-filter') || 'All Cars';
     renderSectionFilters('rent-filters', RENTAL_FLEET, rentFilter);
     renderRentalGrid(showFullShowroom);
   });
@@ -928,7 +948,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('buy-filters')?.addEventListener('click', (event) => {
     const btn = event.target instanceof Element ? event.target.closest('button') : null;
     if (!btn) return;
-    buyFilter = btn.getAttribute('data-filter') || 'All';
+    buyFilter = btn.getAttribute('data-filter') || 'All Cars';
     renderSectionFilters('buy-filters', PURCHASE_FLEET, buyFilter);
     renderPurchaseGrid(showFullShowroom);
   });
@@ -983,7 +1003,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .join('')}
         </div>
         <div class="modal-actions">
-          <button type="button" class="btn-modal-primary" id="modal-book-btn">Book This Service</button>
+          <button type="button" class="btn-modal-primary" id="modal-book-btn">BOOK THIS SERVICE</button>
         </div>
       `);
 
@@ -1029,7 +1049,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const ref = `XNS-${Math.floor(1000 + Math.random() * 9000)}`;
-    feedback.textContent = `Request ${ref} received for ${service}. We will reply to ${email}.`;
+    feedback.textContent = `Thank you! Message ${ref} received for ${service}. We will reply to ${email}.`;
     feedback.classList.add('is-success');
     form.reset();
   });
