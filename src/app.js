@@ -39,10 +39,24 @@ const SERVICES = {
 
 const VEHICLES = [
   {
+    id: 'porsche-911-gt2-rs',
+    name: 'Porsche 911 GT2 RS',
+    group: 'Supercars & Exotics',
+    rate: 1290,
+    buy: 'Collector Spec · $389,000',
+    color: 'Chalk Carbon',
+    tag: 'Track Hyper-Coupe',
+    powertrain: '3.8L Twin-Turbo Flat-6',
+    output: '700 hp',
+    drivetrain: 'RWD 7-Speed PDK',
+    seating: '2 Seats',
+    image: '/images/catalog/porsche-911-gt2-rs.jpg',
+    description:
+      'Chalk exterior with exposed carbon-fiber Weissach hood stripe, center-lock forged wheels, PCCB calipers, and rear wing.',
+  },
+  {
     id: 'ferrari-laferrari',
     name: 'Ferrari LaFerrari',
-    shortMark: 'LAFERRARI',
-    heroHeadline: 'The Future of Hybrid Hypercars',
     group: 'Supercars & Exotics',
     rate: 1850,
     buy: 'Collector Allocation',
@@ -57,46 +71,56 @@ const VEHICLES = [
       'Rosso Corsa hypercar with Nero Daytona roof, carbon-fiber front splitter, and yellow brake calipers.',
   },
   {
-    id: 'porsche-718-cayman-gt4',
-    name: 'Porsche 718 Cayman GT4',
-    shortMark: 'CAYMAN GT4',
-    heroHeadline: 'Naturally Aspirated Track Precision',
-    group: 'Sports & Performance',
-    rate: 480,
-    buy: 'MSRP $106,500',
-    color: 'Guards Red',
+    id: 'mercedes-amg-gtr',
+    name: 'Mercedes-AMG GT R',
+    group: 'Supercars & Exotics',
+    rate: 740,
+    buy: 'MSRP $164,900',
+    color: 'Selenite Grey',
     tag: 'Track GT',
-    powertrain: '4.0L Flat-6',
-    output: '414 hp',
-    drivetrain: 'RWD 6-Speed / PDK',
+    powertrain: '4.0L Biturbo V8',
+    output: '577 hp',
+    drivetrain: 'RWD 7-Speed DCT',
     seating: '2 Seats',
-    image: '/images/catalog/porsche-718-cayman-gt4.jpg',
+    image: '/images/catalog/mercedes-amg-gtr.jpg',
     description:
-      'Guards Red studio-spec coupe with Satin Platinum forged wheels, red calipers, and fixed rear wing.',
+      'Designo Selenite Grey Magno finish with bespoke yellow Panamericana grille slats, aero splitters, calipers, and fixed rear wing.',
   },
   {
-    id: 'nissan-gtr-r35-red',
-    name: 'Nissan GT-R Aero Spec (R35)',
-    shortMark: 'GT-R AERO',
-    heroHeadline: 'Twin-Turbo All-Wheel Dominance',
-    group: 'Sports & Performance',
-    rate: 489,
-    buy: 'Custom Spec · $126,900',
-    color: 'Vibrant Crimson',
-    tag: '600 hp',
-    powertrain: '3.8L Twin-Turbo V6',
-    output: '600 hp',
-    drivetrain: 'ATTESA E-TS AWD',
-    seating: '4 Seats',
-    image: '/images/catalog/nissan-gtr-r35-red.jpg',
+    id: 'bmw-x3-30-xdrive',
+    name: '2026 BMW X3 30 xDrive',
+    group: 'SUVs, EVs & Trucks',
+    rate: 229,
+    buy: 'Lease $549/mo · 39 mos',
+    color: 'Arctic Blue',
+    tag: 'Luxury SUV',
+    powertrain: '2.0L TwinPower Turbo',
+    output: '255 hp',
+    drivetrain: 'xDrive AWD',
+    seating: '5 Seats',
+    image: '/images/catalog/bmw-x3-30-xdrive.jpg',
     description:
-      'Vibrant red R35 featuring a triple-vented heat-extraction hood and full carbon-fiber front splitter.',
+      'Arctic Race Blue Metallic luxury SUV with illuminated diagonal kidney grille and standard xDrive AWD.',
+  },
+  {
+    id: 'toyota-urban-cruiser',
+    name: '2026 Toyota Urban Cruiser',
+    group: 'SUVs, EVs & Trucks',
+    rate: 189,
+    buy: 'OTR Price B$70,577',
+    color: 'Pearl White',
+    tag: '128 kW EV',
+    powertrain: '128 kW Lithium-Ion EV',
+    output: '174 hp',
+    drivetrain: 'Electric Drive',
+    seating: '5 Seats',
+    image: '/images/catalog/toyota-urban-cruiser.jpg',
+    description:
+      'Platinum Pearl White electric SUV with 128 kW battery, 7 SRS airbags, and Toyota Safety Sense.',
   },
   {
     id: 'lamborghini-aventador-s',
     name: 'Lamborghini Aventador S',
-    shortMark: 'AVENTADOR S',
-    heroHeadline: '730 Horsepower V12 Presence',
     group: 'Supercars & Exotics',
     rate: 1390,
     buy: 'MSRP $421,321',
@@ -109,24 +133,6 @@ const VEHICLES = [
     image: '/images/catalog/lamborghini-aventador-s.jpg',
     description:
       'Arancio Argos pearl orange V12 flagship with hexagonal front aero intakes and gloss black mirror caps.',
-  },
-  {
-    id: 'porsche-911-gt2-rs',
-    name: 'Porsche 911 GT2 RS',
-    shortMark: '911 GT2 RS',
-    heroHeadline: 'Weissach Carbon Track Engineering',
-    group: 'Supercars & Exotics',
-    rate: 1290,
-    buy: 'Collector Spec · $389,000',
-    color: 'Chalk Carbon',
-    tag: 'Track Hyper-Coupe',
-    powertrain: '3.8L Twin-Turbo Flat-6',
-    output: '700 hp',
-    drivetrain: 'RWD 7-Speed PDK',
-    seating: '2 Seats',
-    image: '/images/catalog/porsche-911-gt2-rs.jpg',
-    description:
-      'Chalk exterior with exposed carbon-fiber Weissach hood stripe, center-lock forged wheels, PCCB calipers, and rear wing.',
   },
   {
     id: 'mclaren-720s',
@@ -161,22 +167,6 @@ const VEHICLES = [
       'Satin Black mid-engine Z06 with carbon front dive planes, Z07 rear wing, and crimson bucket seats.',
   },
   {
-    id: 'mercedes-amg-gtr',
-    name: 'Mercedes-AMG GT R',
-    group: 'Supercars & Exotics',
-    rate: 740,
-    buy: 'MSRP $164,900',
-    color: 'Selenite Grey',
-    tag: 'Track GT',
-    powertrain: '4.0L Biturbo V8',
-    output: '577 hp',
-    drivetrain: 'RWD 7-Speed DCT',
-    seating: '2 Seats',
-    image: '/images/catalog/mercedes-amg-gtr.jpg',
-    description:
-      'Designo Selenite Grey Magno finish with bespoke yellow Panamericana grille slats, aero splitters, calipers, and fixed rear wing.',
-  },
-  {
     id: 'mercedes-amg-gt-yellow',
     name: 'Mercedes-AMG GT',
     group: 'Supercars & Exotics',
@@ -191,6 +181,22 @@ const VEHICLES = [
     image: '/images/catalog/mercedes-amg-gt-yellow.jpg',
     description:
       'AMG Solarbeam Yellow Metallic coupe with contrasting black panoramic roof and long sculpted hood.',
+  },
+  {
+    id: 'porsche-718-cayman-gt4',
+    name: 'Porsche 718 Cayman GT4',
+    group: 'Sports & Performance',
+    rate: 480,
+    buy: 'MSRP $106,500',
+    color: 'Guards Red',
+    tag: 'Track GT',
+    powertrain: '4.0L Flat-6',
+    output: '414 hp',
+    drivetrain: 'RWD 6-Speed / PDK',
+    seating: '2 Seats',
+    image: '/images/catalog/porsche-718-cayman-gt4.jpg',
+    description:
+      'Guards Red studio-spec coupe with Satin Platinum forged wheels, red calipers, and fixed rear wing.',
   },
   {
     id: 'porsche-718-cayman',
@@ -223,6 +229,22 @@ const VEHICLES = [
     image: '/images/catalog/nissan-gtr-r35-white.jpg',
     description:
       'Pearl White R35 with gloss black front fascia, dual NACA hood ducts, and iconic red-accented GT-R badge.',
+  },
+  {
+    id: 'nissan-gtr-r35-red',
+    name: 'Nissan GT-R Aero Spec (R35)',
+    group: 'Sports & Performance',
+    rate: 489,
+    buy: 'Custom Spec · $126,900',
+    color: 'Vibrant Crimson',
+    tag: '600 hp',
+    powertrain: '3.8L Twin-Turbo V6',
+    output: '600 hp',
+    drivetrain: 'ATTESA E-TS AWD',
+    seating: '4 Seats',
+    image: '/images/catalog/nissan-gtr-r35-red.jpg',
+    description:
+      'Vibrant red R35 featuring a triple-vented heat-extraction hood and full carbon-fiber front splitter.',
   },
   {
     id: 'bmw-m4-f82',
@@ -353,38 +375,6 @@ const VEHICLES = [
       'Crystal Black Silica lightweight rear-drive coupe with front chin spoiler and matte black multi-spoke wheels.',
   },
   {
-    id: 'bmw-x3-30-xdrive',
-    name: '2026 BMW X3 30 xDrive',
-    group: 'SUVs, EVs & Trucks',
-    rate: 229,
-    buy: 'Lease $549/mo · 39 mos',
-    color: 'Arctic Blue',
-    tag: 'Luxury SUV',
-    powertrain: '2.0L TwinPower Turbo',
-    output: '255 hp',
-    drivetrain: 'xDrive AWD',
-    seating: '5 Seats',
-    image: '/images/catalog/bmw-x3-30-xdrive.jpg',
-    description:
-      'Arctic Race Blue Metallic luxury SUV with illuminated diagonal kidney grille and standard xDrive AWD.',
-  },
-  {
-    id: 'toyota-urban-cruiser',
-    name: '2026 Toyota Urban Cruiser',
-    group: 'SUVs, EVs & Trucks',
-    rate: 189,
-    buy: 'OTR Price B$70,577',
-    color: 'Pearl White',
-    tag: '128 kW EV',
-    powertrain: '128 kW Lithium-Ion EV',
-    output: '174 hp',
-    drivetrain: 'Electric Drive',
-    seating: '5 Seats',
-    image: '/images/catalog/toyota-urban-cruiser.jpg',
-    description:
-      'Platinum Pearl White electric SUV with 128 kW battery, 7 SRS airbags, and Toyota Safety Sense.',
-  },
-  {
     id: 'ford-explorer',
     name: '2026 Ford Explorer',
     group: 'SUVs, EVs & Trucks',
@@ -466,39 +456,21 @@ const VEHICLES = [
   },
 ];
 
-const HERO_SLIDES = VEHICLES.slice(0, 5);
 const FILTER_GROUPS = ['All', 'Supercars & Exotics', 'Sports & Performance', 'SUVs, EVs & Trucks'];
 const LIGHT_STUDIO_IDS = new Set(['ford-explorer', 'ford-f150-xlt', 'ford-maverick-xlt-hev']);
 
-let heroIndex = 0;
+let activeServiceIndex = 1;
 let activeFilter = 'All';
 let searchQuery = '';
-let showAllVehicles = false;
 
-function renderHeroSlide() {
-  const car = HERO_SLIDES[heroIndex];
-  const markEl = document.getElementById('hero-car-mark');
-  const metaEl = document.getElementById('hero-car-meta');
-  const headlineEl = document.getElementById('hero-headline');
-  const imgEl = document.getElementById('hero-main-img');
-  const leftRail = document.getElementById('hero-rail-left');
-  const rightRail = document.getElementById('hero-rail-right');
-
-  if (markEl) markEl.textContent = car.shortMark || car.name.toUpperCase();
-  if (metaEl) metaEl.textContent = `$${car.rate}/day · ${car.output} · ${car.color}`;
-  if (headlineEl) headlineEl.textContent = car.heroHeadline || 'The Future of Curated Performance';
-  if (imgEl instanceof HTMLImageElement) {
-    imgEl.src = car.image;
-    imgEl.alt = `${car.name} — ${car.color}`;
-  }
-
-  const dotsMarkup = HERO_SLIDES.map(
-    (slide, i) =>
-      `<button type="button" class="rail-dot ${i === heroIndex ? 'is-active' : ''}" data-slide="${i}" aria-label="Show ${slide.name}"></button>`
-  ).join('');
-
-  if (leftRail) leftRail.innerHTML = dotsMarkup;
-  if (rightRail) rightRail.innerHTML = dotsMarkup;
+function updateActiveServiceCard(index) {
+  activeServiceIndex = (index + 3) % 3;
+  document.querySelectorAll('.service-card').forEach((card, i) => {
+    card.classList.toggle('is-active', i === activeServiceIndex);
+  });
+  document.querySelectorAll('.service-dash').forEach((dash, i) => {
+    dash.classList.toggle('is-active', i === activeServiceIndex);
+  });
 }
 
 function renderFilterTabs() {
@@ -513,10 +485,9 @@ function renderFilterTabs() {
   }).join('');
 }
 
-function renderFleetGrid() {
+function renderFleetGrid(showAllByDefault) {
   const grid = document.getElementById('fleet-grid');
-  const toggleBtn = document.getElementById('toggle-all-cars');
-  if (!grid || !toggleBtn) return;
+  if (!grid) return;
 
   const q = searchQuery.trim().toLowerCase();
   const filtered = VEHICLES.filter((v) => {
@@ -530,16 +501,17 @@ function renderFleetGrid() {
     );
   });
 
-  const isExpanded = showAllVehicles || activeFilter !== 'All' || q.length > 0;
-  const list = isExpanded ? filtered : filtered.slice(0, 6);
+  const list = showAllByDefault ? filtered : filtered.slice(0, 3);
 
   if (list.length === 0) {
-    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;background:#16181e;border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#a1a7b3;">No vehicles match "${searchQuery}".</div>`;
-  } else {
-    grid.innerHTML = list
-      .map((car) => {
-        const mediaClass = LIGHT_STUDIO_IDS.has(car.id) ? 'fleet-media is-light-studio' : 'fleet-media';
-        return `
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;background:#0c0d10;border:1px solid rgba(255,255,255,0.1);border-radius:12px;color:#a1a7b3;">No vehicles match "${searchQuery}".</div>`;
+    return;
+  }
+
+  grid.innerHTML = list
+    .map((car) => {
+      const mediaClass = LIGHT_STUDIO_IDS.has(car.id) ? 'fleet-media is-light-studio' : 'fleet-media';
+      return `
       <article class="fleet-card">
         <div class="${mediaClass}">
           <img src="${car.image}" alt="${car.name} — ${car.color}" loading="lazy" referrerpolicy="no-referrer" />
@@ -559,34 +531,19 @@ function renderFleetGrid() {
             <span class="fleet-color-label">Color: ${car.color}</span>
           </div>
           <div class="fleet-buy-note">${car.buy}</div>
-          <div class="fleet-card-actions">
-            <button type="button" class="btn-card-details" data-action="details" data-id="${car.id}">
-              See More Details
-            </button>
-            <button type="button" class="btn-card-rent" data-action="reserve" data-car="${car.name}">
-              Rent / Buy
-            </button>
-          </div>
+          <button type="button" class="btn-card-details" data-action="details" data-id="${car.id}">
+            See More Details
+          </button>
         </div>
       </article>
     `;
-      })
-      .join('');
-  }
-
-  if (activeFilter === 'All' && !q) {
-    toggleBtn.hidden = false;
-    toggleBtn.textContent = showAllVehicles
-      ? 'Show Top 6 Featured Cars'
-      : `View All ${VEHICLES.length} Cars`;
-  } else {
-    toggleBtn.hidden = true;
-  }
+    })
+    .join('');
 }
 
 function populateContactDropdown() {
   const select = document.getElementById('service-select');
-  if (!select) return;
+  if (!(select instanceof HTMLSelectElement)) return;
 
   const serviceOpts = Object.values(SERVICES)
     .map((s) => `<option value="Service: ${s.title}">Service: ${s.title}</option>`)
@@ -597,9 +554,20 @@ function populateContactDropdown() {
   ).join('');
 
   select.innerHTML = `<optgroup label="Luxury Vehicles (Rent or Ask to Buy)">${vehicleOpts}</optgroup><optgroup label="Car Repair & Maintenance">${serviceOpts}</optgroup>`;
+
+  const params = new URLSearchParams(window.location.search);
+  const preselect = params.get('select');
+  if (preselect) {
+    for (const opt of Array.from(select.options)) {
+      if (opt.value.toLowerCase().includes(preselect.toLowerCase())) {
+        select.value = opt.value;
+        break;
+      }
+    }
+  }
 }
 
-function selectInterestAndScroll(value) {
+function selectInterestOrNavigate(value) {
   const select = document.getElementById('service-select');
   if (select instanceof HTMLSelectElement) {
     for (const opt of Array.from(select.options)) {
@@ -608,10 +576,10 @@ function selectInterestAndScroll(value) {
         break;
       }
     }
-  }
-  const contact = document.getElementById('contact');
-  if (contact) {
-    contact.scrollIntoView({behavior: 'smooth', block: 'start'});
+    const contact = document.getElementById('contact');
+    contact?.scrollIntoView({behavior: 'smooth', block: 'start'});
+  } else {
+    window.location.href = `/contact.html?select=${encodeURIComponent(value)}`;
   }
 }
 
@@ -647,15 +615,29 @@ function openVehicleModal(car) {
 
   document.getElementById('modal-rent-btn')?.addEventListener('click', () => {
     closeModal();
-    selectInterestAndScroll(car.name);
+    selectInterestOrNavigate(car.name);
   });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  renderHeroSlide();
+  const page = document.body.getAttribute('data-page') || 'home';
+  const showFullFleet = page === 'cars';
+
   renderFilterTabs();
-  renderFleetGrid();
+  renderFleetGrid(showFullFleet);
   populateContactDropdown();
+  if (page === 'home' || page === 'services') {
+    updateActiveServiceCard(activeServiceIndex);
+  }
+
+  const header = document.querySelector('.site-header');
+  if (header && page === 'home') {
+    const syncHeaderState = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 24);
+    };
+    syncHeaderState();
+    window.addEventListener('scroll', syncHeaderState, {passive: true});
+  }
 
   const mobileBtn = document.getElementById('mobile-menu-btn');
   const mobileNav = document.getElementById('mobile-nav');
@@ -673,50 +655,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  document.getElementById('header-search-btn')?.addEventListener('click', () => {
-    const fleet = document.getElementById('fleet');
-    const search = document.getElementById('fleet-search');
-    fleet?.scrollIntoView({behavior: 'smooth', block: 'start'});
-    if (search instanceof HTMLInputElement) {
-      setTimeout(() => search.focus(), 250);
-    }
+  document.getElementById('service-prev')?.addEventListener('click', () => {
+    updateActiveServiceCard(activeServiceIndex - 1);
   });
-
-  const handleRailClick = (event) => {
+  document.getElementById('service-next')?.addEventListener('click', () => {
+    updateActiveServiceCard(activeServiceIndex + 1);
+  });
+  document.getElementById('service-indicators')?.addEventListener('click', (event) => {
     const btn = event.target instanceof Element ? event.target.closest('button') : null;
     if (!btn) return;
-    heroIndex = Number(btn.getAttribute('data-slide') || '0');
-    renderHeroSlide();
-  };
-  document.getElementById('hero-rail-left')?.addEventListener('click', handleRailClick);
-  document.getElementById('hero-rail-right')?.addEventListener('click', handleRailClick);
-
-  document.getElementById('hero-main-trigger')?.addEventListener('click', () => {
-    openVehicleModal(HERO_SLIDES[heroIndex]);
-  });
-  document.getElementById('hero-inspect-btn')?.addEventListener('click', () => {
-    openVehicleModal(HERO_SLIDES[heroIndex]);
-  });
-
-  document.getElementById('arc-segments')?.addEventListener('click', (event) => {
-    const seg = event.target instanceof Element ? event.target.closest('button') : null;
-    if (!seg) return;
-
-    document.querySelectorAll('.arc-segment').forEach((el) => el.classList.remove('is-active'));
-    seg.classList.add('is-active');
-
-    const action = seg.getAttribute('data-action');
-    if (action === 'fleet') {
-      document.getElementById('fleet')?.scrollIntoView({behavior: 'smooth'});
-    } else if (action === 'rent') {
-      selectInterestAndScroll(HERO_SLIDES[heroIndex].name);
-    } else if (action === 'buy') {
-      document.getElementById('fleet')?.scrollIntoView({behavior: 'smooth'});
-    } else if (action === 'repair') {
-      document.getElementById('services')?.scrollIntoView({behavior: 'smooth'});
-    } else if (action === 'contact') {
-      document.getElementById('contact')?.scrollIntoView({behavior: 'smooth'});
-    }
+    updateActiveServiceCard(Number(btn.getAttribute('data-index') || '1'));
   });
 
   document.getElementById('fleet-filters')?.addEventListener('click', (event) => {
@@ -724,19 +672,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!btn) return;
     activeFilter = btn.getAttribute('data-filter') || 'All';
     renderFilterTabs();
-    renderFleetGrid();
+    renderFleetGrid(true);
   });
 
   document.getElementById('fleet-search')?.addEventListener('input', (event) => {
     if (event.target instanceof HTMLInputElement) {
       searchQuery = event.target.value;
-      renderFleetGrid();
+      renderFleetGrid(true);
     }
-  });
-
-  document.getElementById('toggle-all-cars')?.addEventListener('click', () => {
-    showAllVehicles = !showAllVehicles;
-    renderFleetGrid();
   });
 
   document.getElementById('fleet-grid')?.addEventListener('click', (event) => {
@@ -746,7 +689,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const action = target.getAttribute('data-action');
     if (action === 'reserve') {
       const carName = target.getAttribute('data-car') || '';
-      selectInterestAndScroll(carName);
+      selectInterestOrNavigate(carName);
     } else if (action === 'details') {
       const id = target.getAttribute('data-id');
       const car = VEHICLES.find((v) => v.id === id);
@@ -779,15 +722,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       document.getElementById('modal-book-btn')?.addEventListener('click', () => {
         closeModal();
-        selectInterestAndScroll(item.title);
+        selectInterestOrNavigate(item.title);
       });
-    });
-  });
-
-  document.querySelectorAll('.service-book-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const title = btn.getAttribute('data-book') || '';
-      selectInterestAndScroll(title);
     });
   });
 

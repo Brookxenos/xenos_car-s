@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XENOS — Car Repair &amp; Maintenance Services</title>
+    <meta
+      name="description"
+      content="Book certified car repair, diagnostics, scheduled maintenance, OEM parts installation, and concierge delivery with XENOS."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body data-page="services">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/index.html" class="brand-lockup" aria-label="XENOS Home">
+          <svg
+            class="x-emblem"
+            width="30"
+            height="30"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M32 3L57 17.5V46.5L32 61L7 46.5V17.5L32 3Z"
+              stroke="rgba(255,255,255,0.25)"
+              stroke-width="1.3"
+              fill="rgba(255,255,255,0.04)"
+            />
+            <path d="M14 14H23.5L35 29.8L29.5 34.2L14 14Z" fill="#FFFFFF" />
+            <path d="M29 33.8L34.5 29.5L50 50H40.5L29 33.8Z" fill="#FFFFFF" />
+            <path d="M50 14H40.8L33.2 24.4L37.8 29L50 14Z" fill="#94A3B8" />
+            <path d="M26.2 35L30.8 39.6L23.2 50H14L26.2 35Z" fill="#94A3B8" />
+            <circle cx="32" cy="32" r="2.2" fill="#FFFFFF" />
+          </svg>
+          <span class="brand-name">XENOS</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="/index.html" class="nav-link">Home</a>
+          <a href="/cars.html" class="nav-link">Luxury Cars</a>
+          <a href="/services.html" class="nav-link is-active">Our Service</a>
+          <a href="/about.html" class="nav-link">About</a>
+          <a href="/contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="/contact.html" class="btn-header-cta">Book Repair</a>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Toggle Menu"
+            aria-expanded="false"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Mobile Navigation">
+        <a href="/index.html" class="mobile-nav-link">Home</a>
+        <a href="/cars.html" class="mobile-nav-link">Luxury Cars</a>
+        <a href="/services.html" class="mobile-nav-link">Our Service</a>
+        <a href="/about.html" class="mobile-nav-link">About</a>
+        <a href="/contact.html" class="mobile-nav-link">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <h1 class="page-banner-title">Our Service &amp; Maintenance Bay</h1>
+          <p class="page-banner-sub">
+            Certified mechanical, electrical, hybrid, and carbon-ceramic diagnostics—paired with
+            transparent concierge pricing and genuine OEM components.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-dark">
+        <div class="container">
+          <div class="services-grid">
+            <article class="service-card">
+              <div class="service-icon-circle" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
+              </div>
+              <h2 class="service-title">Expert Maintenance and Repairs</h2>
+              <p class="service-desc">
+                Same-day factory diagnostics, carbon-ceramic rotor inspections, multi-point engine
+                health checks, suspension alignment, and 24-month workmanship warranty.
+              </p>
+              <button type="button" class="btn-service-read service-read-btn" data-service="repair">
+                Read More
+              </button>
+            </article>
+
+            <article class="service-card is-active">
+              <div class="service-icon-circle" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <h2 class="service-title">Customer-Centric Approach</h2>
+              <p class="service-desc">
+                Clear itemised repair and rental estimates, airport tarmac or home enclosed
+                delivery, and dedicated X or email specialist communication.
+              </p>
+              <button type="button" class="btn-service-read service-read-btn" data-service="concierge">
+                Read More
+              </button>
+            </article>
+
+            <article class="service-card">
+              <div class="service-icon-circle" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6" />
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                </svg>
+              </div>
+              <h2 class="service-title">Quality Parts and Top Products</h2>
+              <p class="service-desc">
+                Serialized factory OEM parts, forged wheels, optical ADAS calibration, ceramic
+                coatings, and self-healing paint protection film preserving warranty coverage.
+              </p>
+              <button type="button" class="btn-service-read service-read-btn" data-service="parts">
+                Read More
+              </button>
+            </article>
+          </div>
+
+          <div class="service-scope-table">
+            <h2 class="section-title" style="font-size: 1.6rem; margin-bottom: 18px;">Workshop Schedule &amp; Standards</h2>
+            <div class="about-grid">
+              <div class="about-card">
+                <span class="about-kicker mono">01. Diagnostics</span>
+                <h3 class="about-card-title">Same-Day Telemetry &amp; Fault Report</h3>
+                <p class="about-card-copy">
+                  Every intake receives a digital compression, battery state-of-health, brake pad
+                  depth, and suspension geometry report before any wrench turns.
+                </p>
+                <a href="/contact.html?select=Service%3A%20Expert%20Maintenance%20and%20Repairs" class="btn-card-inline">Book Diagnostics</a>
+              </div>
+
+              <div class="about-card">
+                <span class="about-kicker mono">02. Parts &amp; Detailing</span>
+                <h3 class="about-card-title">OEM Parts, PPF &amp; Ceramic Protection</h3>
+                <p class="about-card-copy">
+                  Preserve resale provenance with manufacturer-serialized hardware paired with
+                  multi-stage paint correction and track-grade film.
+                </p>
+                <a href="/contact.html?select=Service%3A%20Quality%20Parts%20and%20Top%20Products" class="btn-card-inline">Request OEM Care</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="/index.html" class="brand-lockup" aria-label="XENOS Home">
+              <span class="brand-name">XENOS</span>
+            </a>
+            <p class="footer-desc">
+              Luxury vehicles, curated rental deals, direct acquisition support, and certified
+              maintenance services.
+            </p>
+          </div>
+          <div class="footer-center">
+            <h4 class="footer-heading">Pages</h4>
+            <nav class="footer-inline-nav" aria-label="Footer Navigation">
+              <a href="/index.html">Home</a>
+              <a href="/cars.html">Luxury Cars</a>
+              <a href="/services.html">Our Service</a>
+              <a href="/about.html">About</a>
+              <a href="/contact.html">Contact</a>
+            </nav>
+          </div>
+          <div class="footer-contact">
+            <h4 class="footer-heading">CONTACT</h4>
+            <p class="mono">+1 (310) 890-4420</p>
+            <p><a href="mailto:birukasmerom191919@gmail.com">birukasmerom191919@gmail.com</a></p>
+            <p><a href="https://x.com/Brookxenos" target="_blank" rel="noopener noreferrer">@Brookxenos</a></p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 XENOS Automotive. All rights reserved.</span>
+          <span>Los Angeles &middot; Zurich &middot; Dubai</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop" id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-panel">
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">
+          &times;
+        </button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
