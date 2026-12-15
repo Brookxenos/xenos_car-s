@@ -305,29 +305,6 @@
         </div>
       </div>
     </footer>
-    <script>
-      (() => {
-        const select = document.getElementById("service-select");
-        if (!select) return;
-        const applySelection = (val) => {
-          if (!val) return;
-          const exact = Array.from(select.options).find((o) => o.value === val);
-          if (exact) {
-            select.value = exact.value;
-            return;
-          }
-          const lower = val.toLowerCase();
-          const match = Array.from(select.options).find((o) => o.value.toLowerCase().includes(lower));
-          if (match) select.value = match.value;
-        };
-        const q = new URLSearchParams(window.location.search).get("select");
-        if (q) applySelection(q);
-        document.addEventListener("click", (e) => {
-          const link = e.target instanceof Element ? e.target.closest("a[data-select]") : null;
-          if (!link) return;
-          applySelection(link.getAttribute("data-select"));
-        });
-      })();
-    </script>
+    <script src="/js/select-prefill.js" defer></script>
   </body>
 </html>
