@@ -612,7 +612,7 @@ body[data-page="home"] .nav-link {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
-  align-items: stretch;
+  align-items: start;
   padding-top: 24px;
 }
 
